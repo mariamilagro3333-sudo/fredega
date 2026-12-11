@@ -56,7 +56,7 @@ const servicesMenu = [
 const membershipMenu = [
     { icon: Crown, title: "Membresía VIP", href: "/membresia", description: "Acceso total a miles de recursos y contenido exclusivo." },
     { icon: HardDrive, title: "Súper Packs Drive", href: "/contenidos", description: "Descarga bibliotecas masivas en un solo clic." },
-    { icon: BrainCircuit, title: "Curso IA Gratis", href: "/ia", description: "Incluido en tu suscripción PRO sin costo adicional." },
+    { icon: BrainCircuit, title: "Curso IA Gratis", href: "/ia", description: "Incluido en tu Membresía PRO de por vida sin costo adicional." },
 ];
 
 const SearchPopover = ({ showText = false }: { showText?: boolean }) => {
@@ -323,9 +323,9 @@ export function Header() {
                                     </Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem asChild className="cursor-pointer hover:bg-white/5 font-black text-primary py-3">
-                                    <Link href={isMember ? "/renovar" : "/membresia"} className="flex w-full items-center">
-                                        <Repeat className="mr-3 h-4 w-4" />
-                                        <span>{isMember ? "Renovar Membresía" : "Adquirir Membresía"}</span>
+                                    <Link href="/membresia" className="flex w-full items-center">
+                                        <Crown className="mr-3 h-4 w-4" />
+                                        <span>{isMember ? "Mi Membresía PRO" : "Adquirir Membresía"}</span>
                                     </Link>
                                 </DropdownMenuItem>
                                 {isAdmin && (

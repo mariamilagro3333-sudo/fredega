@@ -332,8 +332,8 @@ function AccountDashboard() {
                           <p className={`text-sm font-semibold ${isMembershipActive ? 'text-green-500' : 'text-red-500'}`}>{membershipStatus}</p>
                       </div>
                        <Button variant={isMembershipActive ? 'outline' : 'default'} asChild>
-                          <Link href={isMembershipActive ? '/renovar' : '/membresia'}>
-                            {isMembershipActive ? 'Renovar Membresía' : 'Obtener membresía'}
+                          <Link href="/membresia">
+                            {isMembershipActive ? 'Ver Membresía PRO' : 'Obtener membresía'}
                           </Link>
                       </Button>
                   </div>
@@ -344,8 +344,8 @@ function AccountDashboard() {
                           <p className="text-muted-foreground">{formatDate(membershipStartDate)}</p>
                         </div>
                          <div>
-                          <p className="font-medium">Fecha de Vencimiento:</p>
-                          <p className="text-muted-foreground">{formatDate(membershipEndDate)}</p>
+                          <p className="font-medium">Vigencia:</p>
+                          <p className="text-muted-foreground">{membershipEndDate ? formatDate(membershipEndDate) : 'Acceso de por vida'}</p>
                         </div>
                     </div>
                   )}

@@ -30,6 +30,10 @@ import {
 import { useInscribe } from './inscribe-context';
 import { IaDemosCarousel } from './ia-demos-carousel';
 import {
+  PromptGeneratorButton,
+  IaNanoBananaAndAppHighlight,
+} from './prompt-generator-cta';
+import {
   IA_CURRICULUM_MODULES,
   IA_COURSE_REQUIREMENTS,
   IA_INSTRUCTIONS_PDF_URL,
@@ -125,6 +129,15 @@ function IaPromoBannerContent({ className }: { className?: string }) {
                 </p>
               </div>
 
+              <div className="rounded-2xl border border-sky-400/40 bg-sky-500/10 px-4 py-3 text-left space-y-1.5 shadow-lg">
+                <p className="text-xs sm:text-sm font-black text-amber-200 leading-snug">
+                  Explicamos con detalle las nuevas funciones de Nano Banana 3
+                </p>
+                <p className="text-[11px] sm:text-xs text-gray-200 leading-relaxed">
+                  Incluye gratis la aplicación <strong className="text-white">Generador de Prompts Completo de Fredega Producciones</strong> para construir historias con dominio propio de cámaras, movimientos, planos, diálogos, acciones, lugares, iluminación y todo con pocos pasos.
+                </p>
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-left">
                 {IA_COURSE_REQUIREMENTS.map((req) => (
                   <div
@@ -186,6 +199,10 @@ function IaPromoBannerContent({ className }: { className?: string }) {
                   Instrucciones PDF
                 </a>
               </Button>
+              <PromptGeneratorButton
+                label="Descargar Generador de Prompts Fredega"
+                className="h-12 md:h-14 px-5 rounded-xl text-[10px] md:text-xs w-full sm:w-auto"
+              />
             </div>
           </div>
 
@@ -254,6 +271,8 @@ function IaPromoBannerContent({ className }: { className?: string }) {
                 ))}
               </div>
             </div>
+
+            <IaNanoBananaAndAppHighlight compact />
 
             {/* Aviso importante del Canal de WhatsApp SOLO para miembros */}
             {isMember && (

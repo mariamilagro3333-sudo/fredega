@@ -18,7 +18,7 @@ import { usePathname } from 'next/navigation';
 
 const advisoryPackages = [
   { name: "Pack Básico: Asesoría inicial y configuración de programas." },
-  { name: "Pack Pro: Curso personalizado de 4 módulos + 6 meses de membresía." },
+  { name: "Pack Pro: Curso personalizado de 4 módulos + Membresía PRO de por vida." },
   { name: "Pack Empresa: Automatización de flujos y app web a medida." },
   { name: "Pack Creador: Estrategia de contenidos y edición de 10 Reels/TikToks." }
 ];

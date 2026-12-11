@@ -25,6 +25,10 @@ import { cn } from '@/lib/utils';
 import { useInscribe } from '@/components/inscribe-context';
 import { IaDemosCarousel } from '@/components/ia-demos-carousel';
 import {
+  PromptGeneratorButton,
+  IaNanoBananaAndAppHighlight,
+} from '@/components/prompt-generator-cta';
+import {
   IA_CURRICULUM_MODULES,
   IA_COURSE_REQUIREMENTS,
   IA_INSTRUCTIONS_PDF_URL,
@@ -117,6 +121,29 @@ export default function IACoursePromoPage() {
                     Módulo 02
                   </a>
                 </Button>
+              </div>
+            </div>
+          </div>
+
+          {/* HERRAMIENTA INCLUIDA GRATIS: GENERADOR DE PROMPTS COMPLETO FREDEGA */}
+          <div className="max-w-5xl mx-auto rounded-3xl border-2 border-sky-400/45 bg-gradient-to-br from-sky-500/15 via-blue-950/35 to-[#0a1229] p-5 sm:p-7 shadow-2xl">
+            <div className="flex flex-col lg:flex-row items-center justify-between gap-5">
+              <div className="space-y-2 text-center lg:text-left">
+                <Badge className="bg-sky-500 text-black font-black uppercase tracking-widest text-[10px] px-3 py-1">
+                  HERRAMIENTA INCLUIDA GRATIS · MIEMBRO PRO
+                </Badge>
+                <h2 className="text-lg sm:text-xl md:text-2xl font-black uppercase tracking-tight text-white">
+                  Generador de Prompts Completo Fredega
+                </h2>
+                <p className="text-xs sm:text-sm text-gray-200 max-w-2xl leading-relaxed">
+                  Construye tus historias con dominio propio de <strong className="text-white">cámaras, movimientos, planos, diálogos, acciones, lugares, iluminación</strong> y flujo paso a paso para <strong className="text-amber-200">Nano Banana 3</strong> y video con IA en pocos pasos.
+                </p>
+              </div>
+              <div className="w-full lg:w-auto shrink-0">
+                <PromptGeneratorButton
+                  label="Descargar Generador de Prompts Completo Fredega"
+                  className="w-full lg:w-auto text-[11px] px-5"
+                />
               </div>
             </div>
           </div>
@@ -350,6 +377,13 @@ export default function IACoursePromoPage() {
             </Button>
           </div>
 
+          <div className="flex justify-center pt-1">
+            <PromptGeneratorButton
+              label="Descargar Generador de Prompts Completo Fredega"
+              className="w-full sm:w-auto text-xs px-6 rounded-2xl"
+            />
+          </div>
+
           {/* DEMOS DEL CURSO EN CUADRÍCULA APILADA */}
           <div className="max-w-3xl mx-auto w-full pt-4 md:pt-6">
             <IaDemosCarousel variant="hero" />
@@ -362,6 +396,9 @@ export default function IACoursePromoPage() {
         id="detalles"
         className="container mx-auto py-12 md:py-16 px-4 md:px-6 space-y-14 md:space-y-16"
       >
+        {/* NANO BANANA 3 + APP GENERADOR DE PROMPTS INCLUIDA GRATIS */}
+        <IaNanoBananaAndAppHighlight />
+
         {/* TEMARIO COMPLETO (SOLO MÓDULOS Y LECCIONES PARA NO MIEMBROS) */}
         <div id="temario" className="scroll-mt-24 space-y-8 md:space-y-10">
           <div className="text-center space-y-3">
@@ -615,6 +652,10 @@ export default function IACoursePromoPage() {
                   Descargar Instrucciones PDF
                 </a>
               </Button>
+              <PromptGeneratorButton
+                label="Generador de Prompts Fredega"
+                className="h-12 md:h-14 px-6 rounded-xl md:rounded-2xl text-[10px] md:text-xs"
+              />
             </div>
           </Card>
         </section>

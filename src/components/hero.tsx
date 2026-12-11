@@ -6,6 +6,7 @@ import { Rocket, Sparkles, Crown, Smartphone, Tablet, Laptop, ArrowRight, Downlo
 import { Badge } from './ui/badge';
 import { useInscribe } from './inscribe-context';
 import { IaDemosCarousel } from './ia-demos-carousel';
+import { PromptGeneratorButton } from './prompt-generator-cta';
 import { cn } from '@/lib/utils';
 import {
   IA_INSTRUCTIONS_PDF_URL,
@@ -58,6 +59,9 @@ export function Hero() {
           <p className="text-[11px] sm:text-xs text-gray-200 leading-relaxed">
             Solo necesitas: <strong className="text-white">celular, tablet o computador</strong>, una <strong className="text-white">cuenta de Google</strong>, cualquier editor básico (<strong className="text-white">CapCut, Filmora</strong> o cualquier editor de celular o PC) y mucha actitud y creatividad.
           </p>
+          <p className="text-[11px] sm:text-xs text-sky-200 leading-relaxed pt-1 border-t border-white/10">
+            Explicamos con detalle las nuevas funciones de <strong className="text-amber-200">Nano Banana 3</strong> e incluye gratis la app <strong className="text-white">Generador de Prompts de Fredega Producciones</strong> (cámaras, movimientos, planos, diálogos, acciones, lugares e iluminación en pocos pasos).
+          </p>
         </div>
 
         <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 md:gap-4 pt-1 md:pt-2">
@@ -101,6 +105,10 @@ export function Hero() {
               Descargar Instrucciones PDF
             </a>
           </Button>
+          <PromptGeneratorButton
+            label="Descargar Generador de Prompts Fredega"
+            className="h-14 w-full sm:w-auto px-6 rounded-2xl text-xs"
+          />
         </div>
 
         {/* DEMOS 2x2 EN EL HERO */}

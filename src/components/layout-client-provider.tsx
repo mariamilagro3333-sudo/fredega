@@ -19,7 +19,8 @@ const ISOLATED_PAGES = [
   '/markepro',
   '/productos',
   '/base',
-  '/hojadevida2'
+  '/hojadevida2',
+  '/appgen'
 ];
 
 const HIDDEN_MOBILE_CTA_PAGES = [
@@ -39,7 +40,8 @@ const HIDDEN_MOBILE_CTA_PAGES = [
   '/exclusividad',
   '/nocup',
   '/numero',
-  '/mesa'
+  '/mesa',
+  '/appgen'
 ];
 
 function MainContent({ children }: { children: React.ReactNode }) {

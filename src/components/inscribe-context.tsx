@@ -29,7 +29,7 @@ import {
 
 export const WHATSAPP_CHANNEL_URL = IA_WHATSAPP_CHANNEL_URL;
 
-const FLOATING_HIDDEN_ROUTES = ['/membresia', '/pagos', '/renovar'];
+const FLOATING_HIDDEN_ROUTES = ['/membresia', '/pagos', '/renovar', '/appgen'];
 
 interface InscribeContextValue {
   handleInscribe: () => void;
@@ -78,34 +78,24 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
               Se necesita una membresía para acceder al curso
             </DialogTitle>
             <DialogDescription className="sr-only">
-              Precios de la Membresía PRO en dólares y pesos colombianos y botones para registrarse o comprar la membresía.
+              Precio único de por vida de la Membresía PRO en dólares americanos y pesos colombianos y botones para registrarse o comprar la membresía.
             </DialogDescription>
           </DialogHeader>
 
-          {/* Precios inmediatos en dólares y pesos colombianos */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 min-w-0">
-            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5 text-center">
-              <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">
-                Plan 6 Meses
-              </p>
-              <p className="text-base sm:text-lg font-black text-white mt-0.5 leading-tight">
-                {MEMBERSHIP_PAYMENT_CONFIG.prices.sixMonths.dollars}
-              </p>
-              <p className="text-xs font-bold text-primary mt-0.5 leading-tight">
-                {MEMBERSHIP_PAYMENT_CONFIG.prices.sixMonths.cop}
-              </p>
-            </div>
-            <div className="rounded-xl border border-primary/50 bg-primary/10 p-3.5 text-center">
-              <p className="text-[10px] font-black uppercase tracking-widest text-primary">
-                Plan 1 Año
-              </p>
-              <p className="text-base sm:text-lg font-black text-white mt-0.5 leading-tight">
-                {MEMBERSHIP_PAYMENT_CONFIG.prices.annual.dollars}
-              </p>
-              <p className="text-xs font-bold text-emerald-400 mt-0.5 leading-tight">
-                {MEMBERSHIP_PAYMENT_CONFIG.prices.annual.cop}
-              </p>
-            </div>
+          {/* Precio único para toda la vida en dólares americanos y pesos colombianos */}
+          <div className="rounded-2xl border-2 border-primary/60 bg-primary/10 p-4 text-center space-y-1.5 min-w-0">
+            <p className="text-[10px] font-black uppercase tracking-widest text-emerald-400">
+              {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.label}
+            </p>
+            <p className="text-lg sm:text-xl font-black text-white leading-tight">
+              {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars}
+            </p>
+            <p className="text-sm sm:text-base font-extrabold text-primary leading-tight">
+              {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}
+            </p>
+            <p className="text-[11px] font-medium text-gray-300 pt-0.5">
+              Sin pagos recurrentes ni mensualidades · Acceso de por vida
+            </p>
           </div>
 
           {/* Botones inmediatos */}

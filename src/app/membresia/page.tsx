@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -10,7 +10,6 @@ import {
   Crown,
   FileText,
   Globe,
-  Gift,
   Mail,
   MessageCircle,
   Package,
@@ -22,6 +21,7 @@ import {
   ExternalLink,
   Copy,
   Check,
+  Infinity as InfinityIcon,
 } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import {
@@ -40,22 +40,22 @@ import {
 } from '@/lib/ia-curriculum';
 
 const membershipBenefits = [
+  'Acceso de por vida con un solo pago único (sin mensualidades ni cobros recurrentes)',
   'Curso completo de Inteligencia Artificial y Edición PRO ya disponible para descargar',
   'Miles de plantillas exclusivas para Premiere, After Effects y DaVinci Resolve',
   'Acceso directo a los Súper Packs organizados en Google Drive',
-  'Más de 100 recursos nuevos cada mes y actualizaciones constantes',
-  'Cursos completos descargables sin publicidad',
+  'Recursos nuevos y actualizaciones constantes incluidas para siempre',
   'Asesoría y soporte directo por WhatsApp',
 ];
 
 const faqs = [
   {
-    q: '¿Cuál es la diferencia entre pagar con tarjeta/PayPal y pagar por transferencia o Western Union?',
-    a: 'Con Tarjeta, PayPal o Banca Internacional (Hotmart) accedes a 6 meses o 1 año con suscripción que puedes cancelar cuando quieras. Con Transferencia (Nequi, Bre-B, Daviplata) o Western Union haces un pago único y ya incluye la promoción del doble de tiempo: 1 año por el precio de 6 meses, o 2 años por el precio de 1 año.',
+    q: '¿La membresía es un pago recurrente o un pago único?',
+    a: 'Es un pago único para toda la vida. Ya no manejamos cobros recurrentes ni mensualidades: pagas una sola vez $50.000 pesos colombianos (en Colombia) o $18 dólares americanos (internacional) y tendrás acceso de por vida.',
   },
   {
     q: '¿El curso de Inteligencia Artificial tiene costo adicional?',
-    a: 'No. Con tu Membresía PRO el curso completo de IA está incluido sin costo adicional y los Módulos 01 y 02 ya están listos para descargar.',
+    a: 'No. Con tu Membresía PRO de por vida el curso completo de IA está incluido sin costo adicional y los Módulos 01 y 02 ya están listos para descargar.',
   },
   {
     q: '¿Qué correo debo usar si pago por Hotmart?',
@@ -63,14 +63,11 @@ const faqs = [
   },
   {
     q: '¿Cómo activo mi cuenta si pago por Nequi, Bre-B, Daviplata o Western Union?',
-    a: 'Solo envíanos el comprobante de transferencia (o el código MTCN si pagas por Western Union) junto con tu correo de registro por WhatsApp o correo electrónico y activamos tu membresía.',
+    a: 'Solo envíanos el comprobante de transferencia (o el código MTCN si pagas por Western Union) junto con tu correo de registro por WhatsApp o correo electrónico y activamos tu membresía de por vida.',
   },
 ];
 
-type PaymentModalState =
-  | null
-  | { type: 'transfer'; duration: '1 año' | '2 años'; amount: string }
-  | { type: 'western'; duration: '1 año' | '2 años'; amount: string };
+type PaymentModalState = null | 'transfer' | 'western';
 
 export default function MembershipPage() {
   const { rol } = useAuth();
@@ -113,15 +110,15 @@ export default function MembershipPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-[#020617]/60 to-[#020617]/80" />
 
         <div className="container relative z-10 px-4 text-center space-y-5 max-w-3xl mx-auto">
-          <Badge className="bg-primary text-white font-black px-4 py-1 tracking-widest uppercase text-[10px] md:text-xs">
-            MEMBRESÍA PRO 2026
+          <Badge className="bg-emerald-500 text-black font-black px-4 py-1 tracking-widest uppercase text-[10px] md:text-xs">
+            PAGO ÚNICO PARA TODA LA VIDA
           </Badge>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tighter leading-[1.02] font-headline">
-            ACCEDE AL CURSO DE IA Y A{' '}
+            ACCEDE DE POR VIDA AL CURSO DE IA Y{' '}
             <span className="text-primary">MILES DE RECURSOS</span>
           </h1>
           <p className="text-sm sm:text-base md:text-lg text-gray-300 font-medium max-w-xl mx-auto">
-            Activa tu membresía en pocos pasos y empieza a descargar el curso hoy mismo.
+            Sin pagos recurrentes ni mensualidades. Realiza un solo pago único y disfruta acceso para siempre.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
@@ -132,7 +129,7 @@ export default function MembershipPage() {
               className="h-14 w-full sm:w-auto px-8 md:px-10 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest text-xs md:text-sm shadow-[0_12px_35px_rgba(30,144,255,0.4)] hover:scale-[1.02] transition-all"
             >
               <Crown className="mr-2 h-5 w-5" />
-              {isMember ? 'Renovar o Comprar Membresía' : 'Comprar Membresía'}
+              {isMember ? 'Ver Medios de Pago' : 'Comprar Membresía'}
             </Button>
             <Button
               asChild
@@ -154,92 +151,58 @@ export default function MembershipPage() {
       </section>
 
       <div className="container mx-auto px-4 md:px-6 py-10 md:py-14 space-y-14 md:space-y-20">
-        {/* 2. PRECIOS EN DÓLARES Y PESOS COLOMBIANOS */}
-        <section id="precios" className="scroll-mt-24 space-y-6 max-w-4xl mx-auto">
+        {/* 2. PRECIO ÚNICO PARA TODA LA VIDA EN DÓLARES AMERICANOS Y PESOS COLOMBIANOS */}
+        <section id="precios" className="scroll-mt-24 space-y-6 max-w-2xl mx-auto">
           <div className="text-center space-y-2">
             <Badge className="bg-emerald-500 text-black font-black uppercase tracking-widest text-[10px] px-3.5 py-1">
-              PRECIOS CLAROS
+              UN SOLO PAGO · SIN RECURRENCIA
             </Badge>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tighter text-white">
-              Planes de <span className="text-primary">Membresía PRO</span>
+              Membresía PRO <span className="text-primary">de por Vida</span>
             </h2>
             <p className="text-xs sm:text-sm md:text-base text-gray-400 font-medium">
-              Elige tu plan y presiona comprar para ver enseguida todos los medios de pago.
+              Pagas una sola vez y accedes para siempre. Presiona comprar para ver enseguida los medios de pago.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
-            {/* PLAN 6 MESES */}
-            <Card className="bg-white/[0.04] border-2 border-white/15 rounded-3xl overflow-hidden flex flex-col">
-              <CardHeader className="text-center p-6 pb-5 border-b border-white/10 space-y-2">
-                <p className="text-xs font-black uppercase tracking-widest text-primary">
-                  Plan Semestral
+          <Card className="bg-primary/10 border-2 border-primary rounded-3xl overflow-hidden flex flex-col shadow-[0_0_45px_rgba(30,144,255,0.22)]">
+            <CardHeader className="text-center p-6 sm:p-8 pb-6 border-b border-white/10 space-y-3">
+              <div className="flex justify-center">
+                <Badge className="bg-emerald-500 text-black font-black uppercase text-[10px] tracking-widest px-3.5 py-1">
+                  <InfinityIcon className="mr-1.5 h-3.5 w-3.5" />
+                  {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.label}
+                </Badge>
+              </div>
+              <CardTitle className="text-2xl sm:text-3xl font-black uppercase text-white">
+                Acceso Completo para Toda la Vida
+              </CardTitle>
+              <div className="pt-2 space-y-1.5">
+                <p className="text-2xl sm:text-4xl font-black text-white leading-tight">
+                  {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars}
                 </p>
-                <CardTitle className="text-2xl font-black uppercase text-white">
-                  6 Meses de Acceso
-                </CardTitle>
-                <div className="pt-2 space-y-1">
-                  <p className="text-2xl sm:text-3xl font-black text-white leading-tight">
-                    {MEMBERSHIP_PAYMENT_CONFIG.prices.sixMonths.dollars}
-                  </p>
-                  <p className="text-base sm:text-lg font-extrabold text-primary leading-tight">
-                    {MEMBERSHIP_PAYMENT_CONFIG.prices.sixMonths.cop}
-                  </p>
-                </div>
-                <p className="text-[11px] font-semibold text-emerald-400 pt-1">
-                  Por transferencia o Western Union recibes 1 año completo (promoción)
+                <p className="text-lg sm:text-2xl font-extrabold text-emerald-400 leading-tight">
+                  {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}
                 </p>
-              </CardHeader>
-              <CardFooter className="p-5 mt-auto">
-                <Button
-                  type="button"
-                  onClick={handleGoToPaymentMethods}
-                  size="lg"
-                  className="w-full h-12 rounded-xl bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest text-xs shadow-lg"
-                >
-                  Comprar
-                </Button>
-              </CardFooter>
-            </Card>
-
-            {/* PLAN 1 AÑO */}
-            <Card className="bg-primary/10 border-2 border-primary rounded-3xl overflow-hidden flex flex-col shadow-[0_0_40px_rgba(30,144,255,0.18)]">
-              <CardHeader className="text-center p-6 pb-5 border-b border-white/10 space-y-2">
-                <div className="flex justify-center">
-                  <Badge className="bg-emerald-500 text-black font-black uppercase text-[10px] tracking-widest px-3 py-0.5">
-                    MÁS RECOMENDADO
-                  </Badge>
-                </div>
-                <CardTitle className="text-2xl font-black uppercase text-white">
-                  1 Año de Acceso
-                </CardTitle>
-                <div className="pt-2 space-y-1">
-                  <p className="text-2xl sm:text-3xl font-black text-white leading-tight">
-                    {MEMBERSHIP_PAYMENT_CONFIG.prices.annual.dollars}
-                  </p>
-                  <p className="text-base sm:text-lg font-extrabold text-emerald-400 leading-tight">
-                    {MEMBERSHIP_PAYMENT_CONFIG.prices.annual.cop}
-                  </p>
-                </div>
-                <p className="text-[11px] font-semibold text-emerald-300 pt-1">
-                  Por transferencia o Western Union recibes 2 años completos (promoción)
-                </p>
-              </CardHeader>
-              <CardFooter className="p-5 mt-auto">
-                <Button
-                  type="button"
-                  onClick={handleGoToPaymentMethods}
-                  size="lg"
-                  className="w-full h-12 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-widest text-xs shadow-lg"
-                >
-                  Comprar
-                </Button>
-              </CardFooter>
-            </Card>
-          </div>
+              </div>
+              <p className="text-xs sm:text-sm font-semibold text-gray-200 pt-1">
+                No es una suscripción ni un pago recurrente. Pagas una única vez y obtienes acceso ilimitado para siempre.
+              </p>
+            </CardHeader>
+            <CardFooter className="p-5 sm:p-6">
+              <Button
+                type="button"
+                onClick={handleGoToPaymentMethods}
+                size="lg"
+                className="w-full h-13 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-widest text-xs sm:text-sm shadow-lg"
+              >
+                <Crown className="mr-2 h-4 w-4" />
+                Comprar Membresía de por Vida
+              </Button>
+            </CardFooter>
+          </Card>
         </section>
 
-        {/* MEDIOS DE PAGO DIRECTOS (6 BOTONES INMEDIATOS) */}
+        {/* MEDIOS DE PAGO DIRECTOS (PAGO ÚNICO DE POR VIDA) */}
         <section
           id="medios-de-pago"
           className={cn(
@@ -254,22 +217,22 @@ export default function MembershipPage() {
               ELIGE TU MEDIO DE PAGO
             </Badge>
             <h2 className="text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-tight text-white">
-              Botones de Pago Directo
+              Botones de Pago Único de por Vida
             </h2>
             <p className="text-xs sm:text-sm text-gray-300 max-w-2xl mx-auto">
-              Selecciona la opción que prefieras. Recuerda usar el mismo correo con el que te registraste.
+              Selecciona la opción que prefieras. Recuerda usar el mismo correo electrónico con el que te registraste.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
-            {/* 1. Hotmart 6 meses */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {/* 1. Tarjeta, PayPal o Banca Internacional (Hotmart) */}
             <a
-              href={MEMBERSHIP_PAYMENT_CONFIG.hotmart.sixMonths}
+              href={MEMBERSHIP_PAYMENT_CONFIG.hotmart.lifetime}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col justify-between gap-3 rounded-2xl border-2 border-primary/40 bg-blue-950/50 hover:bg-blue-900/60 hover:border-primary p-4 sm:p-5 transition-all text-left"
+              className="group flex flex-col justify-between gap-4 rounded-2xl border-2 border-primary/45 bg-blue-950/50 hover:bg-blue-900/60 hover:border-primary p-5 transition-all text-left"
             >
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-primary">
                     <CreditCard className="h-4 w-4 shrink-0" />
@@ -278,72 +241,38 @@ export default function MembershipPage() {
                   <ExternalLink className="h-4 w-4 text-gray-400 group-hover:text-white shrink-0" />
                 </div>
                 <p className="text-base sm:text-lg font-black text-white leading-snug">
-                  6 meses por {MEMBERSHIP_PAYMENT_CONFIG.prices.sixMonths.dollars}
+                  Acceso de por vida por {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars}
                 </p>
                 <p className="text-xs font-bold text-gray-300">
-                  ({MEMBERSHIP_PAYMENT_CONFIG.prices.sixMonths.cop})
+                  ({MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop})
+                </p>
+                <p className="text-xs text-blue-200/85 font-medium">
+                  Pago único seguro en línea. Sin cobros recurrentes.
                 </p>
               </div>
               <span className="inline-flex items-center justify-center rounded-xl bg-primary px-4 py-2.5 text-[11px] font-black uppercase tracking-wider text-white group-hover:bg-primary/90">
-                Pagar 6 meses ahora
+                Pagar en línea ahora
               </span>
             </a>
 
-            {/* 2. Hotmart 1 año */}
-            <a
-              href={MEMBERSHIP_PAYMENT_CONFIG.hotmart.annual}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col justify-between gap-3 rounded-2xl border-2 border-primary/40 bg-blue-950/50 hover:bg-blue-900/60 hover:border-primary p-4 sm:p-5 transition-all text-left"
+            {/* 2. Transferencia en Colombia (Nequi, Bre-B, Daviplata) */}
+            <button
+              type="button"
+              onClick={() => setPaymentModal('transfer')}
+              className="group flex flex-col justify-between gap-4 rounded-2xl border-2 border-emerald-500/45 bg-emerald-950/35 hover:bg-emerald-900/40 hover:border-emerald-400 p-5 transition-all text-left cursor-pointer"
             >
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-primary">
-                    <CreditCard className="h-4 w-4 shrink-0" />
-                    Tarjeta, PayPal o Banca Internacional
-                  </span>
-                  <ExternalLink className="h-4 w-4 text-gray-400 group-hover:text-white shrink-0" />
-                </div>
-                <p className="text-base sm:text-lg font-black text-white leading-snug">
-                  1 año por {MEMBERSHIP_PAYMENT_CONFIG.prices.annual.dollars}
-                </p>
-                <p className="text-xs font-bold text-gray-300">
-                  ({MEMBERSHIP_PAYMENT_CONFIG.prices.annual.cop})
-                </p>
-              </div>
-              <span className="inline-flex items-center justify-center rounded-xl bg-primary px-4 py-2.5 text-[11px] font-black uppercase tracking-wider text-white group-hover:bg-primary/90">
-                Pagar 1 año ahora
-              </span>
-            </a>
-
-            {/* 3. Transferencia 1 año (precio 6 meses en pesos colombianos + promoción) */}
-            <button
-              type="button"
-              onClick={() =>
-                setPaymentModal({
-                  type: 'transfer',
-                  duration: '1 año',
-                  amount: MEMBERSHIP_PAYMENT_CONFIG.prices.sixMonths.cop,
-                })
-              }
-              className="group flex flex-col justify-between gap-3 rounded-2xl border-2 border-emerald-500/45 bg-emerald-950/35 hover:bg-emerald-900/40 hover:border-emerald-400 p-4 sm:p-5 transition-all text-left cursor-pointer"
-            >
-              <div className="space-y-1.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-emerald-300">
                     <Smartphone className="h-4 w-4 shrink-0" />
-                    Transferencia: Nequi, Bre-B, Daviplata
+                    Colombia: Nequi, Bre-B, Daviplata
                   </span>
-                  <Badge className="bg-yellow-500 text-black font-black uppercase text-[9px] px-2 py-0.5">
-                    <Gift className="mr-1 h-3 w-3" />
-                    Ya incluye la promoción
-                  </Badge>
                 </div>
                 <p className="text-base sm:text-lg font-black text-white leading-snug">
-                  1 año por {MEMBERSHIP_PAYMENT_CONFIG.prices.sixMonths.cop}
+                  Acceso de por vida por {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}
                 </p>
                 <p className="text-xs text-emerald-200/90 font-medium">
-                  Pagas el valor de 6 meses y recibes 1 año completo (pago único).
+                  Pago único por transferencia en Colombia. Envías el comprobante y activamos tu cuenta para siempre.
                 </p>
               </div>
               <span className="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-4 py-2.5 text-[11px] font-black uppercase tracking-wider text-black group-hover:bg-emerald-400">
@@ -351,104 +280,24 @@ export default function MembershipPage() {
               </span>
             </button>
 
-            {/* 4. Transferencia 2 años (precio 1 año en pesos colombianos + promoción) */}
+            {/* 3. Western Union Internacional */}
             <button
               type="button"
-              onClick={() =>
-                setPaymentModal({
-                  type: 'transfer',
-                  duration: '2 años',
-                  amount: MEMBERSHIP_PAYMENT_CONFIG.prices.annual.cop,
-                })
-              }
-              className="group flex flex-col justify-between gap-3 rounded-2xl border-2 border-emerald-500/45 bg-emerald-950/35 hover:bg-emerald-900/40 hover:border-emerald-400 p-4 sm:p-5 transition-all text-left cursor-pointer"
+              onClick={() => setPaymentModal('western')}
+              className="group flex flex-col justify-between gap-4 rounded-2xl border-2 border-yellow-500/40 bg-yellow-500/[0.07] hover:bg-yellow-500/[0.13] hover:border-yellow-400 p-5 transition-all text-left cursor-pointer"
             >
-              <div className="space-y-1.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-emerald-300">
-                    <Smartphone className="h-4 w-4 shrink-0" />
-                    Transferencia: Nequi, Bre-B, Daviplata
-                  </span>
-                  <Badge className="bg-yellow-500 text-black font-black uppercase text-[9px] px-2 py-0.5">
-                    <Gift className="mr-1 h-3 w-3" />
-                    Ya incluye la promoción
-                  </Badge>
-                </div>
-                <p className="text-base sm:text-lg font-black text-white leading-snug">
-                  2 años por {MEMBERSHIP_PAYMENT_CONFIG.prices.annual.cop}
-                </p>
-                <p className="text-xs text-emerald-200/90 font-medium">
-                  Pagas el valor de 1 año y recibes 2 años completos (pago único).
-                </p>
-              </div>
-              <span className="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-4 py-2.5 text-[11px] font-black uppercase tracking-wider text-black group-hover:bg-emerald-400">
-                Ver datos de transferencia
-              </span>
-            </button>
-
-            {/* 5. Western Union 1 año (precio en dólares + promoción) */}
-            <button
-              type="button"
-              onClick={() =>
-                setPaymentModal({
-                  type: 'western',
-                  duration: '1 año',
-                  amount: MEMBERSHIP_PAYMENT_CONFIG.prices.sixMonths.dollars,
-                })
-              }
-              className="group flex flex-col justify-between gap-3 rounded-2xl border-2 border-yellow-500/40 bg-yellow-500/[0.07] hover:bg-yellow-500/[0.13] hover:border-yellow-400 p-4 sm:p-5 transition-all text-left cursor-pointer"
-            >
-              <div className="space-y-1.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-yellow-300">
                     <Globe className="h-4 w-4 shrink-0" />
                     Western Union Internacional
                   </span>
-                  <Badge className="bg-yellow-500 text-black font-black uppercase text-[9px] px-2 py-0.5">
-                    <Gift className="mr-1 h-3 w-3" />
-                    Ya incluye la promoción
-                  </Badge>
                 </div>
                 <p className="text-base sm:text-lg font-black text-white leading-snug">
-                  1 año por {MEMBERSHIP_PAYMENT_CONFIG.prices.sixMonths.dollars}
+                  Acceso de por vida por {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars}
                 </p>
                 <p className="text-xs text-yellow-100/85 font-medium">
-                  Envías {MEMBERSHIP_PAYMENT_CONFIG.prices.sixMonths.dollars} y recibes 1 año completo (pago único).
-                </p>
-              </div>
-              <span className="inline-flex items-center justify-center rounded-xl bg-yellow-500 px-4 py-2.5 text-[11px] font-black uppercase tracking-wider text-black group-hover:bg-yellow-400">
-                Ver datos de Western Union
-              </span>
-            </button>
-
-            {/* 6. Western Union 2 años (precio en dólares + promoción) */}
-            <button
-              type="button"
-              onClick={() =>
-                setPaymentModal({
-                  type: 'western',
-                  duration: '2 años',
-                  amount: MEMBERSHIP_PAYMENT_CONFIG.prices.annual.dollars,
-                })
-              }
-              className="group flex flex-col justify-between gap-3 rounded-2xl border-2 border-yellow-500/40 bg-yellow-500/[0.07] hover:bg-yellow-500/[0.13] hover:border-yellow-400 p-4 sm:p-5 transition-all text-left cursor-pointer"
-            >
-              <div className="space-y-1.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-yellow-300">
-                    <Globe className="h-4 w-4 shrink-0" />
-                    Western Union Internacional
-                  </span>
-                  <Badge className="bg-yellow-500 text-black font-black uppercase text-[9px] px-2 py-0.5">
-                    <Gift className="mr-1 h-3 w-3" />
-                    Ya incluye la promoción
-                  </Badge>
-                </div>
-                <p className="text-base sm:text-lg font-black text-white leading-snug">
-                  2 años por {MEMBERSHIP_PAYMENT_CONFIG.prices.annual.dollars}
-                </p>
-                <p className="text-xs text-yellow-100/85 font-medium">
-                  Envías {MEMBERSHIP_PAYMENT_CONFIG.prices.annual.dollars} y recibes 2 años completos (pago único).
+                  Pago único internacional por giro Western Union. Acceso vitalicio a todo el contenido.
                 </p>
               </div>
               <span className="inline-flex items-center justify-center rounded-xl bg-yellow-500 px-4 py-2.5 text-[11px] font-black uppercase tracking-wider text-black group-hover:bg-yellow-400">
@@ -607,18 +456,21 @@ export default function MembershipPage() {
       {/* MODAL RESPONSIVE DE DATOS DE TRANSFERENCIA / WESTERN UNION */}
       <Dialog open={!!paymentModal} onOpenChange={(open) => !open && setPaymentModal(null)}>
         <DialogContent className="w-[calc(100vw-1.5rem)] max-w-md max-h-[86dvh] overflow-y-auto overflow-x-hidden flex flex-col gap-4 bg-[#020617] border border-primary/40 text-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-2xl">
-          {paymentModal?.type === 'transfer' && (
+          {paymentModal === 'transfer' && (
             <>
               <DialogHeader className="text-left space-y-2 pt-3 sm:pt-0 pr-6">
                 <Badge className="w-fit bg-emerald-500 text-black font-black uppercase text-[10px]">
-                  TRANSFERENCIA · YA INCLUYE PROMOCIÓN
+                  TRANSFERENCIA · PAGO ÚNICO DE POR VIDA
                 </Badge>
                 <DialogTitle className="text-lg sm:text-xl font-black uppercase leading-tight text-white">
                   Pago por Nequi, Llave Bre-B o Daviplata
                 </DialogTitle>
                 <DialogDescription className="text-xs sm:text-sm text-gray-300">
-                  Plan seleccionado: <strong className="text-white">{paymentModal.duration}</strong> por{' '}
-                  <strong className="text-emerald-400">{paymentModal.amount}</strong> (pago único).
+                  Membresía PRO <strong className="text-white">de por vida</strong> por un pago único de{' '}
+                  <strong className="text-emerald-400">
+                    {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}
+                  </strong>
+                  .
                 </DialogDescription>
               </DialogHeader>
 
@@ -650,10 +502,14 @@ export default function MembershipPage() {
                   A nombre de: <strong className="text-white">{MEMBERSHIP_PAYMENT_CONFIG.transfer.holder}</strong>
                 </p>
                 <p className="text-gray-200">
-                  Valor a transferir: <strong className="text-emerald-400">{paymentModal.amount}</strong> ({paymentModal.duration} de acceso).
+                  Valor a transferir:{' '}
+                  <strong className="text-emerald-400">
+                    {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}
+                  </strong>{' '}
+                  (pago único para toda la vida).
                 </p>
                 <p className="text-gray-300 leading-relaxed">
-                  Al realizar la transferencia, envíanos el comprobante junto con tu correo de registro por WhatsApp o correo para activar tu membresía.
+                  Al realizar la transferencia, envíanos el comprobante junto con tu correo de registro por WhatsApp o correo para activar tu membresía de por vida.
                 </p>
               </div>
 
@@ -706,25 +562,31 @@ export default function MembershipPage() {
             </>
           )}
 
-          {paymentModal?.type === 'western' && (
+          {paymentModal === 'western' && (
             <>
               <DialogHeader className="text-left space-y-2 pt-3 sm:pt-0 pr-6">
                 <Badge className="w-fit bg-yellow-500 text-black font-black uppercase text-[10px]">
-                  WESTERN UNION · YA INCLUYE PROMOCIÓN
+                  WESTERN UNION · PAGO ÚNICO DE POR VIDA
                 </Badge>
                 <DialogTitle className="text-lg sm:text-xl font-black uppercase leading-tight text-white">
                   Datos para Giro por Western Union
                 </DialogTitle>
                 <DialogDescription className="text-xs sm:text-sm text-gray-300">
-                  Plan seleccionado: <strong className="text-white">{paymentModal.duration}</strong> por{' '}
-                  <strong className="text-yellow-400">{paymentModal.amount}</strong> (pago único).
+                  Membresía PRO <strong className="text-white">de por vida</strong> por un pago único de{' '}
+                  <strong className="text-yellow-400">
+                    {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars}
+                  </strong>
+                  .
                 </DialogDescription>
               </DialogHeader>
 
               <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 space-y-2.5 text-xs sm:text-sm">
                 <p className="text-gray-200">
                   <strong className="text-white">Monto a enviar:</strong>{' '}
-                  <span className="text-yellow-400 font-black">{paymentModal.amount}</span> ({paymentModal.duration} de acceso)
+                  <span className="text-yellow-400 font-black">
+                    {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars}
+                  </span>{' '}
+                  (pago único para toda la vida)
                 </p>
                 <div className="rounded-xl bg-black/50 border border-white/10 p-3 space-y-1.5">
                   <p className="text-gray-200 break-words">
@@ -745,7 +607,7 @@ export default function MembershipPage() {
                   </p>
                 </div>
                 <p className="text-gray-300 leading-relaxed">
-                  Al realizar el giro, envíanos el código MTCN junto con tu correo de registro por WhatsApp o correo para activar tu membresía.
+                  Al realizar el giro, envíanos el código MTCN junto con tu correo de registro por WhatsApp o correo para activar tu membresía de por vida.
                 </p>
               </div>
 

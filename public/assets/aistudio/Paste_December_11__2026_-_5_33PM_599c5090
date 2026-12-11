@@ -1,0 +1,2698 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generador de Prompts Fredega Producciones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #070b14;
+      --bg-surface: #0e1525;
+      --bg-card: #131c31;
+      --bg-card-hover: #18233d;
+      --bg-input: #0a101d;
+      --border: #22304d;
+      --border-strong: #334873;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-soft: #64748b;
+      --accent: #38bdf8;
+      --accent-strong: #0284c7;
+      --accent-glow: rgba(56, 189, 248, 0.16);
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --rose: #f43f5e;
+      --rose-bg: rgba(244, 63, 94, 0.14);
+      --violet: #a78bfa;
+      --violet-bg: rgba(167, 139, 250, 0.14);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: all 0.18s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    /* ================= HEADER ================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 11, 20, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      padding: 2px 4px;
+      border-radius: 10px;
+    }
+
+    .brand-btn:hover {
+      opacity: 0.92;
+    }
+
+    .brand-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hdr-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .hdr-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .hdr-btn.danger {
+      background: rgba(244, 63, 94, 0.12);
+      border-color: rgba(244, 63, 94, 0.35);
+      color: #fda4af;
+    }
+
+    .hdr-btn.danger:hover {
+      background: rgba(244, 63, 94, 0.22);
+    }
+
+    .badge-count {
+      background: var(--accent-strong);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .header-steps-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 2px 4px 4px 4px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .header-steps-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .step-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .step-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .step-pill.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-soft);
+    }
+
+    .step-dot.done {
+      background: var(--emerald);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.65);
+    }
+
+    /* ================= CONTAINER & HOME ================= */
+    .main-container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 14px 72px;
+    }
+
+    .home-hero {
+      text-align: center;
+      padding: 16px 10px 24px;
+    }
+
+    .home-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 24px;
+      background: #000000;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+      margin-bottom: 14px;
+    }
+
+    .home-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .home-title {
+      font-size: clamp(1.45rem, 4vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .home-subtitle {
+      max-width: 660px;
+      margin: 0 auto 16px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .home-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: rgba(244, 63, 94, 0.13);
+      border: 1px solid rgba(244, 63, 94, 0.38);
+      color: #fecdd3;
+    }
+
+    .home-reset-btn:hover {
+      background: rgba(244, 63, 94, 0.22);
+    }
+
+    .phase-group {
+      margin-top: 22px;
+    }
+
+    .phase-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      padding-left: 2px;
+    }
+
+    .blocks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .block-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .block-card:hover {
+      transform: translateY(-2px);
+      background: var(--bg-card-hover);
+      border-color: var(--accent);
+    }
+
+    .block-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .step-chip {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+    }
+
+    .status-chip {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: var(--text-muted);
+    }
+
+    .status-chip.ready {
+      background: var(--emerald-bg);
+      border-color: rgba(16, 185, 129, 0.38);
+      color: #6ee7b7;
+    }
+
+    .block-card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .block-card-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .block-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* ================= ACTIVE BLOCK VIEW ================= */
+    .block-view-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .block-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .block-main-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .block-main-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .block-bottom-nav {
+      margin-top: 20px;
+      padding: 16px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* ================= PANELS & QUESTION BOXES ================= */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .question-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .sub-question-box {
+      background: #0b1222;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .panel-sub {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .req-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.36);
+      color: #fcd34d;
+    }
+
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      font-size: 0.9rem;
+      color: #f8fafc;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .input-control:focus, .select-control:focus, .textarea-control:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .textarea-control {
+      min-height: 105px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .choice-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .choice-chip:hover {
+      border-color: var(--border-strong);
+      color: #ffffff;
+    }
+
+    .choice-chip.selected {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.65);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: #e2e8f0;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-emerald {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      filter: brightness(1.07);
+    }
+
+    .btn-emerald:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-violet {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--violet-bg);
+      border: 1px solid rgba(167, 139, 250, 0.38);
+      color: #ddd6fe;
+    }
+
+    .btn-violet:hover:not(:disabled) {
+      background: rgba(167, 139, 250, 0.24);
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ================= STORY BOOK BOX ================= */
+    .paste-drawer {
+      margin-top: 12px;
+      padding: 14px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+    }
+
+    .book-box {
+      width: 100%;
+      height: 260px;
+      min-height: 180px;
+      max-height: 460px;
+      background: #0b1120;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      line-height: 1.78;
+      letter-spacing: 0.01em;
+      color: #f8fafc;
+      white-space: pre-wrap;
+      overflow-y: auto;
+      resize: vertical;
+      outline: none;
+      display: block;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) #080d18;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .book-box:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .book-box::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .book-box::-webkit-scrollbar-track {
+      background: #080d18;
+      border-radius: 8px;
+    }
+
+    .book-box::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 8px;
+    }
+
+    .book-box::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    .story-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .meta-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #bae6fd;
+    }
+
+    .edit-drawer {
+      margin-top: 10px;
+      margin-bottom: 12px;
+      padding: 14px;
+      background: #0b1222;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+    }
+
+    /* ================= CHARACTERS CARD ================= */
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .char-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .char-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .char-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+
+    .char-desc {
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    /* ================= FRAGMENTS / SHOTS CARDS ================= */
+    .frag-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 8px;
+      transition: opacity 0.22s ease, filter 0.22s ease, border-color 0.22s ease, box-shadow 0.25s ease;
+    }
+
+    .frag-card.is-hidden {
+      opacity: 0.45;
+      filter: grayscale(0.75);
+      border-style: dashed;
+      border-color: var(--border);
+    }
+
+    .frag-card.scroll-highlight {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+    }
+
+    .insert-slot-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 8px 0 14px;
+      position: relative;
+    }
+
+    .insert-slot-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+    }
+
+    .insert-slot-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+    }
+
+    .insert-slot-btn:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-style: solid;
+      color: #ffffff;
+    }
+
+    .insert-drawer-box {
+      background: #0a1120;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin: 8px 0 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .frag-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .frag-badges {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .frag-num {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-strong);
+      color: #ffffff;
+    }
+
+    .frag-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+    }
+
+    .frag-tag.shot-highlight {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #7dd3fc;
+    }
+
+    .eye-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .eye-btn.off {
+      background: rgba(148, 163, 184, 0.12);
+      border-color: rgba(148, 163, 184, 0.3);
+      color: #94a3b8;
+    }
+
+    .frag-visual-grid {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 14px;
+      align-items: start;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .frag-visual-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sketch-box {
+      background: #090e1a;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      text-align: center;
+    }
+
+    .sketch-caption {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 5px;
+    }
+
+    .frag-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 9px;
+    }
+
+    .prompt-output-box {
+      background: #080d18;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.81rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .continuity-bar {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.79rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      color: #6ee7b7;
+    }
+
+    .continuity-bar.time-jump {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.34);
+      color: #fcd34d;
+    }
+
+    /* ================= STEP 6 ZOOM / SPLIT VIEW ================= */
+    .split-part-box {
+      background: #090f1d;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .split-part-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .split-part-title {
+      font-size: 0.77rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .split-part-text {
+      font-size: 0.88rem;
+      color: #f1f5f9;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    /* ================= MODALS & TOAST ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(3, 6, 14, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 650px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 100;
+      background: #0f172a;
+      border: 1px solid var(--accent);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      display: inline-block;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- CABECERA PRINCIPAL -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top-row">
+        <button type="button" class="brand-btn" id="btnBrandHome" title="Volver al inicio">
+          <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="49" fill="#000000" />
+            <g fill="#ffffff">
+              <path d="M 52 6 A 44 44 0 0 1 87 26 L 63 32 L 42 32 Z" />
+              <path d="M 89 30 A 44 44 0 0 1 89 70 L 72 50 L 64 35 Z" />
+              <path d="M 87 74 A 44 44 0 0 1 52 94 L 63 68 L 72 53 Z" />
+              <path d="M 48 94 A 44 44 0 0 1 13 74 L 37 68 L 58 68 Z" />
+              <path d="M 11 70 A 44 44 0 0 1 11 30 L 28 50 L 36 65 Z" />
+              <path d="M 13 26 A 44 44 0 0 1 48 6 L 37 32 L 28 47 Z" />
+            </g>
+            <rect x="37" y="37" width="26" height="26" fill="#000000" stroke="#ffffff" stroke-width="2.6" />
+            <path d="M 45 43 H 56 V 46.5 H 49 V 49 H 55 V 52.3 H 49 V 57 H 45 Z" fill="#ffffff" />
+          </svg>
+          <span class="brand-title">Generador de Prompts Fredega Producciones</span>
+        </button>
+
+        <div class="header-actions">
+          <button type="button" class="hdr-btn" id="btnNavHome">🏠 Inicio</button>
+          <button type="button" class="hdr-btn" id="btnOpenHistory">🕘 Historial <span class="badge-count" id="historyCountBadge">0</span></button>
+          <button type="button" class="hdr-btn danger" id="btnOpenResetAll">🗑️ Limpiar todo</button>
+        </div>
+      </div>
+
+      <!-- FRANJA DE PASOS P1 - P6 CON AUTO-SCROLL -->
+      <nav class="header-steps-row" id="headerStepsNav" aria-label="Pasos de producción"></nav>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-container" id="appRoot"></main>
+
+  <!-- MODAL DE HISTORIAL -->
+  <div class="modal-backdrop" id="historyModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="font-size:1.05rem;font-weight:700;">🕘 Historial de Proyectos Guardados</h3>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-secondary btn-sm" id="btnClearHistory">Vaciar historial</button>
+          <button type="button" class="btn-ghost btn-sm" id="btnCloseHistory">✕ Cerrar</button>
+        </div>
+      </div>
+      <div id="historyList"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMACIÓN LIMPIAR TODO -->
+  <div class="modal-backdrop" id="resetAllModal">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 style="font-size:1.05rem;font-weight:700;">🗑️ Empezar una nueva historia</h3>
+        <button type="button" class="btn-ghost btn-sm" id="btnCloseResetX">✕</button>
+      </div>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:16px;">
+        Se borrarán la historia actual, los personajes, los planos y los prompts generados para dejar todos los pasos limpios.
+      </p>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button type="button" class="btn-secondary" id="btnCancelResetAll">Cancelar</button>
+        <button type="button" class="hdr-btn danger" style="padding:10px 16px;font-size:0.86rem;" id="btnConfirmResetAll">Sí, limpiar todo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE VISTA AMPLIADA (PASO 6) -->
+  <div class="modal-backdrop" id="zoomModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="zoomModalTitle" style="font-size:1.05rem;font-weight:700;">🔍 Vista ampliada del fragmento</h3>
+        <button type="button" class="btn-ghost btn-sm" id="btnCloseZoomModal">✕ Cerrar</button>
+      </div>
+      <div id="zoomModalBody"></div>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIÓN TOAST -->
+  <div class="toast-box" id="toastBox"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // CONFIGURACIÓN DE IA GEMINI INTEGRADA
+      // =====================================================================
+      var DEFAULT_GEMINI_API_KEY = 'AIzaSyBc6A78UqtCIclz9hfbtqc7C7egDCfh-vA';
+      var GEMINI_MODELS_CHAIN = [
+        'gemini-2.5-flash',
+        'gemini-2.5-flash-lite',
+        'gemini-2.0-flash',
+        'gemini-3-flash-preview'
+      ];
+      var detectedModelCache = null;
+
+      // =====================================================================
+      // ALMACENAMIENTO SEGURO CON RESPALDO EN MEMORIA
+      // =====================================================================
+      var memoryStorage = {};
+      function safeGetItem(key) {
+        try {
+          var val = window.localStorage.getItem(key);
+          if (val !== null) return val;
+        } catch (e) {}
+        return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+      }
+      function safeSetItem(key, val) {
+        memoryStorage[key] = val;
+        try {
+          window.localStorage.setItem(key, val);
+        } catch (e) {}
+      }
+
+      var sessionMem = {};
+      function safeSessionGet(key) {
+        try {
+          var val = window.sessionStorage.getItem(key);
+          if (val !== null) return val;
+        } catch (e) {}
+        return Object.prototype.hasOwnProperty.call(sessionMem, key) ? sessionMem[key] : null;
+      }
+      function safeSessionSet(key, val) {
+        sessionMem[key] = val;
+        try {
+          window.sessionStorage.setItem(key, val);
+        } catch (e) {}
+      }
+
+      // =====================================================================
+      // DEFINICIÓN DE LOS 6 PASOS Y CATÁLOGOS
+      // =====================================================================
+      var BLOCK_ORDER = ['block_1', 'block_2', 'block_3', 'block_4', 'block_5', 'block_6'];
+
+      var PHASES = [
+        {
+          title: 'FASE 1: HISTORIA, PERSONAJES Y PLANOS',
+          blocks: ['block_1']
+        },
+        {
+          title: 'FASE 2: REFERENCIAS VISUALES EN NANO BANANA',
+          blocks: ['block_2', 'block_3', 'block_4']
+        },
+        {
+          title: 'FASE 3: PRODUCCIÓN DE VIDEO Y COPIA RÁPIDA',
+          blocks: ['block_5', 'block_6']
+        }
+      ];
+
+      var BLOCKS = {
+        block_1: {
+          id: 'block_1',
+          stepNum: 1,
+          icon: '📖',
+          shortTitle: 'Historia y Planos',
+          title: 'Paso 1: Historia, Personajes y Planos',
+          desc: 'Define objetivo, plataforma, duración y ubicación en recuadros separados, genera la historia en español estilo libro con gancho desde el segundo 1 o pégala, edita personajes y crea, divide o agrega planos.'
+        },
+        block_2: {
+          id: 'block_2',
+          stepNum: 2,
+          icon: '🌐',
+          shortTitle: 'Escenario 3 Vistas',
+          title: 'Paso 2: Construcción del Escenario (3 Fragmentos)',
+          desc: 'Genera cada locación de la historia en una imagen vertical dividida en 3 fragmentos (de frente, enfrente/detrás y al lado) y extrae cada fragmento adaptado a vertical (9:16) en Nano Banana.'
+        },
+        block_3: {
+          id: 'block_3',
+          stepNum: 3,
+          icon: '🎭',
+          shortTitle: 'Personajes 16:9',
+          title: 'Paso 3: Referencia de los Personajes (16:9)',
+          desc: 'Prompts en español en formato horizontal 16:9 mostrando a cada personaje de frente, de perfil y de espalda, incluyendo extras y grupos de la historia.'
+        },
+        block_4: {
+          id: 'block_4',
+          stepNum: 4,
+          icon: '📷',
+          shortTitle: 'Crear Planos',
+          title: 'Paso 4: Crear Planos con Nano Banana',
+          desc: 'Prompts limpios en español para el primer frame estático usando el escenario solo como referencia y manteniendo poses del plano anterior desde el Plano 2.'
+        },
+        block_5: {
+          id: 'block_5',
+          stepNum: 5,
+          icon: '🎬',
+          shortTitle: 'Generar Video',
+          title: 'Paso 5: Generar Video',
+          desc: 'Prompts directos con Camera movement en la primera línea, acción en inglés, diálogos en su idioma original y editor directo de plano, ángulo y movimiento de cámara.'
+        },
+        block_6: {
+          id: 'block_6',
+          stepNum: 6,
+          icon: '🔍',
+          shortTitle: 'Ampliar y Copiar',
+          title: 'Paso 6: Ampliar y Copiar por Partes',
+          desc: 'Amplía cada fragmento para ver y copiar por separado el movimiento de cámara, las acciones en inglés y el diálogo.'
+        }
+      };
+
+      var OBJETIVOS_OPTIONS = [
+        'Video viral / historia con final inesperado pero 100% coherente',
+        'Contar una historia emotiva que conecte con la audiencia',
+        'Mostrar el valor o transformación de un producto / servicio',
+        'Educar o explicar una idea de forma visual y clara',
+        'Inspirar o transmitir un mensaje reflexivo',
+        'Crear suspenso o intriga cinematográfica'
+      ];
+
+      var PLATAFORMAS_OPTIONS = [
+        { label: 'TikTok / Reels / Shorts (9:16 Vertical)', aspect: '9:16 Vertical' },
+        { label: 'YouTube / Web (16:9 Horizontal)', aspect: '16:9 Horizontal' },
+        { label: 'Instagram Feed (4:5 Vertical)', aspect: '4:5 Vertical' },
+        { label: 'Facebook Video (16:9 o 4:5)', aspect: '16:9 Horizontal' },
+        { label: 'Cine / Cortometraje (2.39:1 Panorámico)', aspect: '2.39:1 Cinematográfico' }
+      ];
+
+      var DURACIONES_OPTIONS = [
+        { label: '15 segundos', seconds: 15 },
+        { label: '30 segundos', seconds: 30 },
+        { label: '45 segundos', seconds: 45 },
+        { label: '60 segundos', seconds: 60 },
+        { label: '90 segundos', seconds: 90 },
+        { label: '2 a 3 minutos', seconds: 150 }
+      ];
+
+      var SHOT_TYPES = [
+        'Plano general',
+        'Plano entero',
+        'Plano americano',
+        'Plano medio',
+        'Plano medio corto',
+        'Primer plano',
+        'Primerísimo primer plano',
+        'Plano detalle',
+        'Plano secuencia / seguimiento'
+      ];
+
+      var ANGLE_TYPES = [
+        'Ángulo normal (a la altura de los ojos)',
+        'Ángulo contrapicado (desde abajo)',
+        'Ángulo picado (desde arriba)',
+        'Plano cenital (desde arriba 90°)',
+        'Plano de perfil (lateral)',
+        'Ángulo holandés (ligeramente inclinado)'
+      ];
+
+      var CAMERA_MOVEMENTS = [
+        { es: 'Cámara en mano', en: 'Handheld camera movement with natural subtle micro-motion' },
+        { es: 'Toma fija (sin movimiento)', en: 'Static shot, locked-off camera, no camera movement' },
+        { es: 'Zoom in lento', en: 'Smooth slow zoom-in camera movement toward the subject' },
+        { es: 'Zoom out suave', en: 'Smooth slow zoom-out camera movement revealing the surroundings' },
+        { es: 'Seguimiento al personaje', en: 'Smooth tracking camera movement following the character naturally' },
+        { es: 'Paneo lateral suave', en: 'Smooth slow horizontal pan camera movement across the scene' },
+        { es: 'Travelling / Dolly hacia adelante', en: 'Smooth subtle dolly-in forward camera movement into the scene' }
+      ];
+
+      var CHAR_STYLE_PRESETS = [
+        'Ropa casual cotidiana real, textura natural, sin maquillaje exagerado',
+        'Vestimenta formal elegante, telas naturales con pliegues reales',
+        'Estilo urbano moderno, chaqueta de tela orgánica y detalles reales',
+        'Ropa de trabajo / oficio auténtica, ligeramente desgastada por el uso',
+        'Estilo cinematográfico clásico atemporal, tonos sobrios y naturales'
+      ];
+
+      // =====================================================================
+      // REGLA DE TOMA FIJA POR DEFECTO EN PLANOS CERRADOS
+      // =====================================================================
+      function isTightShotNoCameraMove(shotType) {
+        var s = String(shotType || '').toLowerCase().trim();
+        return (
+          s === 'primer plano' ||
+          s === 'primerísimo primer plano' ||
+          s === 'plano detalle' ||
+          s.indexOf('primer plano') !== -1 ||
+          s.indexOf('primerísimo') !== -1 ||
+          s.indexOf('detalle') !== -1
+        );
+      }
+
+      function enforceCameraDefaultForShot(frag) {
+        if (!frag) return;
+        if (isTightShotNoCameraMove(frag.shotType)) {
+          frag.cameraMovementEs = 'Toma fija (sin movimiento)';
+        }
+      }
+
+      // =====================================================================
+      // ESTADO DE LA APLICACIÓN Y PERSISTENCIA
+      // =====================================================================
+      var STORAGE_KEY = 'fredega_prompts_v11_state';
+      var HISTORY_KEY = 'fredega_prompts_v11_history';
+
+      function createDefaultState() {
+        return {
+          shared: {
+            objetivo: '',
+            objetivoDetalle: '',
+            plataforma: '',
+            relacionAspecto: '9:16 Vertical',
+            duracionTotal: '30 segundos',
+            duracionPersonalizada: '',
+            estiloVisual: 'Cinematográfico hiperrealista',
+            ubicacionTipo: 'real',
+            pais: '',
+            ciudad: '',
+            mundoFicticioDesc: '',
+            lugar: '',
+            iluminacion: 'Iluminación natural cinematográfica coherente con la escena',
+            ideaInicial: ''
+          },
+          b1: {
+            storyEs: '',
+            pasteDrawerOpen: false,
+            editDrawerOpen: false,
+            editInstruction: '',
+            characters: [],
+            fragments: [],
+            englishSynced: false,
+            insertDrawerSlot: null,
+            insertPromptText: '',
+            insertShotType: '',
+            insertAngle: '',
+            insertCam: 'Cámara en mano'
+          },
+          b2: {
+            viewMode: '3_vistas_verticales',
+            locations: [],
+            prompts: []
+          },
+          b4: {
+            insertDrawerSlot: null,
+            insertPromptText: '',
+            insertShotType: '',
+            insertAngle: '',
+            insertCam: 'Cámara en mano'
+          }
+        };
+      }
+
+      function normalizeFragment(f, i) {
+        var baseFrame = f.firstFrameDescEs || f.initialFrameEs || f.actionEs || '';
+        var shot = f.shotType || 'Plano medio';
+        var cam = f.cameraMovementEs || (isTightShotNoCameraMove(shot) ? 'Toma fija (sin movimiento)' : 'Cámara en mano');
+        var norm = {
+          id: f.id || ('frag_' + (i + 1) + '_' + Math.random().toString(36).slice(2, 6)),
+          visible: f.visible !== undefined ? Boolean(f.visible) : true,
+          shotType: shot,
+          angle: f.angle || 'Ángulo normal (a la altura de los ojos)',
+          cameraMovementEs: cam,
+          speakerEs: f.speakerEs || '',
+          actionEs: f.actionEs || '',
+          dialogueEs: f.dialogueEs || '',
+          initialFrameEs: baseFrame,
+          firstFrameDescEs: baseFrame,
+          editingFrameOnlyOpen: Boolean(f.editingFrameOnlyOpen),
+          frameEditInstruction: f.frameEditInstruction || '',
+          endFrameEs: f.endFrameEs || '',
+          wantEndFrame: Boolean(f.wantEndFrame),
+          isContinuous: i === 0 ? false : Boolean(f.isContinuous),
+          estimatedSeconds: Number(f.estimatedSeconds) || 8,
+          actionEn: f.actionEn || '',
+          needsEnSync: Boolean(f.needsEnSync) || Boolean((f.actionEs || '').trim() && !(f.actionEn || '').trim()),
+          editingGlobalOpen: Boolean(f.editingGlobalOpen),
+          editGlobalExtraReq: f.editGlobalExtraReq || '',
+          splittingOpen: Boolean(f.splittingOpen),
+          splitInstruction: f.splitInstruction || ''
+        };
+        enforceCameraDefaultForShot(norm);
+        return norm;
+      }
+
+      function loadState() {
+        var def = createDefaultState();
+        try {
+          var raw = safeGetItem(STORAGE_KEY);
+          if (!raw) return def;
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            if (parsed.shared) {
+              for (var k in parsed.shared) {
+                if (Object.prototype.hasOwnProperty.call(parsed.shared, k)) {
+                  def.shared[k] = parsed.shared[k];
+                }
+              }
+            }
+            if (parsed.b1) {
+              for (var k1 in parsed.b1) {
+                if (Object.prototype.hasOwnProperty.call(parsed.b1, k1)) {
+                  def.b1[k1] = parsed.b1[k1];
+                }
+              }
+              if (Array.isArray(def.b1.fragments)) {
+                def.b1.fragments = def.b1.fragments.map(normalizeFragment);
+              }
+            }
+            if (parsed.b2) {
+              if (parsed.b2.viewMode) def.b2.viewMode = parsed.b2.viewMode;
+              if (Array.isArray(parsed.b2.locations)) def.b2.locations = parsed.b2.locations;
+              if (Array.isArray(parsed.b2.prompts)) def.b2.prompts = parsed.b2.prompts;
+            }
+            if (parsed.b4) {
+              for (var k4 in parsed.b4) {
+                if (Object.prototype.hasOwnProperty.call(parsed.b4, k4)) {
+                  def.b4[k4] = parsed.b4[k4];
+                }
+              }
+            }
+          }
+        } catch (e) {}
+        return def;
+      }
+
+      function saveState() {
+        try {
+          safeSetItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        renderHeaderStepsNav();
+      }
+
+      function loadHistory() {
+        try {
+          var raw = safeGetItem(HISTORY_KEY);
+          var arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveToHistory(label) {
+        try {
+          var snapshot = JSON.parse(JSON.stringify(state));
+          var now = new Date();
+          var dateStr = now.toLocaleDateString('es-ES') + ' ' + now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+          historyItems.unshift({
+            label: label || 'Proyecto guardado',
+            date: dateStr,
+            snapshot: snapshot
+          });
+          if (historyItems.length > 15) historyItems = historyItems.slice(0, 15);
+          safeSetItem(HISTORY_KEY, JSON.stringify(historyItems));
+          updateHistoryBadge();
+        } catch (e) {}
+      }
+
+      function updateHistoryBadge() {
+        var badge = document.getElementById('historyCountBadge');
+        if (badge) badge.textContent = String(historyItems.length);
+      }
+
+      var state = loadState();
+      var historyItems = loadHistory();
+      var currentView = 'home';
+      var activeBlockId = 'block_1';
+      var isBusy = false;
+      var toastTimer = null;
+
+      // =====================================================================
+      // MEMORIA INDEPENDIENTE DE SCROLL Y ANCLAJE POR BLOQUE
+      // =====================================================================
+      var scrollMemory = {};
+      try {
+        var savedMem = safeSessionGet('fredega_scroll_memory_v11');
+        if (savedMem) scrollMemory = JSON.parse(savedMem) || {};
+      } catch (e) {}
+
+      function getViewKey() {
+        return currentView === 'home' ? 'home' : activeBlockId;
+      }
+
+      function saveScrollPositionForCurrentView() {
+        var key = getViewKey();
+        var y = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+        var anchor = '';
+        var anchors = document.querySelectorAll('[data-scroll-anchor]');
+        for (var i = 0; i < anchors.length; i++) {
+          var rect = anchors[i].getBoundingClientRect();
+          if (rect.top <= 160 && rect.bottom >= 60) {
+            anchor = anchors[i].getAttribute('data-scroll-anchor');
+            break;
+          }
+        }
+        scrollMemory[key] = { y: y, anchor: anchor };
+        try {
+          safeSessionSet('fredega_scroll_memory_v11', JSON.stringify(scrollMemory));
+        } catch (e) {}
+      }
+
+      function restoreScrollPositionForCurrentView() {
+        var key = getViewKey();
+        var record = scrollMemory[key];
+        if (!record) {
+          window.scrollTo(0, 0);
+          return;
+        }
+        requestAnimationFrame(function () {
+          if (record.anchor) {
+            var el = document.querySelector('[data-scroll-anchor="' + record.anchor + '"]');
+            if (el) {
+              el.scrollIntoView({ behavior: 'auto', block: 'start' });
+              el.classList.add('scroll-highlight');
+              setTimeout(function () {
+                el.classList.remove('scroll-highlight');
+              }, 1200);
+              return;
+            }
+          }
+          window.scrollTo(0, record.y || 0);
+        });
+      }
+
+      var scrollSaveTimeout = null;
+      window.addEventListener('scroll', function () {
+        if (scrollSaveTimeout) clearTimeout(scrollSaveTimeout);
+        scrollSaveTimeout = setTimeout(saveScrollPositionForCurrentView, 120);
+      }, { passive: true });
+
+      function openBlock(blockId) {
+        if (!BLOCKS[blockId]) return;
+        saveScrollPositionForCurrentView();
+        currentView = 'block';
+        activeBlockId = blockId;
+        renderApp();
+        restoreScrollPositionForCurrentView();
+        if (blockId === 'block_5' || blockId === 'block_6') {
+          autoSyncEnglishActionsIfNeeded();
+        }
+      }
+
+      function goHome() {
+        saveScrollPositionForCurrentView();
+        currentView = 'home';
+        renderApp();
+        restoreScrollPositionForCurrentView();
+      }
+
+      // =====================================================================
+      // UTILIDADES GENERALES, CLIPBOARD, DIALECTO Y BOCETOS SVG
+      // =====================================================================
+      function escapeHTML(str) {
+        return String(str === undefined || str === null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg) {
+        var box = document.getElementById('toastBox');
+        if (!box) return;
+        box.textContent = msg;
+        box.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          box.classList.remove('show');
+        }, 2600);
+      }
+
+      function copyText(text, successMsg) {
+        var clean = String(text || '').trim();
+        if (!clean) {
+          showToast('⚠️ No hay texto para copiar todavía');
+          return;
+        }
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = clean;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(successMsg || '📋 Copiado al portapapeles');
+        } catch (e) {
+          showToast('⚠️ No se pudo copiar automáticamente');
+        }
+      }
+
+      function getEffectiveDurationLabel() {
+        var custom = (state.shared.duracionPersonalizada || '').trim();
+        return custom || state.shared.duracionTotal || '30 segundos';
+      }
+
+      function getWorldOrLocationSummary() {
+        if (state.shared.ubicacionTipo === 'ficticio') {
+          var wDesc = (state.shared.mundoFicticioDesc || '').trim();
+          var wLug = (state.shared.lugar || '').trim();
+          if (wDesc && wLug) return 'Mundo ficticio (' + wDesc + '), escenario específico: ' + wLug;
+          return wDesc || wLug || '';
+        }
+        var parts = [];
+        if ((state.shared.lugar || '').trim()) parts.push(state.shared.lugar.trim());
+        if ((state.shared.ciudad || '').trim()) parts.push(state.shared.ciudad.trim());
+        if ((state.shared.pais || '').trim()) parts.push(state.shared.pais.trim());
+        return parts.join(', ');
+      }
+
+      function getDialectBadgeEs() {
+        if (state.shared.ubicacionTipo === 'ficticio') {
+          return 'Voz acorde al mundo ficticio';
+        }
+        var c = (state.shared.ciudad || '').trim();
+        var p = (state.shared.pais || '').trim();
+        if (c && p) return 'Voz con acento natural de ' + c + ', ' + p;
+        if (p) return 'Voz con acento natural de ' + p;
+        return 'Español natural';
+      }
+
+      function getDialectInstructionEn() {
+        if (state.shared.ubicacionTipo === 'ficticio') {
+          return 'natural, authentic Spanish voice cadence matching the fictional world atmosphere';
+        }
+        var c = (state.shared.ciudad || '').trim();
+        var p = (state.shared.pais || '').trim();
+        if (c && p) {
+          return 'authentic, natural regional Spanish voice accent, cadence, and pronunciation from ' + c + ', ' + p + ' (matching ' + c + ', NOT a generic, neutral, or foreign accent)';
+        }
+        if (p) {
+          return 'authentic, natural Spanish voice accent and cadence from ' + p;
+        }
+        return 'natural, authentic Spanish voice accent and cadence';
+      }
+
+      function renderShotSketchSVG(shotType, angle) {
+        var s = (shotType || '').toLowerCase();
+        var a = (angle || '').toLowerCase();
+        var headR = 9;
+        var headY = 26;
+        var bodyTop = 36;
+        var bodyBottom = 68;
+        var showLegs = true;
+
+        if (s.indexOf('primerísimo') !== -1 || s.indexOf('detalle') !== -1) {
+          headR = 22;
+          headY = 44;
+          bodyTop = 68;
+          bodyBottom = 86;
+          showLegs = false;
+        } else if (s.indexOf('primer plano') !== -1) {
+          headR = 17;
+          headY = 38;
+          bodyTop = 57;
+          bodyBottom = 84;
+          showLegs = false;
+        } else if (s.indexOf('medio corto') !== -1) {
+          headR = 13;
+          headY = 31;
+          bodyTop = 46;
+          bodyBottom = 84;
+          showLegs = false;
+        } else if (s.indexOf('medio') !== -1) {
+          headR = 11;
+          headY = 28;
+          bodyTop = 41;
+          bodyBottom = 82;
+          showLegs = false;
+        } else if (s.indexOf('americano') !== -1) {
+          headR = 9;
+          headY = 24;
+          bodyTop = 34;
+          bodyBottom = 64;
+          showLegs = true;
+        } else if (s.indexOf('general') !== -1) {
+          headR = 5;
+          headY = 34;
+          bodyTop = 40;
+          bodyBottom = 56;
+          showLegs = true;
+        }
+
+        var tiltTransform = '';
+        if (a.indexOf('holandés') !== -1) {
+          tiltTransform = ' transform="rotate(-8 65 45)"';
+        } else if (a.indexOf('contrapicado') !== -1) {
+          tiltTransform = ' transform="translate(0,-4) scale(1.04)"';
+        } else if (a.indexOf('picado') !== -1) {
+          tiltTransform = ' transform="translate(0,5) scale(0.95)"';
+        }
+
+        return (
+          '<svg width="130" height="86" viewBox="0 0 130 86" style="width:100%;height:auto;display:block;border-radius:8px;background:#060a14;" aria-hidden="true">' +
+            '<g' + tiltTransform + '>' +
+              '<rect x="6" y="6" width="118" height="74" rx="6" fill="none" stroke="#334873" stroke-width="1.2" stroke-dasharray="3 2" />' +
+              '<line x1="45" y1="6" x2="45" y2="80" stroke="#1e293b" stroke-width="0.8" />' +
+              '<line x1="85" y1="6" x2="85" y2="80" stroke="#1e293b" stroke-width="0.8" />' +
+              '<line x1="6" y1="31" x2="124" y2="31" stroke="#1e293b" stroke-width="0.8" />' +
+              '<line x1="6" y1="55" x2="124" y2="55" stroke="#1e293b" stroke-width="0.8" />' +
+              '<circle cx="65" cy="' + headY + '" r="' + headR + '" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="1.8" />' +
+              '<path d="M ' + (65 - headR * 1.45) + ' ' + bodyBottom + ' Q 65 ' + (bodyTop - 4) + ' ' + (65 + headR * 1.45) + ' ' + bodyBottom + '" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-width="1.8" />' +
+              (showLegs
+                ? '<line x1="59" y1="' + bodyBottom + '" x2="57" y2="78" stroke="#38bdf8" stroke-width="1.8" /><line x1="71" y1="' + bodyBottom + '" x2="73" y2="78" stroke="#38bdf8" stroke-width="1.8" />'
+                : '') +
+            '</g>' +
+          '</svg>'
+        );
+      }
+
+      // =====================================================================
+      // CLIENTE GEMINI CON DETECCIÓN AUTOMÁTICA DE MODELO Y REINTENTOS
+      // =====================================================================
+      function callGemini(promptText, expectJson) {
+        var modelsToTry = detectedModelCache
+          ? [detectedModelCache].concat(GEMINI_MODELS_CHAIN.filter(function (m) { return m !== detectedModelCache; }))
+          : GEMINI_MODELS_CHAIN.slice();
+
+        var idx = 0;
+
+        function tryNext() {
+          if (idx >= modelsToTry.length) {
+            return Promise.reject(new Error('No se pudo conectar con el servicio de IA.'));
+          }
+          var model = modelsToTry[idx++];
+          var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + encodeURIComponent(DEFAULT_GEMINI_API_KEY);
+
+          var payload = {
+            contents: [{ parts: [{ text: promptText }] }],
+            generationConfig: {
+              temperature: 0.72
+            }
+          };
+
+          if (expectJson) {
+            payload.generationConfig.responseMimeType = 'application/json';
+          }
+
+          return fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          }).then(function (res) {
+            if (!res.ok) {
+              return tryNext();
+            }
+            return res.json();
+          }).then(function (data) {
+            if (!data || !data.candidates || !data.candidates[0] || !data.candidates[0].content) {
+              return tryNext();
+            }
+            var parts = data.candidates[0].content.parts || [];
+            var out = parts.map(function (p) { return p.text || ''; }).join('').trim();
+            if (!out) return tryNext();
+            detectedModelCache = model;
+            return out;
+          }).catch(function () {
+            return tryNext();
+          });
+        }
+
+        return tryNext();
+      }
+
+      function parseJsonSafe(rawText) {
+        try {
+          var cleaned = String(rawText || '').replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+          return JSON.parse(cleaned);
+        } catch (e) {
+          var start = rawText.indexOf('{');
+          var end = rawText.lastIndexOf('}');
+          if (start !== -1 && end > start) {
+            try {
+              return JSON.parse(rawText.slice(start, end + 1));
+            } catch (e2) {}
+          }
+          return null;
+        }
+      }
+
+      // =====================================================================
+      // LÓGICA PASO 1: GENERACIÓN DE HISTORIA, EDICIÓN Y PLANOS
+      // =====================================================================
+      function validateStep1MandatoryFields() {
+        if (!(state.shared.objetivo || '').trim() && !(state.shared.objetivoDetalle || '').trim()) {
+          showToast('⚠️ Selecciona o escribe primero el objetivo de la historia');
+          return false;
+        }
+        if (!(state.shared.plataforma || '').trim()) {
+          showToast('⚠️ Selecciona primero dónde será publicado');
+          return false;
+        }
+        if (state.shared.ubicacionTipo === 'real') {
+          if (!(state.shared.pais || '').trim() || !(state.shared.ciudad || '').trim()) {
+            showToast('⚠️ Escribe el país y la ciudad donde se desarrolla la historia');
+            return false;
+          }
+        } else {
+          if (!(state.shared.mundoFicticioDesc || '').trim()) {
+            showToast('⚠️ Describe cómo es ese mundo que no existe');
+            return false;
+          }
+        }
+        return true;
+      }
+
+      function handleGenerateBookStory() {
+        if (!validateStep1MandatoryFields()) return;
+        if (isBusy) return;
+
+        isBusy = true;
+        renderApp();
+
+        var objFinal = state.shared.objetivo + (state.shared.objetivoDetalle ? ' (' + state.shared.objetivoDetalle.trim() + ')' : '');
+        var isViralUnexpected = (state.shared.objetivo || '').toLowerCase().indexOf('final inesperado') !== -1;
+        var durLabel = getEffectiveDurationLabel();
+        var locSummary = getWorldOrLocationSummary();
+
+        var prompt =
+          'Escribe una historia en español narrada como si estuviese escrita en un libro.\n\n' +
+          'DATOS OBLIGATORIOS DEL PROYECTO:\n' +
+          '- Objetivo: ' + objFinal + '\n' +
+          '- Plataforma de publicación: ' + state.shared.plataforma + ' (' + state.shared.relacionAspecto + ')\n' +
+          '- Duración total aproximada al llevarse a video: ' + durLabel + '\n' +
+          '- Ubicación o mundo donde ocurre: ' + locSummary + '\n' +
+          '- Estilo visual: ' + state.shared.estiloVisual + '\n' +
+          (state.shared.ideaInicial ? '- Idea o tema base: ' + state.shared.ideaInicial.trim() + '\n' : '') +
+          '\nREGLAS OBLIGATORIAS DE ESCRITURA:\n' +
+          '1. Devuelve ÚNICAMENTE la historia en prosa literaria en español (sin títulos técnicos, sin numeración de escenas, sin notas de cámara ni explicaciones previas o finales).\n' +
+          '2. GANCHO DESDE EL SEGUNDO 0 / SEGUNDO 1: La primera oración y acción visual deben atrapar inmediatamente la atención del lector/espectador desde el primer instante.\n' +
+          '3. COHERENCIA NARRATIVA ESTRICTA: Toda la historia debe tener lógica impecable de causa y efecto, motivaciones claras de cada personaje y un desarrollo fácil de entender de principio a fin.\n' +
+          (isViralUnexpected
+            ? '4. FINAL INESPERADO PERO COHERENTE: Construye un giro final sorprendente e inesperado que deje impacto, pero que encaje 100% con las pistas previas de la historia.\n'
+            : '4. Cierre memorable y coherente con el objetivo elegido.\n') +
+          '5. LENGUAJE CLARO Y NATURAL: Usa español cotidiano fácil de entender, con acciones visuales simples y diálogos naturales y nada forzados. Evita exagerar modismos regionales o muletillas estereotipadas (no abuses de expresiones como "su merced", "ajá", "eche" o jerga exagerada).\n' +
+          '6. Ajusta la extensión del relato para que corresponda naturalmente a una duración de ' + durLabel + '.';
+
+        callGemini(prompt, false).then(function (storyText) {
+          state.b1.storyEs = storyText.trim();
+          state.b1.characters = [];
+          state.b1.fragments = [];
+          state.b1.englishSynced = false;
+          state.b1.editDrawerOpen = false;
+          saveState();
+          saveToHistory('Historia: ' + state.b1.storyEs.slice(0, 42) + '...');
+          showToast('📖 Historia generada · Creando personajes y planos...');
+          return buildCharactersAndShotsFromCurrentStory();
+        }).catch(function () {
+          showToast('⚠️ No se pudo generar la historia. Intenta nuevamente.');
+        }).finally(function () {
+          isBusy = false;
+          renderApp();
+        });
+      }
+
+      function handleApplyStoryEdit() {
+        var instr = (state.b1.editInstruction || '').trim();
+        if (!instr) {
+          showToast('⚠️ Escribe primero qué quieres cambiar');
+          return;
+        }
+        if (isBusy) return;
+        isBusy = true;
+        renderApp();
+
+        var prompt =
+          'Modifica la siguiente historia en español aplicando exactamente el cambio solicitado por el usuario.\n\n' +
+          'HISTORIA ACTUAL:\n' + state.b1.storyEs + '\n\n' +
+          'CAMBIO SOLICITADO:\n' + instr + '\n\n' +
+          'REGLAS:\n' +
+          '- Devuelve únicamente la historia completa actualizada en prosa estilo libro en español.\n' +
+          '- Mantén el gancho desde el primer segundo, total coherencia de causa y efecto, acciones simples y diálogos naturales sin modismos exagerados.';
+
+        callGemini(prompt, false).then(function (updated) {
+          state.b1.storyEs = updated.trim();
+          state.b1.editDrawerOpen = false;
+          state.b1.editInstruction = '';
+          state.b1.characters = [];
+          state.b1.fragments = [];
+          state.b1.englishSynced = false;
+          saveState();
+          saveToHistory('Historia editada: ' + state.b1.storyEs.slice(0, 42) + '...');
+          showToast('✨ Historia actualizada · Sincronizando planos...');
+          return buildCharactersAndShotsFromCurrentStory();
+        }).catch(function () {
+          showToast('⚠️ Error al aplicar el cambio');
+        }).finally(function () {
+          isBusy = false;
+          renderApp();
+        });
+      }
+
+      function buildLocalFallbackFragments(storyText) {
+        var chunks = String(storyText || '')
+          .split(/\n\s*\n|(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/)
+          .map(function (s) { return s.trim(); })
+          .filter(function (s) { return s.length > 8; });
+
+        if (!chunks.length) {
+          chunks = [String(storyText || 'Escena inicial de la historia').trim() || 'Escena inicial de la historia'];
+        }
+
+        return chunks.slice(0, 8).map(function (part, idx) {
+          var quoteMatch = part.match(/[«"]([^»"]+)[»"]/);
+          var dialogueEs = quoteMatch ? quoteMatch[1].trim() : '';
+          var actionClean = part.replace(/[«"][^»"]+[»"]/g, '').replace(/\s{2,}/g, ' ').trim() || part;
+          var sType = idx === 0 ? 'Plano medio' : (idx % 2 === 1 ? 'Primer plano' : 'Plano medio corto');
+          return normalizeFragment({
+            shotType: sType,
+            angle: 'Ángulo normal (a la altura de los ojos)',
+            cameraMovementEs: isTightShotNoCameraMove(sType) ? 'Toma fija (sin movimiento)' : 'Cámara en mano',
+            speakerEs: dialogueEs ? 'Personaje' : '',
+            actionEs: actionClean,
+            actionEn: '',
+            dialogueEs: dialogueEs,
+            initialFrameEs: actionClean,
+            firstFrameDescEs: actionClean,
+            isContinuous: idx > 0,
+            needsEnSync: true,
+            estimatedSeconds: 8
+          }, idx);
+        });
+      }
+
+      function buildCharactersAndShotsFromCurrentStory() {
+        if (!(state.b1.storyEs || '').trim()) {
+          showToast('⚠️ Primero genera o pega una historia');
+          return Promise.resolve();
+        }
+
+        var durLabel = getEffectiveDurationLabel();
+        var locSummary = getWorldOrLocationSummary();
+
+        var prompt =
+          'Analiza la siguiente historia en español y devuelve un objeto JSON válido con exactamente dos claves: "characters" y "fragments".\n\n' +
+          'CONTEXTO DEL PROYECTO:\n' +
+          '- Duración total objetivo: ' + durLabel + '\n' +
+          '- Ubicación / Mundo: ' + (locSummary || 'Escenario realista') + '\n' +
+          '- Estilo visual: ' + state.shared.estiloVisual + '\n\n' +
+          'REGLAS OBLIGATORIAS PARA "characters" (array de objetos):\n' +
+          '- Haz un análisis exhaustivo de TODA la historia para detectar CADA personaje individual (protagonista, antagonista, secundarios, acompañantes, testigos, autoridades, etc.) Y CADA grupo de extras o personas mencionadas (por ejemplo: "Transeúntes en la acera", "Personas que salen corriendo", "Clientes del local").\n' +
+          '- NUNCA devuelvas solo un personaje si en la historia aparecen o se mencionan más personas o grupos de extras. Crea un objeto independiente por cada personaje o grupo de extras identificado.\n' +
+          '- Cada objeto debe tener: "name" (nombre claro y específico del personaje o grupo extra en español, ej. "Camila", "Oficial Ramírez", "Transeúntes / Extras"), "descriptionEs" (descripción detallada de CÓMO ES físicamente: edad aproximada, complexión, estatura, rasgos faciales, cabello, piel, expresión natural y postura en español), "styleEs" (cómo va vestido y su estilo visual acorde a "' + state.shared.estiloVisual + '" y al lugar/mundo en español).\n\n' +
+          'REGLAS PARA "fragments" (array de objetos):\n' +
+          '- Divide la historia en fragmentos de aproximadamente 7 a 10 segundos cuando haya un cambio brusco de plano o escena (contraplano, cambio de personaje que habla o acción clave), ajustando el número total de fragmentos para cubrir aproximadamente ' + durLabel + '.\n' +
+          '- Cada fragmento debe tener exactamente estas claves:\n' +
+          '  * "shotType": elige uno de ' + JSON.stringify(SHOT_TYPES) + '\n' +
+          '  * "angle": elige uno de ' + JSON.stringify(ANGLE_TYPES) + '\n' +
+          '  * "cameraMovementEs": si shotType es "Primer plano", "Primerísimo primer plano" o "Plano detalle", usa OBLIGATORIAMENTE "Toma fija (sin movimiento)". Para los demás planos usa "Cámara en mano" por defecto o uno de ["Cámara en mano", "Toma fija (sin movimiento)", "Zoom in lento", "Zoom out suave", "Seguimiento al personaje", "Paneo lateral suave", "Travelling / Dolly hacia adelante"]\n' +
+          '  * "speakerEs": nombre del personaje que habla en ese momento (o "" si nadie habla)\n' +
+          '  * "actionEs": descripción visual clara en español de lo que ocurre en este fragmento, con gestos sutiles y nunca exagerados\n' +
+          '  * "actionEn": traducción cinematográfica natural y precisa al INGLÉS de "actionEs" (solo la acción visual en inglés, movimientos sutiles y nunca exagerados, SIN incluir diálogos)\n' +
+          '  * "dialogueEs": diálogo exacto que se dice en este momento en español cotidiano natural sin clichés exagerados (o "" si nadie habla)\n' +
+          '  * "initialFrameEs": descripción visual estática y detallada en español de CÓMO COMIENZA exactamente este plano en el segundo 0 (si la historia dice que una mujer tiene una carta en la mano, está sentada o mirando un objeto al iniciar el fragmento, describe explícitamente esa carta en su mano, su postura, expresión sutil y natural, iluminación y entorno visible, SIN narrar la acción posterior ni movimientos de cámara)\n' +
+          '  * "endFrameEs": descripción visual estática en español de cómo termina el plano si hay movimiento de cámara\n' +
+          '  * "isContinuous": true si ocurre inmediatamente después del plano anterior en el mismo lugar y momento; false si es el primer plano o si hubo salto de tiempo o cambio de locación\n' +
+          '  * "estimatedSeconds": número entero entre 6 y 10 según la duración de la acción y el diálogo\n\n' +
+          'HISTORIA:\n' + state.b1.storyEs;
+
+        return callGemini(prompt, true).then(function (rawJson) {
+          var parsed = parseJsonSafe(rawJson);
+          if (!parsed || !Array.isArray(parsed.fragments) || parsed.fragments.length === 0) {
+            throw new Error('JSON inválido');
+          }
+
+          state.b1.characters = Array.isArray(parsed.characters) ? parsed.characters.map(function (c, i) {
+            return {
+              id: 'char_' + (i + 1),
+              name: c.name || ('Personaje ' + (i + 1)),
+              descriptionEs: c.descriptionEs || 'Persona de apariencia real y expresión natural.',
+              styleEs: c.styleEs || CHAR_STYLE_PRESETS[0],
+              editing: false
+            };
+          }) : [];
+
+          state.b1.fragments = parsed.fragments.map(function (f, i) {
+            var norm = normalizeFragment(f, i);
+            norm.firstFrameDescEs = norm.initialFrameEs;
+            norm.needsEnSync = !(norm.actionEn || '').trim();
+            return norm;
+          });
+
+          state.b1.englishSynced = state.b1.fragments.every(function (f) { return Boolean((f.actionEn || '').trim()); });
+          saveState();
+          saveToHistory('Planos creados (' + state.b1.fragments.length + ' fragmentos)');
+          showToast('🎬 Personajes y ' + state.b1.fragments.length + ' planos listos abajo');
+        }).catch(function () {
+          var existingChars = (state.b1.characters && state.b1.characters.length) ? state.b1.characters : [{
+            id: 'char_1',
+            name: 'Personaje principal',
+            descriptionEs: 'Persona de apariencia real, complexión media, expresión serena y natural, coherente con la escena.',
+            styleEs: CHAR_STYLE_PRESETS[0],
+            editing: false
+          }];
+          state.b1.characters = existingChars;
+          state.b1.fragments = buildLocalFallbackFragments(state.b1.storyEs);
+          state.b1.englishSynced = false;
+          saveState();
+          showToast('🎬 Planos base creados desde la historia');
+        });
+      }
+
+      function handleCreateCharactersAndShots() {
+        if (!(state.b1.storyEs || '').trim()) {
+          showToast('⚠️ Primero genera o pega una historia');
+          return;
+        }
+        if (isBusy) return;
+        isBusy = true;
+        renderApp();
+
+        buildCharactersAndShotsFromCurrentStory().finally(function () {
+          isBusy = false;
+          renderApp();
+        });
+      }
+
+      function translateSingleActionToEnglish(actionEs) {
+        var clean = String(actionEs || '').trim();
+        if (!clean) return Promise.resolve('');
+        var prompt =
+          'Translate the following Spanish visual film action into natural, cinematic English for an AI video generator.\n' +
+          'RULES:\n' +
+          '- Describe ONLY the visual movement and body language in English (subtle, realistic gestures, NEVER exaggerated).\n' +
+          '- Do NOT include spoken dialogue or camera movement instructions.\n' +
+          '- Return ONLY the English translation without quotes or commentary.\n\n' +
+          'Spanish action: ' + clean;
+
+        return callGemini(prompt, false).then(function (enText) {
+          return String(enText || '').replace(/^["']|["']$/g, '').trim();
+        }).catch(function () {
+          return 'Subject performs the action naturally in the scene with subtle, unexaggerated gestures: ' + clean;
+        });
+      }
+
+      function handleGenerateEnglishPromptsFromStep1() {
+        var frags = state.b1.fragments || [];
+        if (!frags.length) {
+          showToast('⚠️ Primero crea los planos desde la historia');
+          return;
+        }
+        if (isBusy) return;
+        isBusy = true;
+        renderApp();
+
+        var chain = Promise.resolve();
+        frags.forEach(function (f) {
+          chain = chain.then(function () {
+            return translateSingleActionToEnglish(f.actionEs).then(function (en) {
+              f.actionEn = en;
+              f.needsEnSync = false;
+            });
+          });
+        });
+
+        chain.then(function () {
+          state.b1.englishSynced = true;
+          saveState();
+          showToast('🌐 Prompts en inglés generados y sincronizados para video');
+        }).catch(function () {
+          showToast('⚠️ Error al traducir algunos planos');
+        }).finally(function () {
+          isBusy = false;
+          renderApp();
+        });
+      }
+
+      function autoSyncEnglishActionsIfNeeded() {
+        var pending = (state.b1.fragments || []).filter(function (f) {
+          return (f.actionEs || '').trim() && (!(f.actionEn || '').trim() || f.needsEnSync);
+        });
+        if (!pending.length || isBusy) return;
+
+        isBusy = true;
+        var chain = Promise.resolve();
+        pending.forEach(function (f) {
+          chain = chain.then(function () {
+            return translateSingleActionToEnglish(f.actionEs).then(function (en) {
+              f.actionEn = en;
+              f.needsEnSync = false;
+            });
+          });
+        });
+
+        chain.then(function () {
+          state.b1.englishSynced = true;
+          saveState();
+        }).finally(function () {
+          isBusy = false;
+          if (currentView === 'block' && (activeBlockId === 'block_5' || activeBlockId === 'block_6')) {
+            renderApp();
+          }
+        });
+      }
+
+      // =====================================================================
+      // EDICIÓN SINCRONIZADA DE HISTORIA Y FRAGMENTO EN TODOS LOS BLOQUES
+      // =====================================================================
+      function rebuildStoryFromFragments() {
+        var parts = (state.b1.fragments || [])
+          .filter(function (f) { return f.visible !== false; })
+          .map(function (f) {
+            var act = (f.actionEs || '').trim();
+            var dia = (f.dialogueEs || '').trim();
+            var spk = (f.speakerEs || '').trim();
+            if (dia) {
+              var prefix = spk ? (spk + ': ') : '';
+              return act ? (act + ' ' + prefix + '«' + dia + '»') : (prefix + '«' + dia + '»');
+            }
+            return act;
+          })
+          .filter(Boolean);
+
+        if (parts.length) {
+          state.b1.storyEs = parts.join('\n\n');
+        }
+      }
+
+      function handleSaveSynchronizedFragmentEdit(origIdx, newActionEs, newInitialFrameEs, newDialogueEs, newSpeakerEs, newShotType, newAngle, newCamEs, aiChangeReq) {
+        var frag = state.b1.fragments[origIdx];
+        if (!frag) return;
+        if (isBusy) return;
+
+        var applyFinalUpdate = function (finalActionEs, finalInitialFrameEs, finalDialogueEs, finalSpeakerEs, finalShot, finalAngle, finalCam) {
+          frag.actionEs = finalActionEs.trim();
+          var frameClean = (finalInitialFrameEs || finalActionEs).trim();
+          frag.initialFrameEs = frameClean;
+          frag.firstFrameDescEs = frameClean;
+          frag.dialogueEs = (finalDialogueEs || '').trim();
+          frag.speakerEs = (finalSpeakerEs || '').trim();
+          if (finalShot) frag.shotType = finalShot;
+          if (finalAngle) frag.angle = finalAngle;
+          if (finalCam) frag.cameraMovementEs = finalCam;
+          enforceCameraDefaultForShot(frag);
+          frag.editingGlobalOpen = false;
+          frag.editGlobalExtraReq = '';
+          frag.needsEnSync = true;
+
+          rebuildStoryFromFragments();
+          saveState();
+
+          return translateSingleActionToEnglish(frag.actionEs).then(function (en) {
+            frag.actionEn = en;
+            frag.needsEnSync = false;
+            saveState();
+            saveToHistory('Fragmento ' + (origIdx + 1) + ' sincronizado');
+            showToast('✅ Historia, primer frame y video actualizados en todos los bloques');
+          });
+        };
+
+        var extra = (aiChangeReq || '').trim();
+        if (!extra) {
+          isBusy = true;
+          renderApp();
+          applyFinalUpdate(newActionEs, newInitialFrameEs, newDialogueEs, newSpeakerEs, newShotType, newAngle, newCamEs).finally(function () {
+            isBusy = false;
+            renderApp();
+          });
+          return;
+        }
+
+        isBusy = true;
+        renderApp();
+
+        var prompt =
+          'Actualiza este fragmento audiovisual según el cambio solicitado y devuelve un JSON válido con: "actionEs", "initialFrameEs", "dialogueEs", "speakerEs".\n\n' +
+          'HISTORIA GENERAL:\n' + state.b1.storyEs + '\n\n' +
+          'FRAGMENTO ACTUAL:\n' +
+          '- Acción en español: ' + newActionEs + '\n' +
+          '- Primer frame estático inicial (segundo 0): ' + (newInitialFrameEs || newActionEs) + '\n' +
+          '- Quién habla: ' + (newSpeakerEs || '') + '\n' +
+          '- Diálogo: ' + (newDialogueEs || '') + '\n\n' +
+          'CAMBIO SOLICITADO:\n' + extra + '\n\n' +
+          'REGLAS:\n' +
+          '- "actionEs": describe la acción en español con gestos naturales y nunca exagerados.\n' +
+          '- "initialFrameEs": describe cómo se ve exactamente el primer frame al iniciar el plano (objetos en mano, postura, luz, sin narrar lo que pasa después).\n' +
+          '- "dialogueEs": diálogo natural en español cotidiano sin modismos exagerados (o "" si no hay diálogo).';
+
+        callGemini(prompt, true).then(function (rawJson) {
+          var p = parseJsonSafe(rawJson) || {};
+          return applyFinalUpdate(
+            p.actionEs || newActionEs,
+            p.initialFrameEs || p.firstFrameDescEs || newInitialFrameEs || newActionEs,
+            p.dialogueEs !== undefined ? p.dialogueEs : newDialogueEs,
+            p.speakerEs !== undefined ? p.speakerEs : newSpeakerEs,
+            newShotType,
+            newAngle,
+            newCamEs
+          );
+        }).catch(function () {
+          return applyFinalUpdate(newActionEs, newInitialFrameEs, newDialogueEs, newSpeakerEs, newShotType, newAngle, newCamEs);
+        }).finally(function () {
+          isBusy = false;
+          renderApp();
+        });
+      }
+
+      // =====================================================================
+      // DIVIDIR PLANO Y AGREGAR PLANO EN CUALQUIER POSICIÓN
+      // =====================================================================
+      function handleSplitFragment(origIdx, splitInstruction) {
+        var frag = state.b1.fragments[origIdx];
+        if (!frag) return;
+        if (isBusy) return;
+        isBusy = true;
+        renderApp();
+
+        var instr = (splitInstruction || '').trim();
+        var prompt =
+          'Divide este fragmento de video en DOS planos consecutivos y complementarios. Devuelve un JSON válido con "part1" y "part2".\n\n' +
+          'PLANO ORIGINAL:\n' +
+          '- Plano: ' + frag.shotType + ' | Ángulo: ' + frag.angle + ' | Cámara: ' + frag.cameraMovementEs + '\n' +
+          '- Acción: ' + frag.actionEs + '\n' +
+          '- Primer frame inicial: ' + (frag.firstFrameDescEs || frag.initialFrameEs || frag.actionEs) + '\n' +
+          '- Diálogo: ' + (frag.dialogueEs || 'Ninguno') + '\n' +
+          (instr ? '- Instrucción de división: ' + instr + '\n' : '') +
+          '\nCada parte ("part1" y "part2") debe tener: "shotType", "angle", "cameraMovementEs", "speakerEs", "actionEs", "initialFrameEs", "dialogueEs", "estimatedSeconds" (4 a 6). "part2.isContinuous" debe ser true.';
+
+        callGemini(prompt, true).then(function (rawJson) {
+          var p = parseJsonSafe(rawJson);
+          if (!p || !p.part1 || !p.part2) throw new Error('Split invalid');
+
+          var f1 = normalizeFragment(p.part1, origIdx);
+          f1.firstFrameDescEs = f1.initialFrameEs;
+          f1.isContinuous = frag.isContinuous;
+          f1.needsEnSync = true;
+
+          var f2 = normalizeFragment(p.part2, origIdx + 1);
+          f2.firstFrameDescEs = f2.initialFrameEs;
+          f2.isContinuous = true;
+          f2.needsEnSync = true;
+
+          state.b1.fragments.splice(origIdx, 1, f1, f2);
+          rebuildStoryFromFragments();
+          saveState();
+
+          return Promise.all([
+            translateSingleActionToEnglish(f1.actionEs).then(function (en) { f1.actionEn = en; f1.needsEnSync = false; }),
+            translateSingleActionToEnglish(f2.actionEs).then(function (en) { f2.actionEn = en; f2.needsEnSync = false; })
+          ]).then(function () {
+            saveState();
+            showToast('✂️ Plano dividido en dos planos consecutivos');
+          });
+        }).catch(function () {
+          var half = Math.max(4, Math.round((frag.estimatedSeconds || 8) / 2));
+          var f1 = normalizeFragment({
+            shotType: frag.shotType,
+            angle: frag.angle,
+            cameraMovementEs: frag.cameraMovementEs,
+            speakerEs: frag.speakerEs,
+            actionEs: 'Primera parte: ' + (frag.actionEs || ''),
+            initialFrameEs: frag.firstFrameDescEs || frag.initialFrameEs || frag.actionEs,
+            dialogueEs: frag.dialogueEs,
+            isContinuous: frag.isContinuous,
+            estimatedSeconds: half,
+            needsEnSync: true
+          }, origIdx);
+          var f2 = normalizeFragment({
+            shotType: 'Primer plano',
+            angle: frag.angle,
+            cameraMovementEs: 'Toma fija (sin movimiento)',
+            speakerEs: '',
+            actionEs: instr || ('Segunda parte de la escena: ' + (frag.actionEs || '')),
+            initialFrameEs: instr || ('Continuación visual de la escena: ' + (frag.actionEs || '')),
+            dialogueEs: '',
+            isContinuous: true,
+            estimatedSeconds: half,
+            needsEnSync: true
+          }, origIdx + 1);
+          state.b1.fragments.splice(origIdx, 1, f1, f2);
+          rebuildStoryFromFragments();
+          saveState();
+          showToast('✂️ Plano dividido');
+        }).finally(function () {
+          isBusy = false;
+          renderApp();
+        });
+      }
+
+      function handleInsertFragmentAt(slotIndex, descriptionEs, shotType, angle, camEs, sourceScope) {
+        var desc = (descriptionEs || '').trim();
+        if (!desc) {
+          showToast('⚠️ Describe qué plano quieres agregar');
+          return;
+        }
+        if (isBusy) return;
+        isBusy = true;
+        renderApp();
+
+        var chosenShot = shotType || 'Primer plano';
+        var chosenAngle = angle || 'Ángulo normal (a la altura de los ojos)';
+        var chosenCam = isTightShotNoCameraMove(chosenShot)
+          ? 'Toma fija (sin movimiento)'
+          : (camEs || 'Cámara en mano');
+
+        var prompt =
+          'Crea un nuevo plano audiovisual a partir de esta descripción en español y devuelve un JSON válido con: "actionEs", "initialFrameEs", "dialogueEs", "speakerEs", "estimatedSeconds".\n\n' +
+          'DESCRIPCIÓN DEL PLANO A AGREGAR:\n' + desc + '\n' +
+          'CONTEXTO DE LA HISTORIA:\n' + state.b1.storyEs + '\n\n' +
+          'REGLAS:\n' +
+          '- "actionEs": describe la acción visual en español con gestos naturales y nunca exagerados.\n' +
+          '- "initialFrameEs": describe únicamente cómo se ve de forma estática el primer frame al iniciar el plano (objetos, postura, mirada, luz, sin narrar lo que ocurre después ni movimientos de cámara).\n' +
+          '- "dialogueEs": diálogo en español natural si aplica, o "" si no hay diálogo.\n' +
+          '- "estimatedSeconds": número entre 5 y 9.';
+
+        callGemini(prompt, true).then(function (rawJson) {
+          var p = parseJsonSafe(rawJson) || {};
+          var newFrag = normalizeFragment({
+            shotType: chosenShot,
+            angle: chosenAngle,
+            cameraMovementEs: chosenCam,
+            speakerEs: p.speakerEs || '',
+            actionEs: p.actionEs || desc,
+            initialFrameEs: p.initialFrameEs || desc,
+            dialogueEs: p.dialogueEs || '',
+            isContinuous: slotIndex > 0,
+            estimatedSeconds: Number(p.estimatedSeconds) || 7,
+            needsEnSync: true
+          }, slotIndex);
+          newFrag.firstFrameDescEs = newFrag.initialFrameEs;
+
+          state.b1.fragments.splice(slotIndex, 0, newFrag);
+          if (sourceScope === 'b4') {
+            state.b4.insertDrawerSlot = null;
+            state.b4.insertPromptText = '';
+          } else {
+            state.b1.insertDrawerSlot = null;
+            state.b1.insertPromptText = '';
+          }
+          rebuildStoryFromFragments();
+          saveState();
+
+          return translateSingleActionToEnglish(newFrag.actionEs).then(function (en) {
+            newFrag.actionEn = en;
+            newFrag.needsEnSync = false;
+            saveState();
+            showToast('➕ Nuevo plano agregado y sincronizado en todos los bloques');
+          });
+        }).catch(function () {
+          var newFrag = normalizeFragment({
+            shotType: chosenShot,
+            angle: chosenAngle,
+            cameraMovementEs: chosenCam,
+            actionEs: desc,
+            initialFrameEs: desc,
+            isContinuous: slotIndex > 0,
+            estimatedSeconds: 7,
+            needsEnSync: true
+          }, slotIndex);
+          newFrag.firstFrameDescEs = newFrag.initialFrameEs;
+          state.b1.fragments.splice(slotIndex, 0, newFrag);
+          if (sourceScope === 'b4') {
+            state.b4.insertDrawerSlot = null;
+            state.b4.insertPromptText = '';
+          } else {
+            state.b1.insertDrawerSlot = null;
+            state.b1.insertPromptText = '';
+          }
+          rebuildStoryFromFragments();
+          saveState();
+          showToast('➕ Nuevo plano agregado');
+        }).finally(function () {
+          isBusy = false;
+          renderApp();
+        });
+      }
+
+      // =====================================================================
+      // PASO 2: CONSTRUCCIÓN DEL ESCENARIO (3 FRAGMENTOS VERTICALES + NANO BANANA VERTICAL AMPLIADO)
+      // =====================================================================
+      function buildLocationThreeFragmentPromptEs(locItem, idx) {
+        var locName = (locItem && locItem.name) ? locItem.name : ('Locación ' + (idx + 1));
+        var locDesc = (locItem && locItem.descriptionEs) ? locItem.descriptionEs : (state.shared.lugar || 'Escenario de la historia');
+        var worldCtx = getWorldOrLocationSummary();
+        var light = state.shared.iluminacion || 'Iluminación natural cinematográfica coherente';
+        var style = state.shared.estiloVisual || 'Cinematográfico hiperrealista';
+
+        return (
+          'Genera una imagen vertical dividida en tres fragmentos (tres imágenes en una sola composición vertical limpia), representando ' + locName + ' (' + locDesc + ')' +
+          (worldCtx ? ' dentro de ' + worldCtx : '') + '.\n' +
+          '- Fragmento 1 (arriba): vista de frente de ' + locName + '.\n' +
+          '- Fragmento 2 (centro): vista desde la acera de enfrente o la parte que hay detrás de ' + locName + '.\n' +
+          '- Fragmento 3 (abajo): vista desde el lado / costado de ' + locName + '.\n' +
+          'Mantén coherencia arquitectónica, ambiental y de ' + light + ' en los tres fragmentos, con estilo ' + style + ', textura orgánica real y sin textos ni etiquetas encima de las imágenes.'
+        );
+      }
+
+      function buildNanoBananaExtractPromptEs(locItem, idx, fragNumber) {
+        var n = Number(fragNumber) || 1;
+        var locName = (locItem && locItem.name) ? locItem.name : ('Locación ' + (idx + 1));
+        var style = state.shared.estiloVisual || 'Cinematográfico hiperrealista';
+        var roleDesc = n === 1
+          ? 'el fragmento 1 (la vista superior de frente)'
+          : (n === 2
+              ? 'el fragmento 2 (la vista central desde la acera de enfrente o parte trasera)'
+              : 'el fragmento 3 (la vista inferior desde el lado)');
+
+        return (
+          'Usando como referencia obligatoria la imagen adjunta de tres fragmentos verticales de ' + locName + ', extrae únicamente ' + roleDesc + ' y genera una fotografía completa en formato vertical 9:16. ' +
+          'Como el fragmento original tiene encuadre horizontal, amplía naturalmente la imagen hacia arriba y hacia abajo (cielo/parte superior y suelo/primer plano inferior) para adaptarla por completo a formato vertical 9:16 sin recortar los elementos principales. ' +
+          'Conserva exactamente los detalles, la arquitectura, la iluminación y el estilo ' + style + ' de ese fragmento, sin bordes divididos, sin marcos y sin texto.'
+        );
+      }
+
+      function handleGenerateStep2Locations() {
+        var story = (state.b1.storyEs || '').trim();
+        var baseLugar = (state.shared.lugar || '').trim();
+        var worldCtx = getWorldOrLocationSummary();
+
+        if (!story && !baseLugar && !worldCtx) {
+          showToast('⚠️ Escribe o genera primero una historia o indica el lugar');
+          return;
+        }
+        if (isBusy) return;
+        isBusy = true;
+        renderApp();
+
+        var prompt =
+          'Analiza la historia y el contexto y devuelve un JSON válido con la clave "locations" (array de 1 a 4 objetos).\n' +
+          'Cada objeto debe tener: "name" (ej. "Locación 1: Malecón del río", "Locación 2: Interior de la cafetería"), "descriptionEs" (descripción detallada del entorno, elementos visuales, superficies y ambiente en español), "selectedFragment" (1).\n' +
+          'Si toda la historia ocurre en un solo lugar, devuelve 1 locación; si ocurre en varias locaciones distintas, devuelve cada locación relevante.\n\n' +
+          'CONTEXTO:\n- Ubicación / Mundo: ' + (worldCtx || baseLugar) + '\n- Estilo: ' + state.shared.estiloVisual + '\n\nHISTORIA:\n' + (story || baseLugar);
+
+        callGemini(prompt, true).then(function (rawJson) {
+          var parsed = parseJsonSafe(rawJson);
+          var locs = (parsed && Array.isArray(parsed.locations) && parsed.locations.length)
+            ? parsed.locations
+            : [{
+                name: 'Locación 1: ' + (baseLugar || worldCtx || 'Escenario principal'),
+                descriptionEs: baseLugar || worldCtx || 'Escenario principal detallado de la historia.',
+                selectedFragment: 1
+              }];
+
+          state.b2.locations = locs.map(function (l, i) {
+            return {
+              id: 'loc_' + (i + 1),
+              name: l.name || ('Locación ' + (i + 1)),
+              descriptionEs: l.descriptionEs || '',
+              selectedFragment: 1
+            };
+          });
+          saveState();
+          showToast('🌐 ' + state.b2.locations.length + ' locación(es) en 3 fragmentos listas');
+        }).catch(function () {
+          state.b2.locations = [{
+            id: 'loc_1',
+            name: 'Locación 1: ' + (baseLugar || worldCtx || 'Escenario principal'),
+            descriptionEs: baseLugar || worldCtx || 'Escenario principal de la historia.',
+            selectedFragment: 1
+          }];
+          saveState();
+          showToast('🌐 Locación 1 generada en 3 fragmentos');
+        }).finally(function () {
+          isBusy = false;
+          renderApp();
+        });
+      }
+
+      // =====================================================================
+      // PASO 3: REFERENCIA DE PERSONAJES EN 16:9 (FRENTE, PERFIL Y ESPALDA)
+      // =====================================================================
+      function buildStep3CharacterSheetPromptEs(charItem) {
+        var name = charItem.name || 'Personaje';
+        var desc = charItem.descriptionEs || 'Apariencia real y natural';
+        var style = charItem.styleEs || CHAR_STYLE_PRESETS[0];
+        var visualStyle = state.shared.estiloVisual || 'Cinematográfico hiperrealista';
+        var locCtx = getWorldOrLocationSummary();
+
+        return (
+          'Genera una hoja de referencia de personaje en formato horizontal 16:9, estilo ' + visualStyle + ', mostrando a ' + name + ' (' + desc + ') en tres vistas claras en una misma imagen horizontal: 1) de frente, 2) de perfil (de lado) y 3) de espalda. ' +
+          'Vestimenta y apariencia: ' + style + (locCtx ? ', coherente con ' + locCtx : '') + '. ' +
+          'Postura neutra y relajada, gestos naturales y nunca exagerados, iluminación uniforme y limpia, fondo neutro de estudio o entorno coherente, textura real y sin texto.'
+        );
+      }
+
+      function handleAnalyzeAllCharactersAndExtras() {
+        var story = (state.b1.storyEs || '').trim();
+        if (!story) {
+          showToast('⚠️ Primero escribe, genera o pega una historia en el Paso 1');
+          return;
+        }
+        if (isBusy) return;
+        isBusy = true;
+        renderApp();
+
+        var locSummary = getWorldOrLocationSummary();
+        var prompt =
+          'Lee y analiza detalladamente TODA la historia de principio a fin y devuelve un JSON válido con la clave "characters" (array de objetos).\n\n' +
+          'CONTEXTO:\n' +
+          '- Ubicación / Mundo: ' + (locSummary || 'Escenario de la historia') + '\n' +
+          '- Estilo visual: ' + (state.shared.estiloVisual || 'Cinematográfico hiperrealista') + '\n\n' +
+          'INSTRUCCIONES DETALLADAS:\n' +
+          '1. Identifica a CADA personaje con nombre o rol específico (protagonistas, personajes secundarios, figuras que aparecen brevemente) Y a CADA grupo de extras o personas mencionadas en la historia (por ejemplo: transeúntes, personas que salen corriendo, clientes, espectadores, trabajadores).\n' +
+          '2. No omitas extras ni personajes secundarios: cada uno debe tener su propia entrada en "characters" para poder generar su hoja de referencia 16:9.\n' +
+          '3. Cada objeto debe tener:\n' +
+          '   - "name": nombre o etiqueta clara en español (ej. "Mateo", "Mujer de la carta", "Personas que salen corriendo").\n' +
+          '   - "descriptionEs": descripción física detallada de cómo es o cómo son (edad aproximada, complexión, rasgos, cabello, postura y gestos naturales nunca exagerados) en español.\n' +
+          '   - "styleEs": vestimenta y estilo coherente con "' + (state.shared.estiloVisual || 'Cinematográfico hiperrealista') + '" y con la historia en español.\n\n' +
+          'HISTORIA COMPLETA:\n' + story;
+
+        callGemini(prompt, true).then(function (rawJson) {
+          var parsed = parseJsonSafe(rawJson);
+          if (!parsed || !Array.isArray(parsed.characters) || !parsed.characters.length) {
+            throw new Error('Lista de personajes vacía');
+          }
+
+          state.b1.characters = parsed.characters.map(function (c, i) {
+            return {
+              id: 'char_' + (i + 1) + '_' + Math.random().toString(36).slice(2, 5),
+              name: c.name || ('Personaje / Extra ' + (i + 1)),
+              descriptionEs: c.descriptionEs || 'Apariencia natural y realista acorde a la escena.',
+              styleEs: c.styleEs || CHAR_STYLE_PRESETS[0],
+              editing: false
+            };
+          });
+
+          saveState();
+          saveToHistory('Personajes y extras analizados (' + state.b1.characters.length + ')');
+          showToast('🔍 Análisis completo: ' + state.b1.characters.length + ' personajes/extras listos en 16:9');
+        }).catch(function () {
+          showToast('⚠️ No se pudo completar el análisis detallado. Intenta de nuevo.');
+        }).finally(function () {
+          isBusy = false;
+          renderApp();
+        });
+      }
+
+      // =====================================================================
+      // PASO 4: CREAR PLANOS CON NANO BANANA (PRIMER FRAME ESTÁTICO)
+      // =====================================================================
+      function fragmentHasCharacters(frag) {
+        var chars = state.b1.characters || [];
+        if (!chars.length) return false;
+        var text = ((frag.firstFrameDescEs || frag.initialFrameEs || '') + ' ' + (frag.actionEs || '') + ' ' + (frag.speakerEs || '')).toLowerCase();
+        if ((frag.speakerEs || '').trim()) return true;
+        var matched = chars.some(function (c) {
+          var n = (c.name || '').toLowerCase().trim();
+          if (!n || n.length < 3) return false;
+          return text.indexOf(n) !== -1;
+        });
+        if (matched) return true;
+        var humanKeywords = ['hombre', 'mujer', 'joven', 'niño', 'niña', 'anciano', 'anciana', 'policía', 'personaje', 'persona', 'personas', 'gente', 'transeúnte', 'caminante', 'conductor', 'mesero', 'doctora', 'doctor'];
+        var animalOrNatureOnly = ['gaviota', 'gaviotas', 'ave', 'aves', 'pájaro', 'pájaros', 'río', 'agua', 'ola', 'olas', 'nube', 'nubes', 'árbol', 'árboles', 'cielo', 'paisaje'];
+        var hasAnimalOnly = animalOrNatureOnly.some(function (k) { return text.indexOf(k) !== -1; }) &&
+          !humanKeywords.some(function (k) { return text.indexOf(k) !== -1; });
+        return !hasAnimalOnly;
+      }
+
+      function buildStep4ShotPrompt(frag, idx) {
+        var style = state.shared.estiloVisual || 'Cinematográfico hiperrealista';
+        var aspect = state.shared.relacionAspecto || '9:16 Vertical';
+        var shot = frag.shotType || 'Plano medio';
+        var angle = frag.angle || 'Ángulo normal (a la altura de los ojos)';
+        var visualFrame = (frag.firstFrameDescEs || frag.initialFrameEs || '').trim() || 'Escena inicial en el primer frame';
+        var hasChars = fragmentHasCharacters(frag);
+        var chars = state.b1.characters || [];
+        var charNames = chars.map(function (c) { return c.name; }).filter(Boolean).join(', ');
+
+        var refClause = '';
+        if (idx >= 1) {
+          refClause =
+            'Usa la imagen adjunta del escenario únicamente como referencia visual del entorno y la atmósfera (sin copiar ni calcar su encuadre literal), ' +
+            (hasChars && charNames ? 'junto con las hojas de referencia 16:9 de ' + charNames + ', ' : '') +
+            'y toma muy en cuenta las poses, posturas y disposición de la imagen de referencia del plano anterior adjunta para mantener coherencia visual. ';
+        } else if (hasChars && charNames) {
+          refClause =
+            'Usa la imagen adjunta del escenario únicamente como referencia visual del entorno y la atmósfera (sin copiar ni calcar su encuadre literal), junto con las hojas de referencia 16:9 de ' + charNames + '. ';
+        } else {
+          refClause =
+            'Usa la imagen adjunta del escenario únicamente como referencia visual del entorno y la atmósfera (sin copiar ni calcar su encuadre literal). ';
+        }
+
+        var charLine = hasChars
+          ? 'Expresiones, posturas y gestos naturales, sutiles y nunca exagerados. '
+          : '';
+
+        return (
+          'Genera una fotografía fija del primer frame del estilo ' + style + ' en relación de aspecto ' + aspect + ', encuadrando ' + shot + ' con ' + angle + '. ' +
+          refClause + 'En este primer frame se muestra visualmente: ' + visualFrame + '. ' +
+          charLine +
+          'Acabado fotográfico real de cine en 35 mm, textura orgánica real, iluminación coherente, sin brillo plástico, sin distorsiones y sin textos ni subtítulos.'
+        );
+      }
+
+      function buildStep4EndFramePrompt(frag) {
+        var style = state.shared.estiloVisual || 'Cinematográfico hiperrealista';
+        var aspect = state.shared.relacionAspecto || '9:16 Vertical';
+        var shot = frag.shotType || 'Plano medio';
+        var angle = frag.angle || 'Ángulo normal (a la altura de los ojos)';
+        var endDesc = (frag.endFrameEs || '').trim() || ('Estado final estático tras ' + (frag.firstFrameDescEs || frag.initialFrameEs || 'el plano'));
+        var hasChars = fragmentHasCharacters(frag);
+
+        return (
+          'Genera una fotografía fija del último frame (End Frame) del estilo ' + style + ' en relación de aspecto ' + aspect + ', encuadrando ' + shot + ' con ' + angle + '. ' +
+          'Usa la imagen del escenario únicamente como referencia visual del entorno y toma en cuenta las poses de la imagen de referencia adjunta. ' +
+          'En este último frame se muestra visualmente: ' + endDesc + '. ' +
+          (hasChars ? 'Gestos sutiles y nunca exagerados. ' : '') +
+          'Acabado fotográfico real de cine en 35 mm, textura orgánica real, iluminación coherente, sin brillo plástico, sin distorsiones y sin textos ni subtítulos.'
+        );
+      }
+
+      function handleAnalyzeFirstFrameOnly(o

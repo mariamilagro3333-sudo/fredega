@@ -15,17 +15,13 @@ export const IA_NO_PRO_EDITOR_NOTICE =
 
 export const MEMBERSHIP_PAYMENT_CONFIG = {
   hotmart: {
-    sixMonths: 'https://pay.hotmart.com/N104679990R?off=tbg912ru',
-    annual: 'https://pay.hotmart.com/N104679990R?off=x9rxw3oy',
+    lifetime: 'https://pay.hotmart.com/N104679990R?off=x9rxw3oy',
   },
   prices: {
-    sixMonths: {
-      dollars: '$15 dólares',
-      cop: '$40.000 pesos colombianos',
-    },
-    annual: {
-      dollars: '$22 dólares',
-      cop: '$60.000 pesos colombianos',
+    lifetime: {
+      dollars: '$18 dólares americanos',
+      cop: '$50.000 pesos colombianos',
+      label: 'Pago único para toda la vida',
     },
   },
   transfer: {
