@@ -5,3 +5,17 @@ runConfig:
   # Increase this value if you'd like to automatically spin up
   # more instances in response to increased traffic.
   maxInstances: 1
+
+# Configuración de la clave de Google Gemini para Firebase App Hosting:
+# 1) Crea el secreto en Firebase App Hosting / Secret Manager:
+#      firebase apphosting:secrets:set GEMINI_API_KEY
+# 2) Otorga permiso al backend de App Hosting:
+#      firebase apphosting:secrets:grantaccess GEMINI_API_KEY --backend <TU_BACKEND>
+# 3) Descomenta el siguiente bloque env y haz push a GitHub
+#    (si tu secreto se llama GOOGLE_GENAI_API_KEY, cambia el valor de "secret:"):
+#
+# env:
+#   - variable: GEMINI_API_KEY
+#     secret: GEMINI_API_KEY
+#     availability:
+#       - RUNTIME

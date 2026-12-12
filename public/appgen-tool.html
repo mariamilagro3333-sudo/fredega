@@ -1099,6 +1099,49 @@
       color: var(--text-muted);
       font-size: 0.88rem;
     }
+
+    .api-error-banner {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      color: #fecaca;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .api-error-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .api-error-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fca5a5;
+    }
+
+    .api-error-msg {
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: #fee2e2;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .api-error-meta {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(248, 113, 113, 0.25);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: #fda4af;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
   </style>
 </head>
 <body>
@@ -1597,25 +1640,91 @@
       }
 
       // =====================================================================
-      // CLIENTE GEMINI CON DETECCIÓN AUTOMÁTICA DE MODELO
+      // CLIENTE GEMINI CON REPORTE REAL DE ERRORES DE LA API
       // =====================================================================
+      var lastApiError = null;
+
+      function clearApiError() {
+        lastApiError = null;
+      }
+
+      function reportApiError(contextLabel, err) {
+        var msg = (err && err.message) ? String(err.message) : 'Error desconocido al conectar con la API.';
+        var metaParts = [];
+        if (err && err.status) metaParts.push('HTTP ' + err.status);
+        if (err && err.code) metaParts.push('Código: ' + err.code);
+        if (err && Array.isArray(err.attempts) && err.attempts.length) {
+          var summary = err.attempts.map(function (a) {
+            return a.model + ' -> HTTP ' + a.status + ' (' + a.code + '): ' + a.message;
+          }).join('\n');
+          metaParts.push('Intentos:\n' + summary);
+        }
+        lastApiError = {
+          title: contextLabel || 'Error al comunicarse con la API de Google Gemini',
+          message: msg,
+          meta: metaParts.join(' · ')
+        };
+        if (window.console && typeof window.console.error === 'function') {
+          window.console.error('[AppGen Gemini Error]', lastApiError, err);
+        }
+        showToast('⚠️ ' + (msg.length > 140 ? msg.slice(0, 140) + '…' : msg));
+      }
+
+      function renderApiErrorBannerHtml() {
+        if (!lastApiError) return '';
+        return (
+          '<div class="api-error-banner" role="alert" id="apiErrorBanner">' +
+            '<div class="api-error-header">' +
+              '<span class="api-error-title">⚠️ ' + escapeHtml(lastApiError.title) + '</span>' +
+              '<button type="button" class="btn-ghost btn-sm" id="btnDismissApiError">✕ Cerrar</button>' +
+            '</div>' +
+            '<div class="api-error-msg">' + escapeHtml(lastApiError.message) + '</div>' +
+            (lastApiError.meta
+              ? '<div class="api-error-meta">' + escapeHtml(lastApiError.meta) + '</div>'
+              : '') +
+          '</div>'
+        );
+      }
+
       function callGemini(promptText, expectJson) {
+        clearApiError();
         return fetch(GEMINI_PROXY_URL, {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ prompt: promptText, expectJson: Boolean(expectJson) })
         }).then(function (res) {
-          if (!res.ok) {
-            return res.json().catch(function () { return {}; }).then(function (err) {
-              throw new Error(err.error || 'Error conectando con Gemini.');
-            });
-          }
-          return res.json();
-        }).then(function (data) {
-          if (!data || !data.text) {
-            throw new Error('Respuesta vacía de Gemini.');
-          }
-          return String(data.text).trim();
+          return res.text().then(function (rawText) {
+            var parsed = null;
+            if (rawText) {
+              try {
+                parsed = JSON.parse(rawText);
+              } catch (parseErr) {
+                parsed = null;
+              }
+            }
+
+            if (!res.ok) {
+              var serverMsg = (parsed && (parsed.error || parsed.message))
+                ? String(parsed.error || parsed.message)
+                : (rawText ? rawText.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 260) : (res.statusText || 'Error del servidor'));
+              var e = new Error('HTTP ' + res.status + ': ' + serverMsg);
+              e.status = (parsed && parsed.status) || res.status;
+              e.code = (parsed && parsed.code) || ('HTTP_' + res.status);
+              e.details = (parsed && parsed.details) || serverMsg;
+              e.attempts = (parsed && parsed.attempts) || null;
+              throw e;
+            }
+
+            if (!parsed || !parsed.text) {
+              var emptyErr = new Error('Respuesta vacía o inválida del servidor de IA (HTTP ' + res.status + ').');
+              emptyErr.status = res.status;
+              emptyErr.code = 'EMPTY_RESPONSE';
+              throw emptyErr;
+            }
+
+            return String(parsed.text).trim();
+          });
         });
       }
 
@@ -1723,8 +1832,8 @@
           saveToHistory('Historia: ' + state.b1.storyEs.slice(0, 42) + '...');
           showToast('📖 Historia generada · Creando personajes y planos...');
           return buildCharactersAndShotsFromCurrentStory();
-        }).catch(function () {
-          showToast('⚠️ No se pudo generar la historia. Verifica tu conexión.');
+        }).catch(function (err) {
+          reportApiError('No se pudo generar la historia', err);
         }).finally(function () {
           isBusy = false;
           renderApp();
@@ -1815,8 +1924,8 @@
             saveState();
             showToast('✅ Detectados ' + state.b1.characters.length + ' personajes y extras');
           }
-        }).catch(function () {
-          showToast('⚠️ Error al analizar personajes');
+        }).catch(function (err) {
+          reportApiError('Error al analizar personajes y extras', err);
         }).finally(function () {
           isBusy = false;
           renderApp();
@@ -1844,8 +1953,8 @@
           frag.firstFrameDescEs = desc.trim();
           saveState();
           showToast('🔍 Primer frame analizado');
-        }).catch(function () {
-          showToast('⚠️ No se pudo analizar el primer frame');
+        }).catch(function (err) {
+          reportApiError('No se pudo analizar el primer frame', err);
         }).finally(function () {
           isBusy = false;
           renderApp();
@@ -1871,8 +1980,8 @@
           state.b4.activeImageEditIdx = -1;
           saveState();
           showToast('🖼️ Imagen del frame actualizada');
-        }).catch(function () {
-          showToast('⚠️ No se pudo actualizar la imagen del frame');
+        }).catch(function (err) {
+          reportApiError('No se pudo actualizar la imagen del frame', err);
         }).finally(function () {
           isBusy = false;
           renderApp();
@@ -1907,8 +2016,8 @@
           state.b1.englishSynced = true;
           saveState();
           showToast('🌐 Prompts de acción en inglés sincronizados');
-        }).catch(function () {
-          showToast('⚠️ Error al traducir acciones al inglés');
+        }).catch(function (err) {
+          reportApiError('Error al traducir acciones al inglés', err);
         }).finally(function () {
           isBusy = false;
           renderApp();
@@ -1960,8 +2069,8 @@
           frag.actionEn = enTxt.trim().replace(/^"|"$/g, '');
           saveState();
           showToast('✅ Fragmento actualizado y sincronizado en todos los bloques');
-        }).catch(function () {
-          showToast('✅ Fragmento actualizado');
+        }).catch(function (err) {
+          reportApiError('Fragmento guardado, pero falló la traducción al inglés', err);
         }).finally(function () {
           isBusy = false;
           renderApp();
@@ -2012,8 +2121,8 @@
             saveState();
             showToast('✂️ Plano dividido en dos fragmentos');
           }
-        }).catch(function () {
-          showToast('⚠️ No se pudo dividir el plano');
+        }).catch(function (err) {
+          reportApiError('No se pudo dividir el plano', err);
         }).finally(function () {
           isBusy = false;
           renderApp();
@@ -2050,8 +2159,8 @@
           rebuildStoryFromFragments();
           saveState();
           showToast('➕ Nuevo plano agregado');
-        }).catch(function () {
-          showToast('⚠️ No se pudo agregar el plano');
+        }).catch(function (err) {
+          reportApiError('No se pudo agregar el nuevo plano', err);
         }).finally(function () {
           isBusy = false;
           renderApp();
@@ -2342,6 +2451,7 @@
             '<h2 class="block-main-title">' + escapeHtml(meta.title) + '</h2>' +
             '<p class="block-main-sub">' + escapeHtml(meta.desc) + '</p>' +
           '</div>' +
+          renderApiErrorBannerHtml() +
           innerContentHtml +
           '<div class="block-bottom-nav">' +
             (prevMeta
@@ -2353,6 +2463,13 @@
               : '<button type="button" class="btn-emerald" id="btnFinishHome">✓ Volver al inicio</button>') +
           '</div>';
 
+        var bDismissErr = document.getElementById('btnDismissApiError');
+        if (bDismissErr) {
+          bDismissErr.addEventListener('click', function () {
+            clearApiError();
+            renderApp();
+          });
+        }
         var bTop = document.getElementById('btnBackToHomeTop');
         if (bTop) bTop.addEventListener('click', goHome);
         var bHome = document.getElementById('btnBottomHome');
@@ -2765,8 +2882,8 @@
             saveToHistory('Historia pegada: ' + val.slice(0, 42) + '...');
             isBusy = true;
             renderApp();
-            buildCharactersAndShotsFromCurrentStory().catch(function () {
-              showToast('⚠️ Error al analizar tu historia');
+            buildCharactersAndShotsFromCurrentStory().catch(function (err) {
+              reportApiError('Error al analizar tu historia pegada', err);
             }).finally(function () {
               isBusy = false;
               renderApp();
@@ -2795,8 +2912,8 @@
             saveState();
             isBusy = true;
             renderApp();
-            buildCharactersAndShotsFromCurrentStory().catch(function () {
-              showToast('⚠️ Error al actualizar personajes y planos');
+            buildCharactersAndShotsFromCurrentStory().catch(function (err) {
+              reportApiError('Error al actualizar personajes y planos', err);
             }).finally(function () {
               isBusy = false;
               renderApp();
