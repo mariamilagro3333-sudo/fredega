@@ -1828,12 +1828,98 @@
           state.b1.fragments = [];
           state.b1.englishSynced = false;
           state.b1.editDrawerOpen = false;
+          state.b1.replaceDrawerOpen = false;
           saveState();
           saveToHistory('Historia: ' + state.b1.storyEs.slice(0, 42) + '...');
           showToast('📖 Historia generada · Creando personajes y planos...');
           return buildCharactersAndShotsFromCurrentStory();
         }).catch(function (err) {
           reportApiError('No se pudo generar la historia', err);
+        }).finally(function () {
+          isBusy = false;
+          renderApp();
+        });
+      }
+
+      function handleModifyStoryPart(instruction) {
+        var currentStory = (state.b1.storyEs || '').trim();
+        var changeReq = (instruction || '').trim();
+        if (!currentStory) {
+          showToast('⚠️ Primero genera o pega una historia');
+          return;
+        }
+        if (!changeReq) {
+          showToast('⚠️ Escribe qué parte de la historia quieres modificar');
+          return;
+        }
+        if (isBusy) return;
+        isBusy = true;
+        renderApp();
+
+        var prompt = [
+          'Eres guionista cinematográfico profesional.',
+          'Tienes la siguiente historia audiovisual en español:',
+          currentStory,
+          '',
+          'El usuario quiere modificar ÚNICAMENTE lo siguiente de la historia, conservando el resto de la trama, tono, personajes y estructura lo más fiel posible:',
+          changeReq,
+          '',
+          'Contexto del proyecto: Objetivo: ' + state.b1.objective + ' | Plataforma: ' + state.b1.platform + ' | Duración: ' + state.b1.duration + ' | Ubicación: ' + (state.b1.location || 'Escenario realista') + ' | Estilo visual: ' + state.b1.visualStyle + '.',
+          'Reglas: Devuelve la historia completa ya modificada en español, en párrafos fluidos y naturales. Si hay diálogos, escríbelos entre comillas. No incluyas encabezados, explicaciones ni listas, solo la historia narrativa actualizada.'
+        ].join('\n');
+
+        callGemini(prompt, false).then(function (updatedStory) {
+          state.b1.storyEs = updatedStory.trim();
+          state.b1.editDrawerOpen = false;
+          state.b1.englishSynced = false;
+          saveState();
+          saveToHistory('Historia modificada: ' + state.b1.storyEs.slice(0, 38) + '...');
+          showToast('✏️ Historia modificada · Actualizando personajes y planos...');
+          return buildCharactersAndShotsFromCurrentStory();
+        }).catch(function (err) {
+          reportApiError('No se pudo modificar la historia', err);
+        }).finally(function () {
+          isBusy = false;
+          renderApp();
+        });
+      }
+
+      function handleReplaceStoryCompletely(newIdeaOverride) {
+        if (isBusy) return;
+        var prevStory = (state.b1.storyEs || '').trim();
+        var customIdea = (newIdeaOverride || '').trim();
+        if (customIdea) {
+          state.b1.idea = customIdea;
+        }
+        isBusy = true;
+        renderApp();
+
+        var prompt = [
+          'Eres guionista cinematográfico profesional.',
+          'Escribe una historia audiovisual COMPLETAMENTE NUEVA Y DIFERENTE en español, vívida y visualmente clara, lista para dividirse en planos.',
+          'Objetivo: ' + state.b1.objective,
+          'Plataforma: ' + state.b1.platform,
+          'Duración estimada: ' + state.b1.duration,
+          'Ubicación / País / Ciudad / Mundo: ' + (state.b1.location || 'Escenario realista'),
+          'Estilo visual: ' + state.b1.visualStyle,
+          'Idea o premisa base: ' + ((customIdea || state.b1.idea || '').trim() || 'Una historia original, diferente y visualmente memorable en ' + state.b1.location),
+          prevStory ? 'IMPORTANTE: Descarta por completo la trama, personajes y enfoque de la historia anterior y crea una propuesta totalmente distinta. Historia anterior a evitar:\n' + prevStory.slice(0, 800) : '',
+          'Reglas: Redacta la historia en párrafos fluidos, naturales y concretos. Si hay diálogos, escríbelos entre comillas en español. No incluyas encabezados técnicos ni listas, solo la historia narrativa.'
+        ].filter(Boolean).join('\n');
+
+        callGemini(prompt, false).then(function (storyText) {
+          state.b1.storyEs = storyText.trim();
+          state.b1.characters = [];
+          state.b1.fragments = [];
+          state.b1.englishSynced = false;
+          state.b1.editDrawerOpen = false;
+          state.b1.replaceDrawerOpen = false;
+          saveState();
+          saveToHistory('Nueva historia: ' + state.b1.storyEs.slice(0, 40) + '...');
+          showToast('🎲 Nueva historia generada · Creando personajes y planos...');
+          return buildCharactersAndShotsFromCurrentStory();
+        }).catch(function (err) {
+          reportApiError('No se pudo cambiar la historia', err);
         }).finally(function () {
           isBusy = false;
           renderApp();
@@ -2131,34 +2217,45 @@
 
       function handleInsertFragmentAfter(afterIdx, customIdeaEs) {
         if (isBusy) return;
-        var prev = state.b1.fragments[afterIdx] || { locationName: 'Locación 1', cameraAngle: 'Nivel de los ojos' };
-        var idea = (customIdeaEs || '').trim() || 'Plano de transición visual en la misma escena';
+        var isAtStart = afterIdx < 0;
+        var refFrag = isAtStart
+          ? (state.b1.fragments[0] || { locationName: state.b1.location || 'Locación 1', cameraAngle: 'Nivel de los ojos' })
+          : (state.b1.fragments[afterIdx] || { locationName: 'Locación 1', cameraAngle: 'Nivel de los ojos' });
+        var insertPos = isAtStart ? 0 : afterIdx + 1;
+        var idea = (customIdeaEs || '').trim() || (isAtStart
+          ? 'Plano de apertura cinematográfico que introduce el escenario y el ambiente inicial'
+          : 'Plano de transición visual en la misma escena');
         isBusy = true;
         renderApp();
 
         var prompt = [
-          'Crea un nuevo plano cinematográfico breve en español e inglés basado en esta idea: ' + idea,
+          isAtStart
+            ? 'Crea un nuevo plano cinematográfico de apertura (será el Plano #1 al principio de la historia) en español e inglés basado en esta idea: ' + idea
+            : 'Crea un nuevo plano cinematográfico breve en español e inglés basado en esta idea: ' + idea,
           'Devuelve JSON válido: { "actionEs": "...", "actionEn": "...", "firstFrameDescEs": "...", "dialogue": "" }'
         ].join('\n');
 
         callGemini(prompt, true).then(function (raw) {
           var parsed = parseJsonSafe(raw);
           var newFrag = normalizeFragment({
-            locationName: prev.locationName,
+            locationName: refFrag.locationName,
             actionEs: (parsed && parsed.actionEs) || idea,
-            actionEn: (parsed && parsed.actionEn) || 'Cinematic transition shot in the scene.',
+            actionEn: (parsed && parsed.actionEn) || 'Cinematic establishing shot in the scene.',
             firstFrameDescEs: (parsed && parsed.firstFrameDescEs) || idea,
             dialogue: (parsed && parsed.dialogue) || '',
-            shotType: 'Plano Medio',
-            cameraAngle: prev.cameraAngle || 'Nivel de los ojos',
+            shotType: isAtStart ? 'Plano General' : 'Plano Medio',
+            cameraAngle: refFrag.cameraAngle || 'Nivel de los ojos',
             cameraMovement: 'Toma fija (sin movimiento)',
-            sameSceneAsPrev: true
-          }, afterIdx + 1);
+            sameSceneAsPrev: isAtStart ? false : true
+          }, insertPos);
 
-          state.b1.fragments.splice(afterIdx + 1, 0, newFrag);
+          state.b1.fragments.splice(insertPos, 0, newFrag);
+          if (isAtStart && state.b1.fragments[1]) {
+            state.b1.fragments[1].sameSceneAsPrev = true;
+          }
           rebuildStoryFromFragments();
           saveState();
-          showToast('➕ Nuevo plano agregado');
+          showToast(isAtStart ? '➕ Nuevo plano agregado al principio (Plano #1)' : '➕ Nuevo plano agregado');
         }).catch(function (err) {
           reportApiError('No se pudo agregar el nuevo plano', err);
         }).finally(function () {
@@ -2629,9 +2726,45 @@
               '</div>' +
               '<textarea class="book-box" id="b1StoryBookBox">' + escapeHtml(state.b1.storyEs) + '</textarea>' +
               '<div class="btn-row" style="margin-top:12px;">' +
+                '<button type="button" class="btn-violet" id="btnToggleModifyStory"' + (isBusy ? ' disabled' : '') + '>' +
+                  (state.b1.editDrawerOpen ? '✕ Cerrar modificación parcial' : '✏️ Modificar algo de la historia') +
+                '</button>' +
+                '<button type="button" class="btn-primary btn-sm" id="btnToggleReplaceStory"' + (isBusy ? ' disabled' : '') + '>' +
+                  (state.b1.replaceDrawerOpen ? '✕ Cerrar cambio total' : '🎲 Cambiar totalmente la historia') +
+                '</button>' +
                 '<button type="button" class="btn-secondary btn-sm" id="btnReanalyzeFromEditedStory"' + (isBusy ? ' disabled' : '') + '>🔄 Actualizar personajes y planos desde esta historia</button>' +
                 '<button type="button" class="btn-ghost btn-sm" id="btnCopyFullStory">📋 Copiar historia</button>' +
               '</div>' +
+              (state.b1.editDrawerOpen
+                ? '<div class="edit-drawer" style="margin-top:12px;">' +
+                    '<div style="font-size:0.84rem;font-weight:700;color:#7dd3fc;margin-bottom:8px;">✏️ Modificar solamente una parte de esta historia</div>' +
+                    '<div class="field-group">' +
+                      '<label class="field-label" for="b1ModifyStoryInput">Indica exactamente qué quieres ajustar o cambiar (el resto de la historia se conservará igual)</label>' +
+                      '<textarea class="textarea-control" id="b1ModifyStoryInput" style="min-height:80px;" placeholder="Ej: Cambia el final para que sea sorprendente, haz que ocurra de noche bajo la lluvia o agrega un diálogo emotivo al inicio..."></textarea>' +
+                    '</div>' +
+                    '<div class="btn-row">' +
+                      '<button type="button" class="btn-emerald btn-sm" id="btnApplyModifyStory"' + (isBusy ? ' disabled' : '') + '>' +
+                        (isBusy ? '<span class="spinner"></span> Modificando historia...' : '✅ Aplicar cambio y actualizar planos') +
+                      '</button>' +
+                      '<button type="button" class="btn-ghost btn-sm" id="btnCancelModifyStory">Cancelar</button>' +
+                    '</div>' +
+                  '</div>'
+                : '') +
+              (state.b1.replaceDrawerOpen
+                ? '<div class="edit-drawer" style="margin-top:12px;">' +
+                    '<div style="font-size:0.84rem;font-weight:700;color:#7dd3fc;margin-bottom:8px;">🎲 Cambiar totalmente la historia por una nueva</div>' +
+                    '<div class="field-group">' +
+                      '<label class="field-label" for="b1ReplaceStoryInput">Nueva idea o enfoque (opcional: déjalo vacío para generar una historia completamente diferente con tus ajustes actuales)</label>' +
+                      '<textarea class="textarea-control" id="b1ReplaceStoryInput" style="min-height:74px;" placeholder="Ej: Ahora quiero una historia de suspenso sobre un fotógrafo que descubre algo inesperado..."></textarea>' +
+                    '</div>' +
+                    '<div class="btn-row">' +
+                      '<button type="button" class="btn-primary btn-sm" id="btnConfirmReplaceStory"' + (isBusy ? ' disabled' : '') + '>' +
+                        (isBusy ? '<span class="spinner"></span> Creando nueva historia...' : '✨ Generar nueva historia totalmente diferente') +
+                      '</button>' +
+                      '<button type="button" class="btn-ghost btn-sm" id="btnCancelReplaceStory">Cancelar</button>' +
+                    '</div>' +
+                  '</div>'
+                : '') +
             '</div>';
         }
 
@@ -2729,6 +2862,18 @@
             '<div class="question-box">' +
               '<div class="panel-title">🎬 Planos y fragmentos de la historia (' + state.b1.fragments.length + ')</div>' +
               '<p class="panel-sub">En Primer Plano, Primerísimo Primer Plano y Plano Detalle el movimiento de cámara pasa automáticamente a toma fija.</p>' +
+              '<div class="insert-slot-row">' +
+                '<span class="insert-slot-line"></span>' +
+                '<button type="button" class="insert-slot-btn" data-open-insert-after="-1">➕ Agregar plano al principio (antes del Plano #1)</button>' +
+                '<span class="insert-slot-line"></span>' +
+              '</div>' +
+              '<div class="insert-drawer-box" data-insert-drawer="-1" style="display:none;">' +
+                '<div class="field-group">' +
+                  '<label class="field-label">Describe brevemente qué ocurre en el nuevo plano inicial (será el nuevo Plano #1)</label>' +
+                  '<input type="text" class="input-control" data-insert-input="-1" placeholder="Ej: Gran plano general del escenario al amanecer antes de presentar al protagonista..." />' +
+                '</div>' +
+                '<button type="button" class="btn-emerald btn-sm" data-confirm-insert-after="-1"' + (isBusy ? ' disabled' : '') + '>✓ Insertar plano al principio</button>' +
+              '</div>' +
               fragCards +
               '<div class="btn-row" style="margin-top:14px;">' +
                 '<button type="button" class="btn-emerald" id="btnSyncEnglishB1"' + (isBusy ? ' disabled' : '') + '>' +
@@ -2918,6 +3063,60 @@
               isBusy = false;
               renderApp();
             });
+          });
+        }
+
+        var btnToggleModifyStory = document.getElementById('btnToggleModifyStory');
+        if (btnToggleModifyStory) {
+          btnToggleModifyStory.addEventListener('click', function () {
+            state.b1.editDrawerOpen = !state.b1.editDrawerOpen;
+            if (state.b1.editDrawerOpen) state.b1.replaceDrawerOpen = false;
+            saveState();
+            renderApp();
+          });
+        }
+
+        var btnCancelModifyStory = document.getElementById('btnCancelModifyStory');
+        if (btnCancelModifyStory) {
+          btnCancelModifyStory.addEventListener('click', function () {
+            state.b1.editDrawerOpen = false;
+            saveState();
+            renderApp();
+          });
+        }
+
+        var btnApplyModifyStory = document.getElementById('btnApplyModifyStory');
+        if (btnApplyModifyStory) {
+          btnApplyModifyStory.addEventListener('click', function () {
+            var ta = document.getElementById('b1ModifyStoryInput');
+            handleModifyStoryPart(ta ? ta.value : '');
+          });
+        }
+
+        var btnToggleReplaceStory = document.getElementById('btnToggleReplaceStory');
+        if (btnToggleReplaceStory) {
+          btnToggleReplaceStory.addEventListener('click', function () {
+            state.b1.replaceDrawerOpen = !state.b1.replaceDrawerOpen;
+            if (state.b1.replaceDrawerOpen) state.b1.editDrawerOpen = false;
+            saveState();
+            renderApp();
+          });
+        }
+
+        var btnCancelReplaceStory = document.getElementById('btnCancelReplaceStory');
+        if (btnCancelReplaceStory) {
+          btnCancelReplaceStory.addEventListener('click', function () {
+            state.b1.replaceDrawerOpen = false;
+            saveState();
+            renderApp();
+          });
+        }
+
+        var btnConfirmReplaceStory = document.getElementById('btnConfirmReplaceStory');
+        if (btnConfirmReplaceStory) {
+          btnConfirmReplaceStory.addEventListener('click', function () {
+            var ta = document.getElementById('b1ReplaceStoryInput');
+            handleReplaceStoryCompletely(ta ? ta.value : '');
           });
         }
 
