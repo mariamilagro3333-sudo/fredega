@@ -10,11 +10,12 @@ const PROJECT_ID =
   process.env.GCLOUD_PROJECT ||
   'studio-4965149336-13332';
 
-const LOCATION = process.env.GOOGLE_CLOUD_LOCATION || 'us-central1';
+const LOCATION = process.env.GOOGLE_CLOUD_LOCATION || 'global';
 
 const DEFAULT_MODELS = [
-  'gemini-2.5-flash',
-  'gemini-2.5-pro',
+  'gemini-4-hydrogen',
+  'gemini-4-neon',
+  'gemini-3.5-flash-lite',
 ] as const;
 
 interface ModelAttemptError {
@@ -112,7 +113,7 @@ function buildUserFriendlyMessage(info: {
   message: string;
 }): string {
   if (info.code === 'PERMISSION_DENIED' || info.code === 'UNAUTHENTICATED') {
-    return `Permiso denegado en Vertex AI (HTTP ${info.status}). Verifica que Vertex AI API esté habilitada en el proyecto ${PROJECT_ID} y que la cuenta de servicio de App Hosting tenga el rol "Usuario de Vertex AI". Detalle: ${info.message}`;
+    return `Permiso denegado en Vertex AI (HTTP ${info.status}). Verifica que Vertex AI API esté habilitada en el proyecto ${PROJECT_ID} y que la cuenta de servicio de App Hosting tenga el rol "Usuario de Agent Platform / Vertex AI". Detalle: ${info.message}`;
   }
   if (info.code === 'RESOURCE_EXHAUSTED') {
     return `Cuota agotada o límite de solicitudes alcanzado en Vertex AI (HTTP 429). Detalle: ${info.message}`;
