@@ -5,10 +5,16 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
+const PROJECT_ID =
+  process.env.GOOGLE_CLOUD_PROJECT ||
+  process.env.GCLOUD_PROJECT ||
+  'studio-4965149336-13332';
+
+const LOCATION = process.env.GOOGLE_CLOUD_LOCATION || 'us-central1';
+
 const DEFAULT_MODELS = [
-  'gemini-4-hydrogen',
-  'gemini-3.5-flash-lite',
   'gemini-2.5-flash',
+  'gemini-2.5-pro',
 ] as const;
 
 interface ModelAttemptError {
@@ -16,23 +22,6 @@ interface ModelAttemptError {
   status: number;
   code: string;
   message: string;
-}
-
-function resolveApiKey(): { apiKey: string | null; source: string | null } {
-  const candidates: Array<[string, string | undefined]> = [
-    ['GEMINI_API_KEY', process.env.GEMINI_API_KEY],
-    ['GOOGLE_GENAI_API_KEY', process.env.GOOGLE_GENAI_API_KEY],
-    ['API_KEY', process.env.API_KEY],
-  ];
-
-  for (const [name, rawValue] of candidates) {
-    const trimmed = typeof rawValue === 'string' ? rawValue.trim() : '';
-    if (trimmed) {
-      return { apiKey: trimmed, source: name };
-    }
-  }
-
-  return { apiKey: null, source: null };
 }
 
 function getModelsToTry(): string[] {
@@ -61,7 +50,7 @@ function extractErrorInfo(err: unknown): {
       ? err.message
       : typeof err === 'string'
         ? err
-        : 'Error desconocido al llamar a la API de Google Gemini.';
+        : 'Error desconocido al llamar a Vertex AI.';
 
   if (err && typeof err === 'object') {
     const record = err as Record<string, unknown>;
@@ -79,7 +68,6 @@ function extractErrorInfo(err: unknown): {
     }
   }
 
-  // @google/genai often embeds the Google API JSON payload inside err.message
   const jsonStart = message.indexOf('{');
   const jsonEnd = message.lastIndexOf('}');
   if (jsonStart !== -1 && jsonEnd > jsonStart) {
@@ -101,13 +89,7 @@ function extractErrorInfo(err: unknown): {
   }
 
   const upper = `${code} ${message}`.toUpperCase();
-  if (upper.includes('API_KEY_INVALID') || upper.includes('API KEY NOT VALID')) {
-    status = 400;
-    code = 'API_KEY_INVALID';
-  } else if (
-    upper.includes('PERMISSION_DENIED') ||
-    upper.includes('API_KEY_HTTP_REFERRER_BLOCKED')
-  ) {
+  if (upper.includes('PERMISSION_DENIED')) {
     status = 403;
     code = 'PERMISSION_DENIED';
   } else if (upper.includes('UNAUTHENTICATED')) {
@@ -129,26 +111,22 @@ function buildUserFriendlyMessage(info: {
   code: string;
   message: string;
 }): string {
-  if (info.code === 'API_KEY_INVALID' || info.code === 'UNAUTHENTICATED') {
-    return `Clave de API de Google inválida (${info.code}). Verifica GEMINI_API_KEY / GOOGLE_GENAI_API_KEY en Firebase App Hosting. Detalle: ${info.message}`;
-  }
-  if (info.code === 'PERMISSION_DENIED') {
-    return `Permiso denegado por Google API (HTTP 403). Revisa si la clave tiene restricciones de dominio/HTTP referrer (las llamadas desde servidor no deben tener restricción de sitio web) o si la Generative Language API está habilitada. Detalle: ${info.message}`;
+  if (info.code === 'PERMISSION_DENIED' || info.code === 'UNAUTHENTICATED') {
+    return `Permiso denegado en Vertex AI (HTTP ${info.status}). Verifica que Vertex AI API esté habilitada en el proyecto ${PROJECT_ID} y que la cuenta de servicio de App Hosting tenga el rol "Usuario de Vertex AI". Detalle: ${info.message}`;
   }
   if (info.code === 'RESOURCE_EXHAUSTED') {
-    return `Cuota agotada o límite de solicitudes alcanzado en Google Gemini (HTTP 429). Detalle: ${info.message}`;
+    return `Cuota agotada o límite de solicitudes alcanzado en Vertex AI (HTTP 429). Detalle: ${info.message}`;
   }
   if (info.code === 'MODEL_NOT_FOUND') {
-    return `Ninguno de los modelos configurados estuvo disponible para esta clave (HTTP 404). Detalle: ${info.message}`;
+    return `El modelo configurado no está disponible en Vertex AI en la región ${LOCATION} (HTTP 404). Detalle: ${info.message}`;
   }
-  return `Error de Google Gemini (HTTP ${info.status} · ${info.code}): ${info.message}`;
+  return `Error de Vertex AI (HTTP ${info.status} · ${info.code}): ${info.message}`;
 }
 
 function isFatalAuthError(info: { status: number; code: string }): boolean {
   return (
     info.status === 401 ||
     info.status === 403 ||
-    info.code === 'API_KEY_INVALID' ||
     info.code === 'PERMISSION_DENIED' ||
     info.code === 'UNAUTHENTICATED'
   );
@@ -186,26 +164,10 @@ export async function POST(request: Request) {
       );
     }
 
-    const { apiKey } = resolveApiKey();
-    if (!apiKey) {
-      return NextResponse.json(
-        {
-          error:
-            'Falta configurar la clave de API de Google Gemini en el servidor. Configura GEMINI_API_KEY (o GOOGLE_GENAI_API_KEY) en Firebase App Hosting y apphosting.yaml.',
-          code: 'MISSING_API_KEY',
-          status: 500,
-        },
-        { status: 500 }
-      );
-    }
-
     const ai = new GoogleGenAI({
-      apiKey,
-      httpOptions: {
-        headers: {
-          'User-Agent': 'aistudio-build',
-        },
-      },
+      vertexai: true,
+      project: PROJECT_ID,
+      location: LOCATION,
     });
 
     const models = getModelsToTry();
@@ -242,7 +204,6 @@ export async function POST(request: Request) {
           message: info.message,
         });
 
-        // Do not retry other models when the API key itself is invalid or blocked
         if (isFatalAuthError(info)) {
           return NextResponse.json(
             {
@@ -256,7 +217,6 @@ export async function POST(request: Request) {
           );
         }
 
-        // Brief backoff before trying the next fallback model on transient errors
         if (i < models.length - 1 && (info.status === 429 || info.status >= 500)) {
           await delay(400);
         }
@@ -267,7 +227,7 @@ export async function POST(request: Request) {
       model: models[0] ?? 'unknown',
       status: 502,
       code: 'UPSTREAM_ERROR',
-      message: 'No se pudo obtener respuesta de Google Gemini.',
+      message: 'No se pudo obtener respuesta de Vertex AI.',
     };
 
     const httpStatus =
