@@ -3,3 +3,9 @@ build:
   command: npm run build
 run:
   command: npm run start
+env:
+  - variable: GEMINI_API_KEY
+    secret: GEMINI_API_KEY
+    availability:
+      - RUNTIME
+      
