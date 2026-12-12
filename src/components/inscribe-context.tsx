@@ -77,8 +77,8 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
             <DialogTitle className="text-base sm:text-xl font-black uppercase tracking-tight text-white leading-tight">
               Se necesita una membresía para acceder al curso
             </DialogTitle>
-            <DialogDescription className="sr-only">
-              Precio único de por vida de la Membresía PRO en dólares americanos y pesos colombianos y botones para registrarse o comprar la membresía.
+            <DialogDescription className="text-xs text-gray-300 leading-relaxed max-w-sm">
+              La membresía incluye acceso al curso, a las herramientas y a todo el contenido de la plataforma, ilimitadamente y de por vida.
             </DialogDescription>
           </DialogHeader>
 

@@ -1274,8 +1274,8 @@
           step: 'Paso 2',
           shortLabel: 'P2 · Escenario',
           phase: 'Fase 2 · Arte y Referencias Visuales',
-          title: 'Construcción de escenario (3 vistas)',
-          desc: 'Detecta cada locación de la historia, genera la imagen vertical con las 3 vistas (de frente, enfrente/detrás y al lado) y permite extraer cada fragmento en vertical (9:16) ampliado para Nano Banana.'
+          title: 'Construcción de escenario (imagen vertical)',
+          desc: 'Detecta cada locación de la historia, genera el prompt para una sola imagen en formato vertical (9:16) con las referencias de la historia y prepara el prompt listo para pegar en Google Flow y sacar otras perspectivas.'
         },
         {
           id: 'block_3',
@@ -1389,6 +1389,16 @@
         'Día nublado con luz difusa cinematográfica'
       ];
 
+      var IMAGE_PART_OPTIONS = [
+        'izquierda',
+        'derecha',
+        'central',
+        'superior',
+        'inferior',
+        'del fondo',
+        'del primer plano'
+      ];
+
       // =====================================================================
       // ESTADO GLOBAL Y MEMORIA DE SCROLL POR BLOQUE
       // =====================================================================
@@ -1408,6 +1418,7 @@
             storyEs: '',
             pasteDrawerOpen: false,
             editDrawerOpen: false,
+            replaceDrawerOpen: false,
             characters: [],
             fragments: [],
             englishSynced: false
@@ -1415,7 +1426,10 @@
           b2: {
             lighting: LIGHTING_OPTIONS[0],
             selectedLocationIdx: 0,
-            selectedFragmentView: 1
+            flowImagePart: 'izquierda',
+            flowShotType: SHOT_TYPES[1],
+            flowCameraAngle: CAMERA_ANGLES[0],
+            flowShowDetail: ''
           },
           b3: {
             selectedCharIdx: 0
@@ -2283,32 +2297,58 @@
         return list;
       }
 
-      function buildStep2ThreeViewsPrompt(locName) {
-        return [
-          'Genera una hoja de diseño de escenario en formato VERTICAL (9:16) dividida horizontalmente en 3 franjas panorámicas apiladas (Fragmento 1 arriba, Fragmento 2 en el centro, Fragmento 3 abajo), sin personajes ni personas, solo el entorno arquitectónico y ambiental.',
-          'Estilo visual: ' + state.b1.visualStyle + '.',
-          'Ubicación y contexto: ' + locName + ' (' + (state.b1.location || 'escenario realista') + ').',
-          'Iluminación y atmósfera: ' + state.b2.lighting + '.',
-          'Distribución exacta de las 3 vistas:',
-          '- Fragmento 1 (Superior): Vista frontal general del escenario completo mostrando la profundidad, arquitectura y elementos principales.',
-          '- Fragmento 2 (Central): Vista inversa (contracampo / detrás) desde el extremo opuesto mirando hacia atrás con coherencia total de luz y objetos.',
-          '- Fragmento 3 (Inferior): Vista lateral perpendicular (90 grados) mostrando los detalles laterales, texturas y perspectiva del mismo espacio.',
-          'Acabado cinematográfico de alta fidelidad, texturas orgánicas reales, sin texto ni marcas de agua.'
-        ].join('\n');
+      function getStoryContextForLocation(locName) {
+        var target = String(locName || '').toLowerCase();
+        var matched = state.b1.fragments.filter(function (f) {
+          return String(f.locationName || '').toLowerCase() === target;
+        });
+        var snippets = matched.map(function (f) {
+          return (f.firstFrameDescEs || f.actionEs || '').trim();
+        }).filter(Boolean);
+
+        if (snippets.length) {
+          return snippets.slice(0, 3).join(' ').slice(0, 420);
+        }
+        if (state.b1.storyEs && state.b1.storyEs.trim()) {
+          return state.b1.storyEs.trim().replace(/\s+/g, ' ').slice(0, 360);
+        }
+        if (state.b1.idea && state.b1.idea.trim()) {
+          return state.b1.idea.trim().slice(0, 300);
+        }
+        return '';
       }
 
-      function buildStep2ExtractPrompt(locName, viewNumber) {
-        var viewLabel = viewNumber === 1
-          ? 'Fragmento 1 (la franja superior · vista frontal)'
-          : viewNumber === 2
-            ? 'Fragmento 2 (la franja central · vista inversa/detrás)'
-            : 'Fragmento 3 (la franja inferior · vista lateral)';
+      function buildStep2SingleVerticalPrompt(locName) {
+        var storyRef = getStoryContextForLocation(locName);
+        var lines = [
+          'Genera UNA SOLA imagen completa y continua del escenario en formato VERTICAL (9:16), de un solo fragmento (NO dividida en paneles ni en varias vistas), sin personajes ni personas, mostrando únicamente el entorno arquitectónico, ambiental y los elementos del lugar.',
+          'Escenario / Locación principal: ' + locName + ' (' + (state.b1.location || 'escenario realista') + ').',
+          'Estilo visual: ' + state.b1.visualStyle + '.',
+          'Iluminación y atmósfera: ' + state.b2.lighting + '.'
+        ];
 
-        return [
-          'Toma como referencia la imagen adjunta de 3 vistas del escenario (' + locName + ') y extrae ÚNICAMENTE el ' + viewLabel + '.',
-          'Adapta y amplía la imagen resultante a formato VERTICAL (9:16) realizando una expansión natural (outpainting) hacia arriba (cielo, techo o parte superior del entorno) y hacia abajo (suelo, superficie y primer plano inferior) para que llene todo el encuadre vertical 9:16 sin deformar ni recortar los elementos originales.',
-          'Mantén exactamente la misma iluminación (' + state.b2.lighting + '), paleta de colores, texturas y estilo visual (' + state.b1.visualStyle + '), sin añadir personajes ni textos.'
-        ].join('\n');
+        if (storyRef) {
+          lines.push('Referencias y detalles ambientales de la historia a reflejar fielmente en este escenario (sin incluir personajes): ' + storyRef);
+        }
+
+        lines.push('Composición amplia y rica en profundidad de campo para permitir explorar distintas zonas del lugar, acabado cinematográfico de alta resolución, texturas orgánicas reales, sin texto ni marcas de agua.');
+        return lines.join('\n');
+      }
+
+      function buildStep2GoogleFlowPrompt(locName) {
+        var part = (state.b2.flowImagePart || 'izquierda').trim() || 'izquierda';
+        var shot = (state.b2.flowShotType || SHOT_TYPES[1]).trim();
+        var angle = (state.b2.flowCameraAngle || CAMERA_ANGLES[0]).trim();
+        var defaultDetail = 'el entorno y los detalles de ' + (locName || state.b1.location || 'la escena');
+        var detail = (state.b2.flowShowDetail || '').trim() || defaultDetail;
+
+        return (
+          'Hacer que la cámara se acerque a la parte ' + part +
+          ' de la imagen, con el plano ' + shot +
+          ' y el ángulo de cámara ' + angle +
+          ', muestre ' + detail +
+          ' y mantenga la resolución y el estilo tal cual.'
+        );
       }
 
       function buildStep3CharacterPrompt(charObj) {
@@ -2507,7 +2547,7 @@
             '</div>' +
             '<div><span class="home-pill">Estudio de Producción Audiovisual IA · fredegapro.com</span></div>' +
             '<h1 class="home-title">Flujo Profesional de Prompts para Video IA</h1>' +
-            '<p class="home-subtitle">Selecciona cualquiera de los 6 bloques de producción para crear la historia, diseñar escenarios en 3 vistas, definir personajes 16:9, generar primeros frames y exportar prompts de video listos.</p>' +
+            '<p class="home-subtitle">Selecciona cualquiera de los 6 bloques de producción para crear la historia, diseñar escenarios verticales y sus perspectivas en Google Flow, definir personajes 16:9, generar primeros frames y exportar prompts de video listos.</p>' +
             '<button type="button" class="home-reset-btn" id="homeQuickResetBtn">🗑️ Empezar nueva historia</button>' +
           '</section>' +
           phasesHtml;
@@ -3189,7 +3229,7 @@
       }
 
       // =====================================================================
-      // PASO 2: CONSTRUCCIÓN DE ESCENARIO (3 VISTAS + EXTRACCIÓN 9:16)
+      // PASO 2: CONSTRUCCIÓN DE ESCENARIO (IMAGEN VERTICAL + GOOGLE FLOW)
       // =====================================================================
       function renderBlock2() {
         var locations = getDistinctLocations();
@@ -3206,14 +3246,30 @@
           return '<button type="button" class="choice-chip ' + (state.b2.lighting === l ? 'selected' : '') + '" data-b2-light="' + escapeHtml(l) + '">' + escapeHtml(l) + '</button>';
         }).join('');
 
-        var promptThreeViews = buildStep2ThreeViewsPrompt(activeLoc);
-        var activeView = state.b2.selectedFragmentView || 1;
-        var promptExtract = buildStep2ExtractPrompt(activeLoc, activeView);
+        var currentPart = state.b2.flowImagePart || 'izquierda';
+        var currentShot = state.b2.flowShotType || SHOT_TYPES[1];
+        var currentAngle = state.b2.flowCameraAngle || CAMERA_ANGLES[0];
+        var currentDetail = state.b2.flowShowDetail || '';
+
+        var partChips = IMAGE_PART_OPTIONS.map(function (pt) {
+          return '<button type="button" class="choice-chip ' + (currentPart === pt ? 'selected' : '') + '" data-b2-part="' + escapeHtml(pt) + '">' + escapeHtml(pt) + '</button>';
+        }).join('');
+
+        var shotOpts = SHOT_TYPES.map(function (s) {
+          return '<option value="' + escapeHtml(s) + '" ' + (currentShot === s ? 'selected' : '') + '>' + escapeHtml(s) + '</option>';
+        }).join('');
+
+        var angleOpts = CAMERA_ANGLES.map(function (a) {
+          return '<option value="' + escapeHtml(a) + '" ' + (currentAngle === a ? 'selected' : '') + '>' + escapeHtml(a) + '</option>';
+        }).join('');
+
+        var promptVertical = buildStep2SingleVerticalPrompt(activeLoc);
+        var promptGoogleFlow = buildStep2GoogleFlowPrompt(activeLoc);
 
         var html =
           '<div class="question-box">' +
             '<div class="panel-title">📍 Locaciones detectadas en la historia (' + locations.length + ')</div>' +
-            '<p class="panel-sub">Elige la locación y el tipo de iluminación para generar primero la hoja de 3 vistas y luego extraer cada vista ampliada a 9:16.</p>' +
+            '<p class="panel-sub">Elige la locación y el tipo de iluminación para generar una sola imagen vertical del escenario con las referencias de tu historia.</p>' +
             '<div class="field-group">' +
               '<label class="field-label">Locación seleccionada</label>' +
               '<div class="choice-grid">' + locChips + '</div>' +
@@ -3225,31 +3281,57 @@
           '</div>' +
 
           '<div class="question-box">' +
-            '<div class="panel-title">🖼️ Prompt 1 · Escenario completo en 3 vistas (Vertical 9:16)</div>' +
-            '<p class="panel-sub">Copia este prompt en Nano Banana para obtener las 3 franjas panorámicas (frontal, inversa/detrás y lateral) con coherencia total.</p>' +
-            '<div class="prompt-output-box" id="b2ThreeViewsBox">' + escapeHtml(promptThreeViews) + '</div>' +
+            '<div class="panel-title">🖼️ Prompt del escenario · Una sola imagen en formato vertical (9:16)</div>' +
+            '<p class="panel-sub">Genera una única imagen vertical de un solo fragmento teniendo en cuenta el escenario y las referencias ambientales de tu historia.</p>' +
+            '<div class="prompt-output-box" id="b2VerticalPromptBox">' + escapeHtml(promptVertical) + '</div>' +
             '<div class="btn-row" style="margin-top:12px;">' +
-              '<button type="button" class="btn-primary" id="btnCopyB2ThreeViews">📋 Copiar prompt de 3 vistas</button>' +
+              '<button type="button" class="btn-primary" id="btnCopyB2Vertical">📋 Copiar prompt de escenario vertical</button>' +
             '</div>' +
           '</div>' +
 
           '<div class="question-box">' +
-            '<div class="panel-title">📐 Prompt 2 · Extraer y ampliar una vista individual (9:16)</div>' +
-            '<p class="panel-sub">Adjunta la imagen de 3 vistas generada arriba y selecciona cuál franja deseas extraer y expandir verticalmente.</p>' +
-            '<div class="choice-grid" style="margin-bottom:14px;">' +
-              '<button type="button" class="choice-chip ' + (activeView === 1 ? 'selected' : '') + '" data-b2-view="1">Fragmento 1 · Vista frontal (Superior)</button>' +
-              '<button type="button" class="choice-chip ' + (activeView === 2 ? 'selected' : '') + '" data-b2-view="2">Fragmento 2 · Vista detrás (Central)</button>' +
-              '<button type="button" class="choice-chip ' + (activeView === 3 ? 'selected' : '') + '" data-b2-view="3">Fragmento 3 · Vista lateral (Inferior)</button>' +
+            '<div class="panel-title">🎬 Lo que vas a pegar en Google Flow para las otras perspectivas</div>' +
+            '<p class="panel-sub">Adjunta en Google Flow la imagen vertical del escenario generada arriba y personaliza cada dato para obtener nuevas perspectivas manteniendo la misma resolución y estilo.</p>' +
+
+            '<div class="field-group">' +
+              '<label class="field-label">1. Parte de la imagen a la que se acerca la cámara</label>' +
+              '<div class="choice-grid" style="margin-bottom:8px;">' + partChips + '</div>' +
+              '<input type="text" class="input-control" id="b2FlowPartInput" value="' + escapeHtml(currentPart) + '" placeholder="Ej: izquierda, derecha, superior, del fondo, esquina derecha..." />' +
             '</div>' +
-            '<div class="prompt-output-box" id="b2ExtractBox">' + escapeHtml(promptExtract) + '</div>' +
-            '<div class="btn-row" style="margin-top:12px;">' +
-              '<button type="button" class="btn-emerald" id="btnCopyB2Extract">📋 Copiar prompt de extracción</button>' +
+
+            '<div class="frag-controls-grid" style="margin-bottom:14px;">' +
+              '<div class="field-group" style="margin-bottom:0;">' +
+                '<label class="field-label" for="b2FlowShotSelect">2. Plano</label>' +
+                '<select class="select-control" id="b2FlowShotSelect">' + shotOpts + '</select>' +
+              '</div>' +
+              '<div class="field-group" style="margin-bottom:0;">' +
+                '<label class="field-label" for="b2FlowAngleSelect">3. Ángulo de cámara</label>' +
+                '<select class="select-control" id="b2FlowAngleSelect">' + angleOpts + '</select>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="field-group">' +
+              '<label class="field-label" for="b2FlowDetailInput">4. ¿Qué debe mostrar esta perspectiva?</label>' +
+              '<input type="text" class="input-control" id="b2FlowDetailInput" value="' + escapeHtml(currentDetail) + '" placeholder="Ej: la entrada principal y las farolas iluminadas de ' + escapeHtml(activeLoc) + '..." />' +
+            '</div>' +
+
+            '<div class="field-group" style="margin-bottom:10px;">' +
+              '<label class="field-label">Prompt listo para pegar en Google Flow</label>' +
+              '<div class="prompt-output-box" id="b2FlowPromptBox">' + escapeHtml(promptGoogleFlow) + '</div>' +
+            '</div>' +
+            '<div class="btn-row">' +
+              '<button type="button" class="btn-emerald" id="btnCopyB2GoogleFlow">📋 Copiar prompt para Google Flow</button>' +
             '</div>' +
           '</div>';
 
         renderBlockShell('block_2', html);
 
         var root = document.getElementById('appRoot');
+        function refreshFlowPreview() {
+          var box = document.getElementById('b2FlowPromptBox');
+          if (box) box.textContent = buildStep2GoogleFlowPrompt(activeLoc);
+        }
+
         Array.prototype.forEach.call(root.querySelectorAll('[data-b2-loc]'), function (btn) {
           btn.addEventListener('click', function () {
             state.b2.selectedLocationIdx = parseInt(btn.getAttribute('data-b2-loc'), 10) || 0;
@@ -3264,24 +3346,61 @@
             renderApp();
           });
         });
-        Array.prototype.forEach.call(root.querySelectorAll('[data-b2-view]'), function (btn) {
+        Array.prototype.forEach.call(root.querySelectorAll('[data-b2-part]'), function (btn) {
           btn.addEventListener('click', function () {
-            state.b2.selectedFragmentView = parseInt(btn.getAttribute('data-b2-view'), 10) || 1;
+            state.b2.flowImagePart = btn.getAttribute('data-b2-part');
             saveState();
             renderApp();
           });
         });
 
-        var copyThree = document.getElementById('btnCopyB2ThreeViews');
-        if (copyThree) {
-          copyThree.addEventListener('click', function () {
-            copyTextToClipboard(promptThreeViews, 'Escenario 3 vistas (' + activeLoc + ')');
+        var partInput = document.getElementById('b2FlowPartInput');
+        if (partInput) {
+          partInput.addEventListener('input', function () {
+            state.b2.flowImagePart = partInput.value;
+            saveState();
+            refreshFlowPreview();
           });
         }
-        var copyExt = document.getElementById('btnCopyB2Extract');
-        if (copyExt) {
-          copyExt.addEventListener('click', function () {
-            copyTextToClipboard(promptExtract, 'Extracción Fragmento ' + activeView);
+
+        var shotSel = document.getElementById('b2FlowShotSelect');
+        if (shotSel) {
+          shotSel.addEventListener('change', function () {
+            state.b2.flowShotType = shotSel.value;
+            saveState();
+            refreshFlowPreview();
+          });
+        }
+
+        var angleSel = document.getElementById('b2FlowAngleSelect');
+        if (angleSel) {
+          angleSel.addEventListener('change', function () {
+            state.b2.flowCameraAngle = angleSel.value;
+            saveState();
+            refreshFlowPreview();
+          });
+        }
+
+        var detailInput = document.getElementById('b2FlowDetailInput');
+        if (detailInput) {
+          detailInput.addEventListener('input', function () {
+            state.b2.flowShowDetail = detailInput.value;
+            saveState();
+            refreshFlowPreview();
+          });
+        }
+
+        var copyVert = document.getElementById('btnCopyB2Vertical');
+        if (copyVert) {
+          copyVert.addEventListener('click', function () {
+            copyTextToClipboard(buildStep2SingleVerticalPrompt(activeLoc), 'Escenario vertical (' + activeLoc + ')');
+          });
+        }
+
+        var copyFlow = document.getElementById('btnCopyB2GoogleFlow');
+        if (copyFlow) {
+          copyFlow.addEventListener('click', function () {
+            copyTextToClipboard(buildStep2GoogleFlowPrompt(activeLoc), 'Prompt Google Flow (' + activeLoc + ')');
           });
         }
       }
