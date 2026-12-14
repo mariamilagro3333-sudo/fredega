@@ -548,7 +548,7 @@
       line-height: 1.55;
     }
 
-    .chips-row {
+    .chips-row, .choice-grid {
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
@@ -981,6 +981,112 @@
       color: #fcd34d;
     }
 
+    /* ================= VIDEO CREATOR (GOOGLE FLOW / OMNI) ================= */
+    .mode-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .mode-tab-btn {
+      flex: 1 1 220px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .mode-tab-btn:hover {
+      border-color: var(--border-strong);
+      color: #ffffff;
+    }
+
+    .mode-tab-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .clip-plan-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: #090f1d;
+      border: 1px solid var(--border-strong);
+      margin-top: 8px;
+      margin-bottom: 14px;
+    }
+
+    .clip-step-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      color: #6ee7b7;
+    }
+
+    .clip-step-chip.initial {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+    }
+
+    .clip-step-arrow {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      font-weight: 700;
+    }
+
+    .frag-num.ext-clip {
+      background: linear-gradient(135deg, #059669, #10b981);
+    }
+
+    .bridge-callout {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.79rem;
+      line-height: 1.48;
+      margin-bottom: 10px;
+      background: rgba(167, 139, 250, 0.12);
+      border: 1px solid rgba(167, 139, 250, 0.36);
+      color: #ddd6fe;
+    }
+
+    .clip-summary-es {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+      padding: 8px 11px;
+      background: rgba(148, 163, 184, 0.08);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .stale-story-alert {
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(245, 158, 11, 0.13);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+    }
+
     /* ================= STEP 6 ZOOM / SPLIT VIEW ================= */
     .split-part-box {
       background: #090f1d;
@@ -1266,8 +1372,8 @@
           step: 'Paso 1',
           shortLabel: 'P1 · Historia',
           phase: 'Fase 1 · Guion y Narrativa',
-          title: 'Generar historia por fragmentos y acciones',
-          desc: 'Define objetivo, plataforma, duración total, ubicación (país, ciudad o mundo ficticio), estilo visual e idea base para crear o pegar la historia, ver personajes y dividir los planos con sus movimientos de cámara.'
+          title: 'Generar historia por bloques (15s + 10s)',
+          desc: 'Define objetivo, plataforma, duración total, ubicación, estilo visual e idea base para crear o pegar tu historia, detectar personajes y dividirla automáticamente en el primer bloque de 15 segundos y ampliaciones de 10 segundos.'
         },
         {
           id: 'block_2',
@@ -1275,7 +1381,7 @@
           shortLabel: 'P2 · Escenario',
           phase: 'Fase 2 · Arte y Referencias Visuales',
           title: 'Construcción de escenario (imagen vertical)',
-          desc: 'Detecta cada locación de la historia, genera el prompt para una sola imagen en formato vertical (9:16) con las referencias de la historia y prepara el prompt listo para pegar en Google Flow y sacar otras perspectivas.'
+          desc: 'Genera el prompt para una sola imagen vertical (9:16), incluye un prompt adicional opcional a partir de una o varias fotos adjuntas y prepara el prompt para Google Flow.'
         },
         {
           id: 'block_3',
@@ -1290,16 +1396,16 @@
           step: 'Paso 4',
           shortLabel: 'P4 · Crear Planos',
           phase: 'Fase 2 · Arte y Referencias Visuales',
-          title: 'Crear planos con imágenes (Nano Banana)',
-          desc: 'Genera el prompt estático del primer frame de cada plano usando el escenario como referencia y conservando las poses previas desde el Plano 2.'
+          title: 'Crear planos opcionales por fragmento (Nano Banana)',
+          desc: 'Revisa los fragmentos de tu historia (15s + 10s) y crea solo los planos específicos que desees. Cada plano creado aquí se integra automáticamente en el Paso 5; si no creas ninguno, Google Flow y Omni eligen los planos libremente.'
         },
         {
           id: 'block_5',
           step: 'Paso 5',
           shortLabel: 'P5 · Video',
           phase: 'Fase 3 · Generación y Entrega Final',
-          title: 'Generar prompts de video',
-          desc: 'Construye los prompts de video encabezados por Camera movement:, con acciones en inglés y diálogos en su idioma original, listos para editar plano, ángulo y cámara.'
+          title: 'Creador de Video (Google Flow y Omni)',
+          desc: 'Genera el Video Inicial de 15s y Ampliaciones secuenciales de 10s integrando automáticamente solo los planos que hayas creado en el Paso 4, dejando libres a Google Flow y Omni en todo lo demás.'
         },
         {
           id: 'block_6',
@@ -1307,7 +1413,7 @@
           shortLabel: 'P6 · Ampliar',
           phase: 'Fase 3 · Generación y Entrega Final',
           title: 'Ampliar y copiar por partes',
-          desc: 'Visualiza cada fragmento en grande y copia por separado el movimiento de cámara, la acción en inglés o el diálogo original para evitar errores de formato.'
+          desc: 'Visualiza cada prompt de video en grande y copia por separado el encabezado técnico, la narrativa, el puente de continuidad física o las reglas de cierre.'
         }
       ];
 
@@ -1328,12 +1434,29 @@
       ];
 
       var DURATIONS = [
-        '15 segundos (2-3 planos)',
-        '30 segundos (4-5 planos)',
-        '45 segundos (6-7 planos)',
-        '60 segundos (8-10 planos)',
-        '90 segundos (12-14 planos)'
+        '15 segundos (1 clip: 15s)',
+        '25 segundos (2 clips: 15s + 10s)',
+        '35 segundos (3 clips: 15s + 2×10s)',
+        '45 segundos (4 clips: 15s + 3×10s)',
+        '55 segundos (5 clips: 15s + 4×10s)',
+        '65 segundos (6 clips: 15s + 5×10s)',
+        '95 segundos (9 clips: 15s + 8×10s)'
       ];
+
+      var RESOLUTIONS = [
+        '360p',
+        '720p',
+        '1080p'
+      ];
+
+      var VIDEO_ORIENTATIONS = [
+        { value: '16:9', label: 'Horizontal (16:9)', en: 'horizontal 16:9' },
+        { value: '9:16', label: 'Vertical (9:16)', en: 'vertical 9:16' },
+        { value: '21:9', label: 'Panorámico (21:9)', en: 'horizontal panoramic 21:9' },
+        { value: '4:5', label: 'Vertical Feed (4:5)', en: 'vertical 4:5' }
+      ];
+
+      var VIDEO_DURATION_PRESETS = [15, 25, 35, 45, 55, 65, 95];
 
       var VISUAL_STYLES = [
         'Cine realista 35mm',
@@ -1411,7 +1534,8 @@
           b1: {
             objective: OBJECTIVES[0],
             platform: PLATFORMS[0],
-            duration: DURATIONS[1],
+            duration: DURATIONS[2],
+            resolution: '1080p',
             location: 'Malecón del Río, Barranquilla, Colombia',
             visualStyle: VISUAL_STYLES[0],
             idea: '',
@@ -1426,6 +1550,10 @@
           b2: {
             lighting: LIGHTING_OPTIONS[0],
             selectedLocationIdx: 0,
+            photoRefEnabled: false,
+            photoRefCount: 'varias',
+            photoRefFidelity: 'muy_parecido',
+            photoRefNotes: '',
             flowImagePart: 'izquierda',
             flowShotType: SHOT_TYPES[1],
             flowCameraAngle: CAMERA_ANGLES[0],
@@ -1435,36 +1563,130 @@
             selectedCharIdx: 0
           },
           b4: {
-            activeImageEditIdx: -1
+            activeImageEditIdx: -1,
+            activeCreateFragIdx: -1,
+            draftShotType: SHOT_TYPES[4],
+            draftCameraAngle: CAMERA_ANGLES[0],
+            draftCameraMovement: CAMERA_MOVEMENTS[0],
+            draftMomentEs: ''
           },
           b5: {
-            activeVideoEditIdx: -1
+            activeVideoEditIdx: -1,
+            mode: 'flow_omni',
+            durationSeconds: 35,
+            resolution: '1080p',
+            orientation: '16:9',
+            dialogueAccent: '',
+            detectedAccentEn: '',
+            videoClips: [],
+            editingClipIdx: -1,
+            storyChangedSinceGen: false
           },
           b6: {
-            selectedFragIdx: 0
+            selectedFragIdx: 0,
+            mode: 'flow_omni'
           }
         };
       }
 
-      function normalizeFragment(f, idx) {
-        var shot = f.shotType || 'Plano Medio';
+      function parseSecondsFromDuration(durStr) {
+        var m = String(durStr || '').match(/(\d+)/);
+        var val = m ? parseInt(m[1], 10) : 35;
+        if (isNaN(val) || val < 15) return 15;
+        if (val > 125) return 125;
+        return val;
+      }
+
+      function computeVideoClipPlan(totalSeconds) {
+        var requested = parseInt(totalSeconds, 10);
+        if (isNaN(requested) || requested < 15) requested = 15;
+        if (requested > 125) requested = 125;
+        var extensionCount = requested <= 15 ? 0 : Math.ceil((requested - 15) / 10);
+        if (extensionCount > 11) extensionCount = 11;
+        var totalClips = 1 + extensionCount;
+        var effectiveSeconds = 15 + (extensionCount * 10);
+        var schedule = [];
+        for (var i = 0; i < totalClips; i++) {
+          var isInit = i === 0;
+          var startSec = isInit ? 0 : (15 + (i - 1) * 10);
+          var durSec = isInit ? 15 : 10;
+          schedule.push({
+            clipNumber: i + 1,
+            type: isInit ? 'initial' : 'extension',
+            durationSeconds: durSec,
+            startSec: startSec,
+            endSec: startSec + durSec,
+            label: isInit
+              ? ('Prompt 1: Video Inicial 15s')
+              : ('Prompt ' + (i + 1) + ': Ampliación 10s')
+          });
+        }
+        return {
+          requestedSeconds: requested,
+          effectiveSeconds: effectiveSeconds,
+          extensionCount: extensionCount,
+          totalClips: totalClips,
+          schedule: schedule
+        };
+      }
+
+      function normalizeVideoClip(c, idx) {
+        var isInit = idx === 0;
+        var startSec = isInit ? 0 : (15 + (idx - 1) * 10);
+        var durSec = isInit ? 15 : 10;
+        return {
+          clipNumber: idx + 1,
+          type: isInit ? 'initial' : 'extension',
+          durationSeconds: durSec,
+          startSec: startSec,
+          endSec: startSec + durSec,
+          summaryEs: String((c && c.summaryEs) || '').trim(),
+          continuityBridgeEn: isInit ? '' : String((c && c.continuityBridgeEn) || '').trim(),
+          narrativeEn: String((c && c.narrativeEn) || '').trim(),
+          endingPhysicalActionEn: String((c && c.endingPhysicalActionEn) || '').trim(),
+          customPromptOverride: String((c && c.customPromptOverride) || '').trim()
+        };
+      }
+
+      function normalizeCustomShot(s, sIdx) {
+        var shot = (s && s.shotType) || 'Plano Medio';
         var isTight = isTightShotType(shot);
         var camMove = isTight
           ? 'Toma fija (sin movimiento)'
-          : (f.cameraMovement || 'Travelling de acercamiento (Dolly In)');
+          : ((s && s.cameraMovement) || 'Toma fija (sin movimiento)');
         return {
-          id: f.id || ('frag_' + (idx + 1) + '_' + Math.random().toString(36).slice(2, 6)),
-          visible: f.visible !== false,
-          locationName: f.locationName || 'Locación 1',
-          actionEs: f.actionEs || '',
-          actionEn: f.actionEn || '',
-          firstFrameDescEs: f.firstFrameDescEs || '',
-          dialogue: f.dialogue || '',
+          id: (s && s.id) || ('shot_' + (sIdx + 1) + '_' + Math.random().toString(36).slice(2, 6)),
           shotType: shot,
-          cameraAngle: f.cameraAngle || 'Nivel de los ojos',
+          cameraAngle: (s && s.cameraAngle) || 'Nivel de los ojos',
           cameraMovement: camMove,
-          sameSceneAsPrev: idx === 0 ? false : Boolean(f.sameSceneAsPrev),
-          syncEditOpen: Boolean(f.syncEditOpen)
+          momentEs: String((s && s.momentEs) || '').trim(),
+          firstFrameDescEs: String((s && s.firstFrameDescEs) || '').trim()
+        };
+      }
+
+      function normalizeFragment(f, idx) {
+        var isInit = idx === 0;
+        var startSec = isInit ? 0 : (15 + (idx - 1) * 10);
+        var durSec = isInit ? 15 : 10;
+        var customShots = (f && Array.isArray(f.customShots))
+          ? f.customShots.map(normalizeCustomShot)
+          : [];
+        return {
+          id: (f && f.id) || ('frag_' + (idx + 1) + '_' + Math.random().toString(36).slice(2, 6)),
+          visible: true,
+          clipNumber: idx + 1,
+          type: isInit ? 'initial' : 'extension',
+          durationSeconds: durSec,
+          startSec: startSec,
+          endSec: startSec + durSec,
+          locationName: (f && f.locationName) || 'Locación 1',
+          actionEs: (f && f.actionEs) || '',
+          actionEn: (f && f.actionEn) || '',
+          firstFrameDescEs: (f && f.firstFrameDescEs) || '',
+          dialogue: (f && f.dialogue) || '',
+          customShots: customShots,
+          sameSceneAsPrev: idx === 0 ? false : Boolean(f && f.sameSceneAsPrev),
+          syncEditOpen: false
         };
       }
 
@@ -1491,6 +1713,23 @@
             merged.b1.fragments = [];
           } else {
             merged.b1.fragments = merged.b1.fragments.map(normalizeFragment);
+          }
+          if (!merged.b1.resolution || RESOLUTIONS.indexOf(merged.b1.resolution) === -1) {
+            merged.b1.resolution = '1080p';
+          }
+          if (!merged.b5.resolution || RESOLUTIONS.indexOf(merged.b5.resolution) === -1) {
+            merged.b5.resolution = merged.b1.resolution;
+          }
+          if (!merged.b5.orientation) {
+            merged.b5.orientation = getAspectRatioFromPlatform(merged.b1.platform);
+          }
+          if (!merged.b5.durationSeconds || isNaN(parseInt(merged.b5.durationSeconds, 10))) {
+            merged.b5.durationSeconds = parseSecondsFromDuration(merged.b1.duration);
+          }
+          if (!Array.isArray(merged.b5.videoClips)) {
+            merged.b5.videoClips = [];
+          } else {
+            merged.b5.videoClips = merged.b5.videoClips.map(normalizeVideoClip);
           }
           return merged;
         } catch (e) {
@@ -1843,9 +2082,11 @@
           state.b1.englishSynced = false;
           state.b1.editDrawerOpen = false;
           state.b1.replaceDrawerOpen = false;
+          state.b5.videoClips = [];
+          state.b5.storyChangedSinceGen = false;
           saveState();
           saveToHistory('Historia: ' + state.b1.storyEs.slice(0, 42) + '...');
-          showToast('📖 Historia generada · Creando personajes y planos...');
+          showToast('📖 Historia generada · Dividiendo en bloques (15s + 10s)...');
           return buildCharactersAndShotsFromCurrentStory();
         }).catch(function (err) {
           reportApiError('No se pudo generar la historia', err);
@@ -1886,9 +2127,12 @@
           state.b1.storyEs = updatedStory.trim();
           state.b1.editDrawerOpen = false;
           state.b1.englishSynced = false;
+          if (state.b5.videoClips.length > 0) {
+            state.b5.storyChangedSinceGen = true;
+          }
           saveState();
           saveToHistory('Historia modificada: ' + state.b1.storyEs.slice(0, 38) + '...');
-          showToast('✏️ Historia modificada · Actualizando personajes y planos...');
+          showToast('✏️ Historia modificada · Actualizando bloques (15s + 10s)...');
           return buildCharactersAndShotsFromCurrentStory();
         }).catch(function (err) {
           reportApiError('No se pudo modificar la historia', err);
@@ -1928,9 +2172,11 @@
           state.b1.englishSynced = false;
           state.b1.editDrawerOpen = false;
           state.b1.replaceDrawerOpen = false;
+          state.b5.videoClips = [];
+          state.b5.storyChangedSinceGen = false;
           saveState();
           saveToHistory('Nueva historia: ' + state.b1.storyEs.slice(0, 40) + '...');
-          showToast('🎲 Nueva historia generada · Creando personajes y planos...');
+          showToast('🎲 Nueva historia generada · Dividiendo en bloques (15s + 10s)...');
           return buildCharactersAndShotsFromCurrentStory();
         }).catch(function (err) {
           reportApiError('No se pudo cambiar la historia', err);
@@ -1944,6 +2190,15 @@
         var story = (state.b1.storyEs || '').trim();
         if (!story) return Promise.resolve();
 
+        var durationSec = state.b5.durationSeconds || parseSecondsFromDuration(state.b1.duration);
+        var plan = computeVideoClipPlan(durationSec);
+        var scheduleDesc = plan.schedule.map(function (s, idx) {
+          if (idx === 0) {
+            return '- Fragmento 1 (Bloque inicial de 15 segundos: 0s–15s): Inicio de la historia hasta un punto de corte narrativo natural.';
+          }
+          return '- Fragmento ' + s.clipNumber + ' (Bloque de ampliación de 10 segundos: ' + s.startSec + 's–' + s.endSec + 's): Continuación cronológica de la historia.';
+        }).join('\n');
+
         var prompt = [
           'Analiza esta historia audiovisual en español y devuelve ÚNICAMENTE un objeto JSON válido con esta estructura exacta:',
           '{',
@@ -1952,23 +2207,18 @@
           '  ],',
           '  "fragments": [',
           '    {',
-          '      "locationName": "Locación 1 (nombre breve del lugar exacto)",',
-          '      "actionEs": "Qué ocurre en este plano en español",',
-          '      "actionEn": "Clear visual action in English for AI video generation (NO dialogue inside actionEn, natural human gestures)",',
-          '      "firstFrameDescEs": "Descripción visual estática de cómo empieza exactamente el primer frame en el segundo 0 (poses, objetos en mano, ubicación, SIN narrar movimiento posterior)",',
-          '      "dialogue": "Diálogo exacto en español si alguien habla en este plano, o cadena vacía si no hay diálogo",',
-          '      "shotType": "Uno de: Gran Plano General, Plano General, Plano Entero, Plano Americano, Plano Medio, Plano Medio Corto, Primer Plano, Primerísimo Primer Plano, Plano Detalle",',
-          '      "cameraAngle": "Uno de: Nivel de los ojos, Contrapicado, Picado, Cenital, Nadir, Plano holandés, Sobre el hombro (OTS)",',
-          '      "cameraMovement": "Uno de: Toma fija (sin movimiento), Paneo lento a la derecha, Paneo lento a la izquierda, Travelling de acercamiento (Dolly In), Travelling de alejamiento (Dolly Out), Travelling lateral de seguimiento, Tilt Up (inclinación hacia arriba), Tilt Down (inclinación hacia abajo), Cámara en mano sutil realista, Grúa / elevación suave (Crane Up)",',
-          '      "sameSceneAsPrev": true',
+          '      "locationName": "Nombre breve y concreto del lugar donde ocurre este bloque",',
+          '      "actionEs": "Narrativa clara en español de lo que ocurre cronológicamente en este bloque de tiempo (NO incluyas tipos de plano, ángulos ni movimientos de cámara)",',
+          '      "dialogue": "Diálogo exacto en español si alguien habla en este bloque, o cadena vacía si no hay diálogo"',
           '    }',
           '  ]',
           '}',
           'Reglas importantes:',
           '1. Extrae TODOS los personajes y también los extras o grupos de personas mencionados en la historia.',
-          '2. Divide la historia en fragmentos según la duración (' + state.b1.duration + ').',
-          '3. Si shotType es Primer Plano, Primerísimo Primer Plano o Plano Detalle, cameraMovement DEBE ser "Toma fija (sin movimiento)".',
-          '4. El primer fragmento tiene sameSceneAsPrev: false.',
+          '2. Divide la historia completa cronológicamente en EXACTAMENTE ' + plan.totalClips + ' fragmentos de tiempo (duración objetivo: ' + plan.effectiveSeconds + 's):',
+          scheduleDesc,
+          '3. NO incluyas planos, encuadres, ángulos ni movimientos de cámara: solo la historia fragmentada en bloques de 15s (primero) y 10s (siguientes).',
+          '4. Cubre el 100% de la historia de principio a fin sin omitir eventos.',
           'Historia:\n' + story
         ].join('\n');
 
@@ -1983,12 +2233,20 @@
               };
             });
           }
-          if (parsed && Array.isArray(parsed.fragments)) {
-            state.b1.fragments = parsed.fragments.map(normalizeFragment);
+          if (parsed && Array.isArray(parsed.fragments) && parsed.fragments.length) {
+            state.b1.fragments = parsed.fragments.slice(0, plan.totalClips).map(function (f, idx) {
+              return normalizeFragment({
+                locationName: f.locationName,
+                actionEs: f.actionEs,
+                dialogue: f.dialogue || '',
+                customShots: []
+              }, idx);
+            });
             state.b1.englishSynced = true;
+            state.b4.activeCreateFragIdx = -1;
           }
           saveState();
-          showToast('✅ Personajes y planos listos');
+          showToast('✅ Historia fragmentada en ' + state.b1.fragments.length + (state.b1.fragments.length === 1 ? ' bloque (15s)' : ' bloques (15s + ' + (state.b1.fragments.length - 1) + '×10s)'));
         });
       }
 
@@ -2335,6 +2593,40 @@
         return lines.join('\n');
       }
 
+      function buildStep2PhotoBasedPrompt(locName) {
+        var countMode = state.b2.photoRefCount === 'una' ? 'una' : 'varias';
+        var fidelityMode = state.b2.photoRefFidelity === 'exactamente_igual' ? 'exactamente_igual' : 'muy_parecido';
+        var extraNotes = (state.b2.photoRefNotes || '').trim();
+        var storyRef = getStoryContextForLocation(locName);
+
+        var imgRefText = countMode === 'una'
+          ? 'la fotografía adjunta'
+          : 'las fotografías adjuntas';
+
+        var fidelityLine = fidelityMode === 'exactamente_igual'
+          ? 'Fidelidad estricta: recrea el escenario EXACTAMENTE IGUAL a ' + imgRefText + ', respetando con máxima precisión su arquitectura, distribución espacial, objetos, colores, materiales, proporciones y detalles estructurales reales, eliminando únicamente personas o personajes para dejar el espacio limpio.'
+          : 'Fidelidad alta: toma como referencia principal ' + imgRefText + ' para generar un escenario MUY PARECIDO, conservando fielmente su estilo arquitectónico, colores, materiales, disposición espacial y atmósfera reconocible, integrando de forma orgánica el ambiente de la historia.';
+
+        var lines = [
+          'Genera UNA SOLA imagen completa y continua del escenario en formato VERTICAL (9:16), de un solo fragmento (sin dividir en paneles ni vistas múltiples) y sin personajes ni personas, basándote directamente en ' + imgRefText + '.',
+          fidelityLine,
+          'Locación de referencia: ' + locName + ' (' + (state.b1.location || 'escenario realista') + ').',
+          'Estilo visual: ' + state.b1.visualStyle + '.',
+          'Iluminación y atmósfera: ' + state.b2.lighting + '.'
+        ];
+
+        if (storyRef) {
+          lines.push('Contexto ambiental de la historia (solo elementos de entorno, sin añadir personas): ' + storyRef);
+        }
+
+        if (extraNotes) {
+          lines.push('Indicaciones específicas del usuario sobre ' + imgRefText + ': ' + extraNotes);
+        }
+
+        lines.push('Mantén coherencia fotográfica total, alta resolución, texturas reales y profundidad de campo natural, sin texto ni marcas de agua.');
+        return lines.join('\n');
+      }
+
       function buildStep2GoogleFlowPrompt(locName) {
         var part = (state.b2.flowImagePart || 'izquierda').trim() || 'izquierda';
         var shot = (state.b2.flowShotType || SHOT_TYPES[1]).trim();
@@ -2381,28 +2673,63 @@
         return false;
       }
 
-      function buildStep4ShotPrompt(frag, idx) {
-        var ratio = getAspectRatioFromPlatform(state.b1.platform);
-        var hasChars = fragmentHasCharacters(frag);
-        var visualStatic = (frag.firstFrameDescEs || frag.actionEs || '').trim();
+      function buildStep4CustomShotPrompt(frag, shotObj, fragIdx, shotIdx) {
+        var ratio = state.b5.orientation || getAspectRatioFromPlatform(state.b1.platform);
+        var combinedFrag = {
+          actionEs: (shotObj.momentEs || '') + ' ' + (frag.actionEs || ''),
+          firstFrameDescEs: shotObj.firstFrameDescEs || '',
+          dialogue: frag.dialogue || ''
+        };
+        var hasChars = fragmentHasCharacters(combinedFrag);
+        var visualFocus = (shotObj.firstFrameDescEs || shotObj.momentEs || frag.actionEs || '').trim();
 
         var lines = [
-          'Genera una fotografía fija del primer frame en estilo ' + state.b1.visualStyle + ', relación de aspecto ' + ratio + ', encuadrando un ' + frag.shotType + ' desde un ángulo ' + frag.cameraAngle + '.',
-          'Usa la imagen adjunta del escenario (' + (frag.locationName || state.b1.location) + ') únicamente como referencia visual del entorno, materiales y atmósfera, sin calcar ni copiar literalmente su encuadre.'
+          'Genera una fotografía fija de referencia (primer frame) en estilo ' + state.b1.visualStyle + ', relación de aspecto ' + ratio + ', encuadrando un ' + shotObj.shotType + ' desde un ángulo ' + shotObj.cameraAngle + '.',
+          'Usa la imagen adjunta del escenario (' + (frag.locationName || state.b1.location) + ') como referencia visual fiel del entorno, materiales y atmósfera, adaptando la perspectiva al encuadre solicitado.'
         ];
 
-        if (idx > 0) {
-          lines.push('Al ser continuación desde el plano anterior, ten en cuenta las poses, posturas y disposición de la imagen de referencia adjunta del frame previo para mantener continuidad visual exacta.');
+        if (fragIdx > 0 || shotIdx > 0) {
+          lines.push('Al pertenecer a la continuación de la historia (' + (fragIdx === 0 ? 'Bloque 1 · 15s' : 'Bloque ' + (fragIdx + 1) + ' · 10s') + '), mantén continuidad visual estricta con las poses, vestuario, iluminación y ubicación del momento anterior.');
         }
 
         if (hasChars) {
-          lines.push('Conserva la identidad facial, complexión y vestimenta de los personajes según su hoja de referencia 16:9 adjunta, con expresión natural y contenida.');
+          lines.push('Conserva exactamente la identidad facial, complexión y vestimenta de los personajes según su hoja de referencia 16:9 adjunta, con expresión natural y contenida.');
         }
 
-        lines.push('Composición visual estática en este primer frame: ' + visualStatic);
-        lines.push('Iluminación: ' + state.b2.lighting + '. Acabado fotográfico cinematográfico de alta resolución, texturas orgánicas reales, sin aspecto plástico ni texto.');
+        lines.push('Composición visual estática de este plano: ' + visualFocus);
+        lines.push('Iluminación: ' + state.b2.lighting + '. Acabado cinematográfico de alta resolución, texturas orgánicas reales, sin aspecto plástico ni texto.');
 
         return lines.join('\n');
+      }
+
+      function handleRefineCustomShotFrame(fragIdx, shotIdx) {
+        var frag = state.b1.fragments[fragIdx];
+        if (!frag || !Array.isArray(frag.customShots) || !frag.customShots[shotIdx] || isBusy) return;
+        var shotObj = frag.customShots[shotIdx];
+        isBusy = true;
+        renderApp();
+
+        var prompt = [
+          'Describe únicamente la fotografía fija (primer frame estático congelado en el instante inicial) para este plano específico.',
+          'Bloque de la historia: ' + frag.actionEs,
+          shotObj.momentEs ? ('Momento o detalle solicitado por el usuario: ' + shotObj.momentEs) : '',
+          'Encuadre elegido: ' + shotObj.shotType + ' · Ángulo: ' + shotObj.cameraAngle,
+          'Reglas estrictas:',
+          '- Describe solo lo que se ve congelado en esa fotografía: poses, ubicación espacial, objetos y encuadre.',
+          '- NO narres movimientos futuros ni diálogos.',
+          '- Responde en 2 o 3 oraciones claras en español, sin comillas ni encabezados.'
+        ].filter(Boolean).join('\n');
+
+        callGemini(prompt, false).then(function (desc) {
+          shotObj.firstFrameDescEs = desc.trim();
+          saveState();
+          showToast('🔍 Descripción visual del plano refinada');
+        }).catch(function (err) {
+          reportApiError('No se pudo refinar el plano', err);
+        }).finally(function () {
+          isBusy = false;
+          renderApp();
+        });
       }
 
       function buildStep5VideoPrompt(frag) {
@@ -2431,6 +2758,403 @@
       }
 
       // =====================================================================
+      // MOTOR DE CREADOR DE VIDEO (GOOGLE FLOW Y OMNI · 15s + AMPLIACIONES 10s)
+      // =====================================================================
+      var MANDATORY_EXTENSION_CLOSING = 'Change camera shots only when changing the camera angle or character profile, maintaining strict visual consistency, character poses, wardrobe, and overall coherence.';
+
+      function getOrientationMeta(orientationValue) {
+        var val = String(orientationValue || '16:9').trim();
+        for (var i = 0; i < VIDEO_ORIENTATIONS.length; i++) {
+          if (VIDEO_ORIENTATIONS[i].value === val) return VIDEO_ORIENTATIONS[i];
+        }
+        return VIDEO_ORIENTATIONS[0];
+      }
+
+      function inferDefaultAccentEn(locationStr) {
+        var loc = String(locationStr || '').toLowerCase();
+        if (loc.indexOf('barranquilla') !== -1 || loc.indexOf('cartagena') !== -1 || loc.indexOf('santa marta') !== -1 || loc.indexOf('caribe') !== -1) {
+          return 'Colombian Caribbean Spanish accent and dialect';
+        }
+        if (loc.indexOf('medellín') !== -1 || loc.indexOf('medellin') !== -1 || loc.indexOf('antioquia') !== -1) {
+          return 'Colombian Paisa Spanish accent and dialect';
+        }
+        if (loc.indexOf('bogotá') !== -1 || loc.indexOf('bogota') !== -1 || loc.indexOf('colombia') !== -1) {
+          return 'Colombian Spanish accent and dialect';
+        }
+        if (loc.indexOf('méxico') !== -1 || loc.indexOf('mexico') !== -1 || loc.indexOf('cdmx') !== -1) {
+          return 'Mexican Spanish accent and dialect';
+        }
+        if (loc.indexOf('argentina') !== -1 || loc.indexOf('buenos aires') !== -1) {
+          return 'Argentine Rioplatense Spanish accent and dialect';
+        }
+        if (loc.indexOf('españa') !== -1 || loc.indexOf('madrid') !== -1 || loc.indexOf('barcelona') !== -1) {
+          return 'Castilian Spanish accent and dialect';
+        }
+        if (loc.indexOf('venezuela') !== -1 || loc.indexOf('caracas') !== -1) {
+          return 'Venezuelan Spanish accent and dialect';
+        }
+        if (loc.indexOf('perú') !== -1 || loc.indexOf('peru') !== -1 || loc.indexOf('lima') !== -1) {
+          return 'Peruvian Spanish accent and dialect';
+        }
+        if (loc.indexOf('chile') !== -1 || loc.indexOf('santiago') !== -1) {
+          return 'Chilean Spanish accent and dialect';
+        }
+        return 'regional Spanish accent and dialect matching the story setting';
+      }
+
+      function getEffectiveAccentEn() {
+        var custom = (state.b5.dialogueAccent || '').trim();
+        if (custom) return custom.replace(/^an?\s+/i, '').replace(/^authentic\s+/i, '');
+        var detected = (state.b5.detectedAccentEn || '').trim();
+        if (detected) return detected.replace(/^an?\s+/i, '').replace(/^authentic\s+/i, '');
+        return inferDefaultAccentEn(state.b1.location);
+      }
+
+      function sanitizeContinuityBridge(rawBridge, fallbackEndingActionEn) {
+        var text = String(rawBridge || '').trim();
+        if (!text) text = String(fallbackEndingActionEn || '').trim();
+
+        // Remove accidental duplicate prefix
+        text = text.replace(/^continuing\s+directly\s+from\s+the\s+moment\s*(when\s+|that\s+)?/i, '');
+        // Remove any quoted spoken dialogue that might have leaked in
+        text = text.replace(/["“”«»][^"“”«»]*["“”«»]/g, '');
+        // Remove trailing dialogue-reporting clauses like ", saying..." or "while speaking..."
+        text = text.replace(/,?\s*(while\s+|as\s+\w+\s+)?(saying|speaking|shouting|whispering|asking|replying|telling|exclaiming|uttering)\b[^.,;]*$/i, '');
+        text = text.replace(/\s+/g, ' ').replace(/^[\s,.:;-]+|[\s,.:;-]+$/g, '').trim();
+
+        if (!text) {
+          return 'the previous physical movement settles naturally in the scene';
+        }
+
+        // Lowercase leading common non-proper words so grammar flows after "from the moment "
+        text = text.replace(/^(The|A|An|He|She|They|It|His|Her|Their|In|As|When|While|After|Before|With|On|At)\b/, function (m) {
+          return m.toLowerCase();
+        });
+        return text;
+      }
+
+      function sanitizeInitialNarrative(rawNarrative) {
+        var text = String(rawNarrative || '').trim();
+        // Strip accidental meta-continuation remarks or clip headers
+        text = text.replace(/^(prompt\s*1[^:\n]*:|clip\s*1[^:\n]*:|part\s*1[^:\n]*:)\s*/i, '');
+        text = text.replace(/\s*(to be continued\.?|the story continues[^.]*\.?|in the next (clip|part|scene)[^.]*\.?)\s*$/i, '');
+        return text.trim();
+      }
+
+      function sanitizeExtensionNarrative(rawNarrative) {
+        var text = String(rawNarrative || '').trim();
+        // Strip accidental clip headers, technical specs, duplicate bridge prefix, or duplicate closing line
+        text = text.replace(/^(prompt\s*\d+[^:\n]*:|clip\s*\d+[^:\n]*:|extension\s*\d*[^:\n]*:)\s*/i, '');
+        text = text.replace(/^generate\s+a\s+single\s+[^.\n]*?\.\s*/i, '');
+        text = text.replace(/^continuing\s+directly\s+from\s+the\s+moment\s+[^.,\n]*[.,]\s*/i, '');
+        text = text.replace(/Change camera shots only when changing the camera angle or character profile,?\s*maintaining strict visual consistency,?\s*character poses,?\s*wardrobe,?\s*and overall coherence\.?\s*$/i, '');
+        text = text.replace(/\s+/g, ' ').trim();
+        if (!text) return 'the scene unfolds naturally with smooth physical continuity.';
+        // Keep proper nouns / quotes intact, ensure clean flow right after comma
+        text = text.replace(/^(The|A|An|He|She|They|It|His|Her|Their|Then|Next|Suddenly|Slowly|Quietly|Immediately|Now|As|With|Without|Still)\b/, function (m) {
+          return m.toLowerCase();
+        });
+        if (!/[.!?]["”]?$/.test(text)) {
+          text += '.';
+        }
+        return text;
+      }
+
+      function getCustomShotsForClipIndex(idx) {
+        var frag = (state.b1.fragments || [])[idx];
+        if (!frag || !Array.isArray(frag.customShots)) return [];
+        return frag.customShots;
+      }
+
+      function getTotalCustomShotsCount() {
+        var total = 0;
+        (state.b1.fragments || []).forEach(function (f) {
+          if (f && Array.isArray(f.customShots)) total += f.customShots.length;
+        });
+        return total;
+      }
+
+      function formatSingleCustomShotEn(shot) {
+        var shotEn = mapShotToEn(shot.shotType);
+        var angleEn = mapAngleToEn(shot.cameraAngle);
+        var isTight = isTightShotType(shot.shotType);
+        var movEn = mapCameraMovementToEn(isTight ? 'Toma fija (sin movimiento)' : shot.cameraMovement);
+        var base = shotEn + ', ' + angleEn + ', ' + movEn.replace(/\.$/, '');
+        if (shot.momentEs && shot.momentEs.trim()) {
+          base += ' (for moment: "' + shot.momentEs.trim().replace(/"/g, "'") + '")';
+        }
+        return base;
+      }
+
+      function buildFlowOmniClipSections(clip, idx) {
+        var orientMeta = getOrientationMeta(state.b5.orientation || getAspectRatioFromPlatform(state.b1.platform));
+        var resolution = state.b5.resolution || state.b1.resolution || '1080p';
+        var styleEn = mapStyleToEn(state.b1.visualStyle);
+        var styleWithTextures = /texture/i.test(styleEn) ? styleEn : (styleEn + ', with authentic real-world textures');
+        var accentEn = getEffectiveAccentEn();
+        var customShots = getCustomShotsForClipIndex(idx);
+        var hasCustomShots = customShots.length > 0;
+        var customShotsEnList = customShots.map(function (s, sIdx) {
+          return (customShots.length > 1 ? ('Shot ' + (sIdx + 1) + ': ') : '') + formatSingleCustomShotEn(s);
+        }).join('; ');
+
+        if (idx === 0) {
+          var technicalHeader =
+            'Generate a single ' + orientMeta.en + ' video of 15 seconds at ' + resolution + ' resolution, maintaining strict visual consistency with the reference images (characters, wardrobe, objects, and setting).';
+
+          var cameraDirectionRule1 = hasCustomShots
+            ? ('Include these specific user-defined camera shot(s) in this segment: ' + customShotsEnList + '. For all other moments in this clip not listed above, leave Google Flow and Omni completely free to choose and organically vary camera shots, angles, and movements.')
+            : 'Leave Google Flow and Omni completely free to choose and organically vary camera shots, framing, camera angles, and camera movements as best serves the story.';
+
+          var styleCameraPhysics =
+            'Visual style: ' + styleWithTextures + '. ' + cameraDirectionRule1 + ' Enforce zero anatomical or object distortions, realistic physics (gravity, weight, fluids, wind, clothing movement), natural body language, an immersive ambient environmental soundscape, and an authentic ' + accentEn + ' for spoken dialogue.';
+
+          var narrative1 = sanitizeInitialNarrative(clip.narrativeEn);
+
+          var closing1 =
+            'Maintain visual fidelity, natural physics, strict consistency with the reference images, and immersive ambient sound through the very last frame.';
+
+          var autoFull1 = [technicalHeader, styleCameraPhysics, narrative1, closing1].filter(Boolean).join('\n\n');
+
+          return {
+            isInitial: true,
+            titleLabel: 'Prompt 1: Video Inicial 15s',
+            timeLabel: '0s – 15s',
+            customShots: customShots,
+            technicalHeader: technicalHeader,
+            styleCameraPhysics: styleCameraPhysics,
+            bridgeText: '',
+            narrative: narrative1,
+            closing: closing1,
+            autoFullPrompt: autoFull1,
+            fullPrompt: clip.customPromptOverride ? clip.customPromptOverride : autoFull1
+          };
+        }
+
+        var prevClip = idx > 0 ? state.b5.videoClips[idx - 1] : null;
+        var cleanBridge = sanitizeContinuityBridge(
+          clip.continuityBridgeEn,
+          prevClip ? prevClip.endingPhysicalActionEn : ''
+        );
+        var cleanExtNar = sanitizeExtensionNarrative(clip.narrativeEn);
+        var extShotRule = hasCustomShots
+          ? (' Incorporate the user-defined camera shot(s) for this part of the story: ' + customShotsEnList + '. Leave all other moments in this extension free for Google Flow and Omni to frame organically.')
+          : ' Leave Google Flow and Omni completely free to choose camera shots, angles, and movements organically throughout this extension.';
+        var extBody = 'Continuing directly from the moment ' + cleanBridge + ', ' + cleanExtNar + extShotRule;
+        var autoFullExt = extBody + '\n\n' + MANDATORY_EXTENSION_CLOSING;
+
+        return {
+          isInitial: false,
+          titleLabel: 'Prompt ' + (idx + 1) + ': Ampliación 10s',
+          timeLabel: clip.startSec + 's – ' + clip.endSec + 's',
+          customShots: customShots,
+          technicalHeader: '',
+          styleCameraPhysics: '',
+          bridgeText: 'Continuing directly from the moment ' + cleanBridge,
+          narrative: extBody,
+          closing: MANDATORY_EXTENSION_CLOSING,
+          autoFullPrompt: autoFullExt,
+          fullPrompt: clip.customPromptOverride ? clip.customPromptOverride : autoFullExt
+        };
+      }
+
+      function buildAllFlowOmniPromptsText() {
+        var clips = state.b5.videoClips || [];
+        return clips.map(function (c, idx) {
+          var sec = buildFlowOmniClipSections(c, idx);
+          return '=== ' + sec.titleLabel + ' (' + sec.timeLabel + ') ===\n' + sec.fullPrompt;
+        }).join('\n\n----------------------------------------\n\n');
+      }
+
+      function handleGenerateFlowOmniVideoPrompts() {
+        var story = (state.b1.storyEs || '').trim();
+        if (!story) {
+          showToast('⚠️ Primero genera o pega una historia en el Paso 1');
+          return;
+        }
+        if (isBusy) return;
+
+        var plan = computeVideoClipPlan(state.b5.durationSeconds || parseSecondsFromDuration(state.b1.duration));
+        var orientMeta = getOrientationMeta(state.b5.orientation || getAspectRatioFromPlatform(state.b1.platform));
+        var resolution = state.b5.resolution || state.b1.resolution || '1080p';
+        var styleEn = mapStyleToEn(state.b1.visualStyle);
+        var accentHint = (state.b5.dialogueAccent || '').trim() || inferDefaultAccentEn(state.b1.location);
+        var frags = state.b1.fragments || [];
+
+        var scheduleLines = plan.schedule.map(function (s, idx) {
+          var pct = Math.round((s.durationSeconds / plan.effectiveSeconds) * 100);
+          var matchingFrag = frags[idx] || null;
+          var customShots = getCustomShotsForClipIndex(idx);
+          var shotNote = customShots.length > 0
+            ? (' | USER-CREATED SHOTS TO INCLUDE HERE: ' + customShots.map(formatSingleCustomShotEn).join(' ; '))
+            : ' | CAMERA SHOTS: NONE CREATED BY USER — leave Google Flow / Omni completely FREE to choose shots organically (do not force rigid shot types).';
+          var fragContentNote = matchingFrag && matchingFrag.actionEs
+            ? (' | STORY BLOCK CONTENT (ES): ' + matchingFrag.actionEs + (matchingFrag.dialogue ? (' [Dialogue: "' + matchingFrag.dialogue + '"]') : ''))
+            : '';
+
+          if (idx === 0) {
+            return '- Clip 1 (Video Inicial, 15s, 0s-' + s.endSec + 's, ~' + pct + '% of story): Opening through a natural dramatic/action cut-off point. NEVER mention continuation.' + fragContentNote + shotNote;
+          }
+          var isLast = idx === plan.schedule.length - 1;
+          return '- Clip ' + s.clipNumber + ' (Ampliación, 10s, ' + s.startSec + 's-' + s.endSec + 's, ~' + pct + '% of story): ' +
+            (isLast ? 'Final 10s extension bringing the entire story to its complete ending.' : 'Chronological 10s extension continuing smoothly from Clip ' + idx + '.') +
+            fragContentNote + shotNote;
+        }).join('\n');
+
+        var charContext = (state.b1.characters && state.b1.characters.length)
+          ? state.b1.characters.map(function (c) {
+              return '- ' + c.name + ' (' + (c.role || 'Personaje') + '): ' + c.appearanceEs;
+            }).join('\n')
+          : 'Extract character visual details directly from the story.';
+
+        var prompt = [
+          'You are an expert AI video director and prompt engineer specializing in Google Flow and Omni video generation.',
+          'Your task is to take the COMPLETE story below and divide it chronologically into EXACTLY ' + plan.totalClips + ' sequential video clips:',
+          scheduleLines,
+          '',
+          'PROJECT PARAMETERS:',
+          '- Total Target Duration: ' + plan.effectiveSeconds + ' seconds (' + plan.totalClips + ' clips: 1 initial 15s clip + ' + plan.extensionCount + ' ten-second extensions)',
+          '- Visual Style: ' + state.b1.visualStyle + ' (' + styleEn + ')',
+          '- Orientation / Aspect Ratio: ' + orientMeta.en,
+          '- Resolution: ' + resolution,
+          '- Location / Setting: ' + (state.b1.location || 'Realistic setting'),
+          '- Authentic Dialogue Accent/Dialect Hint: ' + accentHint,
+          '',
+          'CHARACTERS REFERENCE:',
+          charContext,
+          '',
+          'COMPLETE STORY (original language):',
+          story,
+          '',
+          'STRICT GENERATION RULES (MUST FOLLOW 100%):',
+          '1. OUTPUT LANGUAGE: Write ALL narrative descriptions, physical actions, lighting, soundscape, and continuity bridges in vivid, cinematic ENGLISH. However, KEEP ALL SPOKEN DIALOGUE STRICTLY IN ITS ORIGINAL LANGUAGE AND AUTHENTIC ACCENT/DIALECT (e.g., Spanish inside double quotes "..."), clearly noting who speaks and their natural vocal tone/accent.',
+          '2. EXACT CLIP COUNT: Return EXACTLY ' + plan.totalClips + ' objects inside the "clips" array (clipNumber 1 through ' + plan.totalClips + '), covering 100% of the story chronologically from start to finish without leaving out events or rushing the ending.',
+          '3. CAMERA SHOTS FREEDOM VS USER-CREATED SHOTS (CRITICAL):',
+          '   - Whenever a clip has USER-CREATED SHOTS listed above, naturally integrate those exact shot types, angles, and movements at the specified moments inside that clip\'s "narrativeEn".',
+          '   - Whenever a clip has NO user-created shots (or for any moment not explicitly defined by the user), DO NOT dictate forced shot prescriptions — leave Google Flow and Omni completely free to frame and vary shots organically, focusing "narrativeEn" on vivid physical action, expressions, atmosphere, ambient sound, and original-language dialogue.',
+          '4. CLIP 1 (Initial 15s):',
+          '   - In "narrativeEn", write ONLY the rich cinematic narrative for the first 15 seconds (realistic physics, expressions, ambient sound, original-language dialogue in quotes, plus any user-created shots for Clip 1).',
+          '   - Do NOT repeat the technical header (resolution/aspect ratio/15 seconds) or final technical closing inside "narrativeEn" — the app injects those deterministically.',
+          '   - Stop at a natural dramatic or physical action cut-off point. NEVER hint or state that the story will continue later.',
+          '   - In "endingPhysicalActionEn", describe ONLY the exact final silent physical action, posture, hand position, gaze, or body movement occurring at second 15 (STRICTLY ZERO spoken words, ZERO quotes, ZERO verbs of speaking).',
+          '5. CLIPS 2 TO ' + plan.totalClips + ' (10s Extensions):',
+          '   - STRICTLY NO technical specifications (NO duration, NO resolution, NO aspect ratio, NO orientation, NO style spec block) in "narrativeEn" or "continuityBridgeEn".',
+          '   - CRITICAL CONTINUITY BRIDGE & DIALOGUE OMISSION RULE: For every extension clip k >= 2, write "continuityBridgeEn" describing EXCLUSIVELY the exact last physical action, posture, or gesture that happened at the end of Clip k-1 (e.g., "the fisherman sets his lantern down on the wet stone wall and turns sharply toward the dark water"). NEVER include, quote, repeat, or paraphrase ANY spoken dialogue from Clip k-1 in "continuityBridgeEn" or at the start of "narrativeEn" (so the video model never re-speaks the previous line). Do NOT include the phrase "Continuing directly from the moment" inside "continuityBridgeEn" because the app prepends it automatically.',
+          '   - In "narrativeEn", directly continue the story action for those 10 seconds in English, describing physical motion, ambient sounds, any user-created shots for this clip, and ONLY the NEW spoken dialogues of this segment in their original language inside double quotes "...". Do NOT repeat "Continuing directly from the moment" or the final closing rule inside "narrativeEn" — the app attaches them automatically.',
+          '   - In "endingPhysicalActionEn", describe ONLY the final silent physical posture/action at the end of this clip (ZERO dialogue).',
+          '',
+          'Return ONLY valid JSON matching this exact schema:',
+          '{',
+          '  "dialogueLanguageAndAccent": "Concise English description of the authentic dialogue language and regional accent/dialect (e.g., Colombian Caribbean Spanish accent and dialect)",',
+          '  "clips": [',
+          '    {',
+          '      "clipNumber": 1,',
+          '      "type": "initial",',
+          '      "durationSeconds": 15,',
+          '      "summaryEs": "Resumen breve en español (1-2 líneas) de lo que ocurre en este clip",',
+          '      "continuityBridgeEn": "",',
+          '      "narrativeEn": "Cinematic English visual narration for these 15 seconds, with original-language dialogue in quotes...",',
+          '      "endingPhysicalActionEn": "Silent final physical posture/gesture at second 15 with zero dialogue"',
+          '    }',
+          '  ]',
+          '}'
+        ].join('\n');
+
+        isBusy = true;
+        renderApp();
+
+        callGemini(prompt, true).then(function (raw) {
+          var parsed = parseJsonSafe(raw);
+          if (!parsed || !Array.isArray(parsed.clips) || !parsed.clips.length) {
+            throw new Error('La IA no devolvió los clips de video en el formato esperado.');
+          }
+
+          if (parsed.dialogueLanguageAndAccent && typeof parsed.dialogueLanguageAndAccent === 'string') {
+            state.b5.detectedAccentEn = parsed.dialogueLanguageAndAccent.trim();
+          }
+
+          var rawClips = parsed.clips.slice(0, plan.totalClips);
+          state.b5.videoClips = rawClips.map(function (c, idx) {
+            return normalizeVideoClip(c, idx);
+          });
+          state.b5.editingClipIdx = -1;
+          state.b5.storyChangedSinceGen = false;
+          state.b5.mode = 'flow_omni';
+          state.b6.mode = 'flow_omni';
+          saveState();
+          saveToHistory('Video ' + plan.effectiveSeconds + 's (' + state.b5.videoClips.length + ' clips): ' + story.slice(0, 32) + '...');
+          showToast('🎬 ' + state.b5.videoClips.length + ' prompts de video listos (15s + ' + Math.max(0, state.b5.videoClips.length - 1) + '×10s)');
+        }).catch(function (err) {
+          reportApiError('No se pudieron generar los prompts de video para Google Flow / Omni', err);
+        }).finally(function () {
+          isBusy = false;
+          renderApp();
+        });
+      }
+
+      function handleRegenerateSingleVideoClip(clipIdx) {
+        var clips = state.b5.videoClips || [];
+        var target = clips[clipIdx];
+        if (!target || isBusy) return;
+
+        var isInit = clipIdx === 0;
+        var prevClip = clipIdx > 0 ? clips[clipIdx - 1] : null;
+        var nextClip = clipIdx < clips.length - 1 ? clips[clipIdx + 1] : null;
+        var story = (state.b1.storyEs || '').trim();
+        var customShots = getCustomShotsForClipIndex(clipIdx);
+        var customShotsPromptLine = customShots.length > 0
+          ? ('USER-CREATED SHOTS TO INCLUDE IN THIS CLIP: ' + customShots.map(formatSingleCustomShotEn).join(' ; ') + '. Leave all other moments free for Google Flow and Omni.')
+          : 'NO USER-CREATED SHOTS FOR THIS CLIP: Leave Google Flow and Omni completely free to choose camera shots organically (do not force rigid shot types).';
+
+        var prompt = [
+          'You are an expert AI video director and prompt engineer for Google Flow and Omni.',
+          'Regenerate and improve ONLY Clip #' + (clipIdx + 1) + ' (' + (isInit ? 'Initial Video 15s' : 'Extension 10s') + ') out of ' + clips.length + ' total clips.',
+          '',
+          'FULL STORY CONTEXT:',
+          story,
+          '',
+          prevClip ? ('PREVIOUS CLIP #' + clipIdx + ' SUMMARY (ES): ' + prevClip.summaryEs + '\nPREVIOUS CLIP FINAL PHYSICAL ACTION (NO DIALOGUE): ' + (prevClip.endingPhysicalActionEn || 'N/A')) : 'THIS IS CLIP 1 (OPENING 15 SECONDS).',
+          'CURRENT CLIP #' + (clipIdx + 1) + ' SUMMARY (ES): ' + target.summaryEs,
+          customShotsPromptLine,
+          nextClip ? ('NEXT CLIP #' + (clipIdx + 2) + ' SUMMARY (ES): ' + nextClip.summaryEs) : 'THIS IS THE FINAL CLIP ENDING THE STORY.',
+          '',
+          'STRICT RULES:',
+          '- Write narrative & direction in English; keep spoken dialogues in their original language & authentic accent inside double quotes "...".',
+          isInit
+            ? '- Clip 1: Do NOT include resolution/orientation/15s header or closing technical reminder (added automatically). Never mention continuation.'
+            : '- Extension Clip: STRICTLY NO resolution, orientation, duration, or technical spec blocks. "continuityBridgeEn" MUST describe ONLY the exact last physical posture/action from Clip #' + clipIdx + ' with ZERO spoken dialogue, ZERO quoted words, and ZERO verbs of speaking. Do NOT include "Continuing directly from the moment" or the final closing rule (added automatically).',
+          '',
+          'Return ONLY valid JSON:',
+          '{ "summaryEs": "...", "continuityBridgeEn": "' + (isInit ? '' : 'physical-only action bridge without dialogue') + '", "narrativeEn": "...", "endingPhysicalActionEn": "silent physical posture/action at end of clip" }'
+        ].join('\n');
+
+        isBusy = true;
+        renderApp();
+
+        callGemini(prompt, true).then(function (raw) {
+          var parsed = parseJsonSafe(raw);
+          if (!parsed || !parsed.narrativeEn) {
+            throw new Error('La IA no devolvió una narrativa válida para este clip.');
+          }
+          clips[clipIdx] = normalizeVideoClip({
+            summaryEs: parsed.summaryEs || target.summaryEs,
+            continuityBridgeEn: isInit ? '' : (parsed.continuityBridgeEn || target.continuityBridgeEn),
+            narrativeEn: parsed.narrativeEn,
+            endingPhysicalActionEn: parsed.endingPhysicalActionEn || target.endingPhysicalActionEn,
+            customPromptOverride: ''
+          }, clipIdx);
+          state.b5.editingClipIdx = -1;
+          saveState();
+          showToast('🔄 Prompt #' + (clipIdx + 1) + ' regenerado');
+        }).catch(function (err) {
+          reportApiError('No se pudo regenerar el Prompt #' + (clipIdx + 1), err);
+        }).finally(function () {
+          isBusy = false;
+          renderApp();
+        });
+      }
+
+      // =====================================================================
       // RENDERIZADO DE LA BARRA SUPERIOR DE PASOS (P1 - P6)
       // =====================================================================
       function renderTopStepsNav() {
@@ -2440,13 +3164,15 @@
         var hasStory = Boolean(state.b1.storyEs && state.b1.storyEs.trim());
         var hasFrags = state.b1.fragments.length > 0;
         var hasChars = state.b1.characters.length > 0;
+        var hasVideoClips = state.b5.videoClips && state.b5.videoClips.length > 0;
 
         var html = BLOCK_META.map(function (b, idx) {
           var isActive = state.activeBlock === b.id;
           var isDone = (idx === 0 && hasStory) ||
                        (idx === 1 && hasFrags) ||
                        (idx === 2 && hasChars) ||
-                       (idx >= 3 && hasFrags);
+                       (idx === 3 && hasFrags) ||
+                       (idx >= 4 && (hasVideoClips || hasFrags));
           return (
             '<button type="button" class="step-pill ' + (isActive ? 'active' : '') + '" data-nav-block="' + b.id + '">' +
               '<span class="step-dot ' + (isDone ? 'done' : '') + '"></span>' +
@@ -2476,6 +3202,7 @@
         var hasStory = Boolean(state.b1.storyEs && state.b1.storyEs.trim());
         var hasFrags = state.b1.fragments.length > 0;
         var hasChars = state.b1.characters.length > 0;
+        var hasVideoClips = state.b5.videoClips && state.b5.videoClips.length > 0;
 
         var phases = [
           'Fase 1 · Guion y Narrativa',
@@ -2487,18 +3214,31 @@
           var cards = BLOCK_META.filter(function (b) { return b.phase === phaseName; }).map(function (b) {
             var ready = false;
             var statusText = 'Pendiente';
+            var totalCustomShots = getTotalCustomShotsCount();
             if (b.id === 'block_1') {
               ready = hasStory;
-              statusText = hasStory ? (state.b1.fragments.length + ' planos listos') : 'Comenzar aquí';
+              statusText = hasStory ? (state.b1.fragments.length + (state.b1.fragments.length === 1 ? ' bloque (15s)' : ' bloques (15s+10s)')) : 'Comenzar aquí';
             } else if (b.id === 'block_2') {
               ready = hasFrags;
               statusText = hasFrags ? (getDistinctLocations().length + ' locaciones') : 'Requiere historia';
             } else if (b.id === 'block_3') {
               ready = hasChars;
               statusText = hasChars ? (state.b1.characters.length + ' personajes') : 'Requiere historia';
+            } else if (b.id === 'block_5') {
+              ready = hasVideoClips;
+              statusText = hasVideoClips
+                ? (state.b5.videoClips.length + ' prompts (15s+10s)')
+                : (hasStory ? 'Listo para generar' : 'Requiere historia');
+            } else if (b.id === 'block_6') {
+              ready = hasVideoClips;
+              statusText = hasVideoClips
+                ? (state.b5.videoClips.length + ' clips listos')
+                : 'Requiere Paso 5';
             } else {
-              ready = hasFrags;
-              statusText = hasFrags ? (state.b1.fragments.filter(function (f) { return f.visible; }).length + ' activos') : 'Requiere planos';
+              ready = totalCustomShots > 0;
+              statusText = hasFrags
+                ? (totalCustomShots > 0 ? (totalCustomShots + (totalCustomShots === 1 ? ' plano creado' : ' planos creados')) : 'Opcional (libre)')
+                : 'Requiere historia';
             }
 
             return (
@@ -2748,6 +3488,10 @@
           return '<button type="button" class="choice-chip ' + (state.b1.duration === d ? 'selected' : '') + '" data-b1-dur="' + escapeHtml(d) + '">' + escapeHtml(d) + '</button>';
         }).join('');
 
+        var resChips = RESOLUTIONS.map(function (r) {
+          return '<button type="button" class="choice-chip ' + ((state.b1.resolution || '1080p') === r ? 'selected' : '') + '" data-b1-res="' + escapeHtml(r) + '">' + escapeHtml(r) + '</button>';
+        }).join('');
+
         var styleChips = VISUAL_STYLES.map(function (s) {
           return '<button type="button" class="choice-chip ' + (state.b1.visualStyle === s ? 'selected' : '') + '" data-b1-style="' + escapeHtml(s) + '">' + escapeHtml(s) + '</button>';
         }).join('');
@@ -2761,6 +3505,7 @@
                 '<span class="meta-pill">🎯 ' + escapeHtml(state.b1.objective) + '</span>' +
                 '<span class="meta-pill">📐 ' + escapeHtml(state.b1.platform) + '</span>' +
                 '<span class="meta-pill">⏱️ ' + escapeHtml(state.b1.duration) + '</span>' +
+                '<span class="meta-pill">📺 ' + escapeHtml(state.b1.resolution || '1080p') + '</span>' +
                 '<span class="meta-pill">📍 ' + escapeHtml(state.b1.location) + '</span>' +
                 '<span class="meta-pill">🎨 ' + escapeHtml(state.b1.visualStyle) + '</span>' +
               '</div>' +
@@ -2772,7 +3517,7 @@
                 '<button type="button" class="btn-primary btn-sm" id="btnToggleReplaceStory"' + (isBusy ? ' disabled' : '') + '>' +
                   (state.b1.replaceDrawerOpen ? '✕ Cerrar cambio total' : '🎲 Cambiar totalmente la historia') +
                 '</button>' +
-                '<button type="button" class="btn-secondary btn-sm" id="btnReanalyzeFromEditedStory"' + (isBusy ? ' disabled' : '') + '>🔄 Actualizar personajes y planos desde esta historia</button>' +
+                '<button type="button" class="btn-secondary btn-sm" id="btnReanalyzeFromEditedStory"' + (isBusy ? ' disabled' : '') + '>🔄 Actualizar personajes y bloques (15s + 10s)</button>' +
                 '<button type="button" class="btn-ghost btn-sm" id="btnCopyFullStory">📋 Copiar historia</button>' +
               '</div>' +
               (state.b1.editDrawerOpen
@@ -2784,7 +3529,7 @@
                     '</div>' +
                     '<div class="btn-row">' +
                       '<button type="button" class="btn-emerald btn-sm" id="btnApplyModifyStory"' + (isBusy ? ' disabled' : '') + '>' +
-                        (isBusy ? '<span class="spinner"></span> Modificando historia...' : '✅ Aplicar cambio y actualizar planos') +
+                        (isBusy ? '<span class="spinner"></span> Modificando historia...' : '✅ Aplicar cambio y actualizar bloques') +
                       '</button>' +
                       '<button type="button" class="btn-ghost btn-sm" id="btnCancelModifyStory">Cancelar</button>' +
                     '</div>' +
@@ -2831,102 +3576,54 @@
         }
 
         var fragsSectionHtml = '';
+        var currentPlanB1 = computeVideoClipPlan(state.b5.durationSeconds || parseSecondsFromDuration(state.b1.duration));
         if (state.b1.fragments.length > 0) {
           var fragCards = state.b1.fragments.map(function (f, idx) {
-            var shotOpts = SHOT_TYPES.map(function (s) {
-              return '<option value="' + escapeHtml(s) + '" ' + (f.shotType === s ? 'selected' : '') + '>' + escapeHtml(s) + '</option>';
-            }).join('');
-            var angleOpts = CAMERA_ANGLES.map(function (a) {
-              return '<option value="' + escapeHtml(a) + '" ' + (f.cameraAngle === a ? 'selected' : '') + '>' + escapeHtml(a) + '</option>';
-            }).join('');
-            var movOpts = CAMERA_MOVEMENTS.map(function (m) {
-              return '<option value="' + escapeHtml(m) + '" ' + (f.cameraMovement === m ? 'selected' : '') + '>' + escapeHtml(m) + '</option>';
-            }).join('');
+            var isInit = idx === 0;
+            var startSec = isInit ? 0 : (15 + (idx - 1) * 10);
+            var endSec = startSec + (isInit ? 15 : 10);
+            var customCount = Array.isArray(f.customShots) ? f.customShots.length : 0;
 
             return (
-              '<div class="frag-card ' + (f.visible ? '' : 'is-hidden') + '">' +
+              '<div class="frag-card">' +
                 '<div class="frag-top">' +
                   '<div class="frag-badges">' +
-                    '<span class="frag-num">Plano #' + (idx + 1) + '</span>' +
+                    '<span class="frag-num ' + (isInit ? '' : 'ext-clip') + '">' +
+                      (isInit ? 'Bloque 1 · Inicial 15s' : ('Bloque ' + (idx + 1) + ' · Ampliación 10s')) +
+                    '</span>' +
+                    '<span class="frag-tag shot-highlight">⏱️ ' + startSec + 's – ' + endSec + 's</span>' +
                     '<span class="frag-tag">📍 ' + escapeHtml(f.locationName) + '</span>' +
-                    '<span class="frag-tag shot-highlight">' + escapeHtml(f.shotType) + '</span>' +
-                  '</div>' +
-                  '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-                    '<button type="button" class="btn-violet" data-toggle-sync-edit="' + idx + '">✏️ Editar historia y fragmento</button>' +
-                    '<button type="button" class="btn-ghost btn-sm" data-split-frag="' + idx + '"' + (isBusy ? ' disabled' : '') + '>✂️ Dividir plano</button>' +
-                    '<button type="button" class="eye-btn ' + (f.visible ? '' : 'off') + '" data-toggle-eye="' + idx + '">' + (f.visible ? '👁️ Activo' : '🙈 Oculto') + '</button>' +
+                    (customCount > 0
+                      ? '<span class="frag-tag" style="color:#34d399;border-color:rgba(16,185,129,0.4);">📸 ' + customCount + (customCount === 1 ? ' plano creado en Paso 4' : ' planos creados en Paso 4') + '</span>'
+                      : '') +
                   '</div>' +
                 '</div>' +
-                renderSyncEditDrawerHtml(f, idx) +
-                '<div class="frag-visual-grid">' +
-                  '<div class="sketch-box">' +
-                    renderShotCompositionSvg(f.shotType, f.cameraAngle) +
-                    '<div class="sketch-caption">' + escapeHtml(f.shotType) + '</div>' +
-                  '</div>' +
-                  '<div>' +
-                    '<div style="font-size:0.9rem;color:#f1f5f9;margin-bottom:8px;">' + escapeHtml(f.actionEs) + '</div>' +
-                    (f.dialogue ? '<div style="font-size:0.84rem;color:#fcd34d;margin-bottom:8px;">💬 Diálogo: "' + escapeHtml(f.dialogue) + '"</div>' : '') +
-                    '<div class="frag-controls-grid">' +
-                      '<div class="field-group" style="margin-bottom:0;">' +
-                        '<label class="field-label">Tipo de plano</label>' +
-                        '<select class="select-control" data-b1-shot="' + idx + '">' + shotOpts + '</select>' +
-                      '</div>' +
-                      '<div class="field-group" style="margin-bottom:0;">' +
-                        '<label class="field-label">Ángulo</label>' +
-                        '<select class="select-control" data-b1-angle="' + idx + '">' + angleOpts + '</select>' +
-                      '</div>' +
-                      '<div class="field-group" style="margin-bottom:0;">' +
-                        '<label class="field-label">Movimiento de cámara</label>' +
-                        '<select class="select-control" data-b1-mov="' + idx + '">' + movOpts + '</select>' +
-                      '</div>' +
-                    '</div>' +
-                  '</div>' +
-                '</div>' +
-              '</div>' +
-              '<div class="insert-slot-row">' +
-                '<span class="insert-slot-line"></span>' +
-                '<button type="button" class="insert-slot-btn" data-open-insert-after="' + idx + '">➕ Agregar plano aquí</button>' +
-                '<span class="insert-slot-line"></span>' +
-              '</div>' +
-              '<div class="insert-drawer-box" data-insert-drawer="' + idx + '" style="display:none;">' +
-                '<div class="field-group">' +
-                  '<label class="field-label">Describe brevemente qué ocurre en el nuevo plano después del Plano #' + (idx + 1) + '</label>' +
-                  '<input type="text" class="input-control" data-insert-input="' + idx + '" placeholder="Ej: Primer plano de sus manos abriendo el sobre..." />' +
-                '</div>' +
-                '<button type="button" class="btn-emerald btn-sm" data-confirm-insert-after="' + idx + '"' + (isBusy ? ' disabled' : '') + '>✓ Insertar plano</button>' +
+                '<div style="font-size:0.9rem;color:#f1f5f9;line-height:1.58;">' + escapeHtml(f.actionEs) + '</div>' +
+                (f.dialogue ? '<div style="font-size:0.84rem;color:#fcd34d;margin-top:8px;">💬 Diálogo: "' + escapeHtml(f.dialogue) + '"</div>' : '') +
               '</div>'
             );
           }).join('');
 
+          var durMismatchHtml = state.b1.fragments.length !== currentPlanB1.totalClips
+            ? '<div class="stale-story-alert" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">' +
+                '<span>⏱️ Cambiaste la duración a <strong>' + currentPlanB1.effectiveSeconds + 's (' + currentPlanB1.totalClips + (currentPlanB1.totalClips === 1 ? ' bloque' : ' bloques') + ')</strong>. Re-fragmenta la historia para ajustar los bloques.</span>' +
+                '<button type="button" class="btn-primary btn-sm" id="btnRefragmentByDuration"' + (isBusy ? ' disabled' : '') + '>🔄 Ajustar bloques ahora</button>' +
+              '</div>'
+            : '';
+
           fragsSectionHtml =
             '<div class="question-box">' +
-              '<div class="panel-title">🎬 Planos y fragmentos de la historia (' + state.b1.fragments.length + ')</div>' +
-              '<p class="panel-sub">En Primer Plano, Primerísimo Primer Plano y Plano Detalle el movimiento de cámara pasa automáticamente a toma fija.</p>' +
-              '<div class="insert-slot-row">' +
-                '<span class="insert-slot-line"></span>' +
-                '<button type="button" class="insert-slot-btn" data-open-insert-after="-1">➕ Agregar plano al principio (antes del Plano #1)</button>' +
-                '<span class="insert-slot-line"></span>' +
-              '</div>' +
-              '<div class="insert-drawer-box" data-insert-drawer="-1" style="display:none;">' +
-                '<div class="field-group">' +
-                  '<label class="field-label">Describe brevemente qué ocurre en el nuevo plano inicial (será el nuevo Plano #1)</label>' +
-                  '<input type="text" class="input-control" data-insert-input="-1" placeholder="Ej: Gran plano general del escenario al amanecer antes de presentar al protagonista..." />' +
-                '</div>' +
-                '<button type="button" class="btn-emerald btn-sm" data-confirm-insert-after="-1"' + (isBusy ? ' disabled' : '') + '>✓ Insertar plano al principio</button>' +
-              '</div>' +
+              '<div class="panel-title">⏱️ Historia fragmentada por bloques (' + state.b1.fragments.length + (state.b1.fragments.length === 1 ? ' bloque: 15s)' : ' bloques: 15s + ' + (state.b1.fragments.length - 1) + '×10s)') + '</div>' +
+              '<p class="panel-sub">Tu historia queda dividida limpiamente en el bloque inicial de 15 segundos y bloques de ampliación de 10 segundos, sin planos predefinidos. Si quieres pedir algún plano específico, créalo en el Paso 4; de lo contrario, Google Flow y Omni elegirán los planos libremente.</p>' +
+              durMismatchHtml +
               fragCards +
-              '<div class="btn-row" style="margin-top:14px;">' +
-                '<button type="button" class="btn-emerald" id="btnSyncEnglishB1"' + (isBusy ? ' disabled' : '') + '>' +
-                  (isBusy ? '<span class="spinner"></span> Sincronizando...' : '🌐 Generar prompt en inglés') +
-                '</button>' +
-              '</div>' +
             '</div>';
         }
 
         var html =
           '<div class="question-box">' +
           '<div class="panel-title">🎬 Configura tu historia audiovisual</div>' +
-          '<p class="panel-sub">Selecciona el objetivo, plataforma, duración, ubicación y estilo visual. Luego genera la historia con IA o pega tu propio guion para dividirlo en planos automáticamente.</p>' +
+          '<p class="panel-sub">Selecciona el objetivo, plataforma, duración, ubicación y estilo visual. Luego genera la historia con IA o pega tu propio guion para fragmentarlo automáticamente en bloques de 15s y 10s.</p>' +
 
           '<div class="field-group">' +
             '<label class="field-label">1. Objetivo de la historia</label>' +
@@ -2939,28 +3636,33 @@
           '</div>' +
 
           '<div class="field-group">' +
-            '<label class="field-label">3. Duración aproximada</label>' +
+            '<label class="field-label">3. Duración total del video (Bloque 1: 15s + Ampliaciones: 10s c/u)</label>' +
             '<div class="choice-grid">' + durChips + '</div>' +
           '</div>' +
 
           '<div class="field-group">' +
-            '<label class="field-label" for="b1LocationInput">4. Ubicación (país, ciudad, escenario o mundo ficticio)</label>' +
+            '<label class="field-label">4. Resolución de video</label>' +
+            '<div class="choice-grid">' + resChips + '</div>' +
+          '</div>' +
+
+          '<div class="field-group">' +
+            '<label class="field-label" for="b1LocationInput">5. Ubicación (país, ciudad, escenario o mundo ficticio)</label>' +
             '<input type="text" class="input-control" id="b1LocationInput" value="' + escapeHtml(state.b1.location) + '" placeholder="Ej: Malecón del Río, Barranquilla, Colombia / Ciudad futurista en Marte..." />' +
           '</div>' +
 
           '<div class="field-group">' +
-            '<label class="field-label">5. Estilo visual</label>' +
+            '<label class="field-label">6. Estilo visual</label>' +
             '<div class="choice-grid">' + styleChips + '</div>' +
           '</div>' +
 
           '<div class="field-group">' +
-            '<label class="field-label" for="b1IdeaInput">6. Idea o premisa base (opcional)</label>' +
+            '<label class="field-label" for="b1IdeaInput">7. Idea o premisa base (opcional)</label>' +
             '<textarea class="textarea-control" id="b1IdeaInput" placeholder="Describe brevemente de qué trata tu historia, qué personajes aparecen o qué emoción quieres transmitir...">' + escapeHtml(state.b1.idea) + '</textarea>' +
           '</div>' +
 
           '<div class="btn-row">' +
             '<button type="button" class="btn-primary" id="btnGenerateStoryB1"' + (isBusy ? ' disabled' : '') + '>' +
-              (isBusy ? '<span class="spinner"></span> Generando historia y planos...' : '✨ Generar historia, personajes y planos') +
+              (isBusy ? '<span class="spinner"></span> Generando historia y bloques...' : '✨ Generar historia y fragmentos (15s + 10s)') +
             '</button>' +
             '<button type="button" class="btn-secondary" id="btnTogglePasteStory">' +
               (state.b1.pasteDrawerOpen ? '✕ Cerrar caja de guion propio' : '📋 Pegar mi propia historia') +
@@ -2971,11 +3673,11 @@
             ? '<div class="edit-drawer" style="margin-top:14px;">' +
                 '<div class="field-group">' +
                   '<label class="field-label" for="b1PasteStoryInput">Pega tu historia o guion en español</label>' +
-                  '<textarea class="textarea-control" id="b1PasteStoryInput" style="min-height:130px;" placeholder="Pega aquí tu historia completa para que la IA extraiga personajes y la divida en planos...">' + escapeHtml(state.b1.storyEs) + '</textarea>' +
+                  '<textarea class="textarea-control" id="b1PasteStoryInput" style="min-height:130px;" placeholder="Pega aquí tu historia completa para extraer personajes y fragmentarla en bloques de 15s + 10s...">' + escapeHtml(state.b1.storyEs) + '</textarea>' +
                 '</div>' +
                 '<div class="btn-row">' +
                   '<button type="button" class="btn-emerald btn-sm" id="btnUsePastedStory"' + (isBusy ? ' disabled' : '') + '>' +
-                    (isBusy ? '<span class="spinner"></span> Analizando...' : '✓ Usar esta historia y crear planos') +
+                    (isBusy ? '<span class="spinner"></span> Analizando...' : '✓ Usar esta historia y fragmentar (15s + 10s)') +
                   '</button>' +
                 '</div>' +
               '</div>'
@@ -3000,6 +3702,7 @@
         Array.prototype.forEach.call(root.querySelectorAll('[data-b1-plat]'), function (btn) {
           btn.addEventListener('click', function () {
             state.b1.platform = btn.getAttribute('data-b1-plat');
+            state.b5.orientation = getAspectRatioFromPlatform(state.b1.platform);
             saveState();
             renderApp();
           });
@@ -3008,6 +3711,17 @@
         Array.prototype.forEach.call(root.querySelectorAll('[data-b1-dur]'), function (btn) {
           btn.addEventListener('click', function () {
             state.b1.duration = btn.getAttribute('data-b1-dur');
+            state.b5.durationSeconds = parseSecondsFromDuration(state.b1.duration);
+            saveState();
+            renderApp();
+          });
+        });
+
+        Array.prototype.forEach.call(root.querySelectorAll('[data-b1-res]'), function (btn) {
+          btn.addEventListener('click', function () {
+            var resVal = btn.getAttribute('data-b1-res');
+            state.b1.resolution = resVal;
+            state.b5.resolution = resVal;
             saveState();
             renderApp();
           });
@@ -3063,6 +3777,8 @@
             if (isBusy) return;
             state.b1.storyEs = val;
             state.b1.pasteDrawerOpen = false;
+            state.b5.videoClips = [];
+            state.b5.storyChangedSinceGen = false;
             saveState();
             saveToHistory('Historia pegada: ' + val.slice(0, 42) + '...');
             isBusy = true;
@@ -3080,30 +3796,40 @@
         if (storyBook) {
           storyBook.addEventListener('input', function () {
             state.b1.storyEs = storyBook.value;
+            if (state.b5.videoClips && state.b5.videoClips.length > 0) {
+              state.b5.storyChangedSinceGen = true;
+            }
             saveState();
+          });
+        }
+
+        function runReanalyzeFromCurrentStory() {
+          if (isBusy) return;
+          var ta = document.getElementById('b1StoryBookBox');
+          if (ta) state.b1.storyEs = ta.value.trim();
+          if (!state.b1.storyEs) {
+            showToast('⚠️ La historia está vacía');
+            return;
+          }
+          saveState();
+          isBusy = true;
+          renderApp();
+          buildCharactersAndShotsFromCurrentStory().catch(function (err) {
+            reportApiError('Error al actualizar personajes y bloques', err);
+          }).finally(function () {
+            isBusy = false;
+            renderApp();
           });
         }
 
         var btnReanalyze = document.getElementById('btnReanalyzeFromEditedStory');
         if (btnReanalyze) {
-          btnReanalyze.addEventListener('click', function () {
-            if (isBusy) return;
-            var ta = document.getElementById('b1StoryBookBox');
-            if (ta) state.b1.storyEs = ta.value.trim();
-            if (!state.b1.storyEs) {
-              showToast('⚠️ La historia está vacía');
-              return;
-            }
-            saveState();
-            isBusy = true;
-            renderApp();
-            buildCharactersAndShotsFromCurrentStory().catch(function (err) {
-              reportApiError('Error al actualizar personajes y planos', err);
-            }).finally(function () {
-              isBusy = false;
-              renderApp();
-            });
-          });
+          btnReanalyze.addEventListener('click', runReanalyzeFromCurrentStory);
+        }
+
+        var btnRefragDur = document.getElementById('btnRefragmentByDuration');
+        if (btnRefragDur) {
+          btnRefragDur.addEventListener('click', runReanalyzeFromCurrentStory);
         }
 
         var btnToggleModifyStory = document.getElementById('btnToggleModifyStory');
@@ -3166,66 +3892,6 @@
             copyTextToClipboard(state.b1.storyEs, 'Historia completa');
           });
         }
-
-        Array.prototype.forEach.call(root.querySelectorAll('[data-toggle-eye]'), function (btn) {
-          btn.addEventListener('click', function () {
-            var idx = parseInt(btn.getAttribute('data-toggle-eye'), 10);
-            if (state.b1.fragments[idx]) {
-              state.b1.fragments[idx].visible = !state.b1.fragments[idx].visible;
-              saveState();
-              renderApp();
-            }
-          });
-        });
-
-        Array.prototype.forEach.call(root.querySelectorAll('[data-b1-shot]'), function (sel) {
-          sel.addEventListener('change', function () {
-            var idx = parseInt(sel.getAttribute('data-b1-shot'), 10);
-            var frag = state.b1.fragments[idx];
-            if (!frag) return;
-            frag.shotType = sel.value;
-            if (isTightShotType(frag.shotType)) {
-              frag.cameraMovement = 'Toma fija (sin movimiento)';
-              showToast('🔒 Toma fija activada para ' + frag.shotType);
-            }
-            saveState();
-            renderApp();
-          });
-        });
-
-        Array.prototype.forEach.call(root.querySelectorAll('[data-b1-angle]'), function (sel) {
-          sel.addEventListener('change', function () {
-            var idx = parseInt(sel.getAttribute('data-b1-angle'), 10);
-            if (state.b1.fragments[idx]) {
-              state.b1.fragments[idx].cameraAngle = sel.value;
-              saveState();
-              renderApp();
-            }
-          });
-        });
-
-        Array.prototype.forEach.call(root.querySelectorAll('[data-b1-mov]'), function (sel) {
-          sel.addEventListener('change', function () {
-            var idx = parseInt(sel.getAttribute('data-b1-mov'), 10);
-            var frag = state.b1.fragments[idx];
-            if (!frag) return;
-            if (isTightShotType(frag.shotType) && sel.value !== 'Toma fija (sin movimiento)') {
-              frag.cameraMovement = 'Toma fija (sin movimiento)';
-              showToast('🔒 En planos cerrados se recomienda toma fija');
-            } else {
-              frag.cameraMovement = sel.value;
-            }
-            saveState();
-            renderApp();
-          });
-        });
-
-        var btnSyncEn = document.getElementById('btnSyncEnglishB1');
-        if (btnSyncEn) {
-          btnSyncEn.addEventListener('click', handleSyncEnglishActions);
-        }
-
-        bindCommonFragmentEvents(root);
       }
 
       // =====================================================================
@@ -3264,7 +3930,12 @@
         }).join('');
 
         var promptVertical = buildStep2SingleVerticalPrompt(activeLoc);
+        var promptPhotoRef = buildStep2PhotoBasedPrompt(activeLoc);
         var promptGoogleFlow = buildStep2GoogleFlowPrompt(activeLoc);
+        var photoRefOpen = Boolean(state.b2.photoRefEnabled);
+        var photoCount = state.b2.photoRefCount === 'una' ? 'una' : 'varias';
+        var photoFidelity = state.b2.photoRefFidelity === 'exactamente_igual' ? 'exactamente_igual' : 'muy_parecido';
+        var photoNotes = state.b2.photoRefNotes || '';
 
         var html =
           '<div class="question-box">' +
@@ -3287,6 +3958,49 @@
             '<div class="btn-row" style="margin-top:12px;">' +
               '<button type="button" class="btn-primary" id="btnCopyB2Vertical">📋 Copiar prompt de escenario vertical</button>' +
             '</div>' +
+          '</div>' +
+
+          '<div class="question-box">' +
+            '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">' +
+              '<div>' +
+                '<div class="panel-title" style="margin-bottom:4px;">📸 Prompt adicional opcional · Generar escenario a partir de foto(s) adjunta(s)</div>' +
+                '<p class="panel-sub" style="margin-bottom:0;">Úsalo cuando quieras adjuntar una o varias fotos reales de referencia para que el escenario sea muy parecido o exactamente igual a tus imágenes adjuntas.</p>' +
+              '</div>' +
+              '<button type="button" class="' + (photoRefOpen ? 'btn-ghost btn-sm' : 'btn-secondary btn-sm') + '" id="btnToggleB2PhotoRef">' +
+                (photoRefOpen ? '✕ Ocultar prompt desde fotos' : '➕ Activar prompt desde foto(s)') +
+              '</button>' +
+            '</div>' +
+            (photoRefOpen
+              ? '<div class="edit-drawer" style="margin-top:12px;">' +
+                  '<div class="frag-controls-grid" style="margin-bottom:12px;">' +
+                    '<div class="field-group" style="margin-bottom:0;">' +
+                      '<label class="field-label">1. ¿Cuántas fotos vas a adjuntar?</label>' +
+                      '<div class="choice-grid">' +
+                        '<button type="button" class="choice-chip ' + (photoCount === 'una' ? 'selected' : '') + '" data-b2-photo-count="una">🖼️ Una foto adjunta</button>' +
+                        '<button type="button" class="choice-chip ' + (photoCount === 'varias' ? 'selected' : '') + '" data-b2-photo-count="varias">🖼️🖼️ Varias fotos adjuntas</button>' +
+                      '</div>' +
+                    '</div>' +
+                    '<div class="field-group" style="margin-bottom:0;">' +
+                      '<label class="field-label">2. Parecido con las imágenes adjuntas</label>' +
+                      '<div class="choice-grid">' +
+                        '<button type="button" class="choice-chip ' + (photoFidelity === 'muy_parecido' ? 'selected' : '') + '" data-b2-photo-fidelity="muy_parecido">✨ Muy parecido</button>' +
+                        '<button type="button" class="choice-chip ' + (photoFidelity === 'exactamente_igual' ? 'selected' : '') + '" data-b2-photo-fidelity="exactamente_igual">🎯 Exactamente igual</button>' +
+                      '</div>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="field-group">' +
+                    '<label class="field-label" for="b2PhotoRefNotesInput">3. Detalles opcionales a conservar o ajustar de tus foto(s)</label>' +
+                    '<input type="text" class="input-control" id="b2PhotoRefNotesInput" value="' + escapeHtml(photoNotes) + '" placeholder="Ej: Conserva las paredes de ladrillo y la mesa de madera de las fotos, pero con iluminación de atardecer..." />' +
+                  '</div>' +
+                  '<div class="field-group" style="margin-bottom:10px;">' +
+                    '<label class="field-label">Prompt listo para usar junto a tu(s) foto(s) adjunta(s)</label>' +
+                    '<div class="prompt-output-box" id="b2PhotoRefPromptBox">' + escapeHtml(promptPhotoRef) + '</div>' +
+                  '</div>' +
+                  '<div class="btn-row">' +
+                    '<button type="button" class="btn-primary btn-sm" id="btnCopyB2PhotoRef">📋 Copiar prompt de escenario desde foto(s)</button>' +
+                  '</div>' +
+                '</div>'
+              : '') +
           '</div>' +
 
           '<div class="question-box">' +
@@ -3331,6 +4045,10 @@
           var box = document.getElementById('b2FlowPromptBox');
           if (box) box.textContent = buildStep2GoogleFlowPrompt(activeLoc);
         }
+        function refreshPhotoRefPreview() {
+          var box = document.getElementById('b2PhotoRefPromptBox');
+          if (box) box.textContent = buildStep2PhotoBasedPrompt(activeLoc);
+        }
 
         Array.prototype.forEach.call(root.querySelectorAll('[data-b2-loc]'), function (btn) {
           btn.addEventListener('click', function () {
@@ -3346,6 +4064,44 @@
             renderApp();
           });
         });
+
+        var btnTogglePhoto = document.getElementById('btnToggleB2PhotoRef');
+        if (btnTogglePhoto) {
+          btnTogglePhoto.addEventListener('click', function () {
+            state.b2.photoRefEnabled = !state.b2.photoRefEnabled;
+            saveState();
+            renderApp();
+          });
+        }
+        Array.prototype.forEach.call(root.querySelectorAll('[data-b2-photo-count]'), function (btn) {
+          btn.addEventListener('click', function () {
+            state.b2.photoRefCount = btn.getAttribute('data-b2-photo-count');
+            saveState();
+            renderApp();
+          });
+        });
+        Array.prototype.forEach.call(root.querySelectorAll('[data-b2-photo-fidelity]'), function (btn) {
+          btn.addEventListener('click', function () {
+            state.b2.photoRefFidelity = btn.getAttribute('data-b2-photo-fidelity');
+            saveState();
+            renderApp();
+          });
+        });
+        var photoNotesInp = document.getElementById('b2PhotoRefNotesInput');
+        if (photoNotesInp) {
+          photoNotesInp.addEventListener('input', function () {
+            state.b2.photoRefNotes = photoNotesInp.value;
+            saveState();
+            refreshPhotoRefPreview();
+          });
+        }
+        var copyPhotoRefBtn = document.getElementById('btnCopyB2PhotoRef');
+        if (copyPhotoRefBtn) {
+          copyPhotoRefBtn.addEventListener('click', function () {
+            copyTextToClipboard(buildStep2PhotoBasedPrompt(activeLoc), 'Escenario desde foto(s) (' + activeLoc + ')');
+          });
+        }
+
         Array.prototype.forEach.call(root.querySelectorAll('[data-b2-part]'), function (btn) {
           btn.addEventListener('click', function () {
             state.b2.flowImagePart = btn.getAttribute('data-b2-part');
@@ -3531,70 +4287,121 @@
       // PASO 4: CREAR PLANOS CON IMÁGENES (PRIMER FRAME NANO BANANA)
       // =====================================================================
       function renderBlock4() {
-        var visibleEntries = [];
-        state.b1.fragments.forEach(function (f, i) {
-          if (f.visible) visibleEntries.push({ frag: f, origIdx: i });
-        });
+        var frags = state.b1.fragments || [];
+        var totalCreated = getTotalCustomShotsCount();
+
+        var draftShotOpts = SHOT_TYPES.map(function (s) {
+          return '<option value="' + escapeHtml(s) + '" ' + ((state.b4.draftShotType || SHOT_TYPES[4]) === s ? 'selected' : '') + '>' + escapeHtml(s) + '</option>';
+        }).join('');
+        var draftAngleOpts = CAMERA_ANGLES.map(function (a) {
+          return '<option value="' + escapeHtml(a) + '" ' + ((state.b4.draftCameraAngle || CAMERA_ANGLES[0]) === a ? 'selected' : '') + '>' + escapeHtml(a) + '</option>';
+        }).join('');
+        var draftMovOpts = CAMERA_MOVEMENTS.map(function (m) {
+          return '<option value="' + escapeHtml(m) + '" ' + ((state.b4.draftCameraMovement || CAMERA_MOVEMENTS[0]) === m ? 'selected' : '') + '>' + escapeHtml(m) + '</option>';
+        }).join('');
 
         var cardsHtml = '';
-        if (!visibleEntries.length) {
+        if (!frags.length) {
           cardsHtml =
             '<div class="empty-state">' +
-              'No hay planos activos todavía. Genera tu historia y planos en el Paso 1 para crear los primeros frames aquí.' +
+              '<div style="margin-bottom:10px;">Aún no tienes fragmentos de historia. Primero genera o pega tu historia en el <strong>Paso 1</strong>.</div>' +
+              '<button type="button" class="btn-primary btn-sm" id="btnGoBlock1FromB4">← Ir al Paso 1 · Historia</button>' +
             '</div>';
         } else {
-          cardsHtml = visibleEntries.map(function (entry, visPos) {
-            var f = entry.frag;
-            var origIdx = entry.origIdx;
-            var promptText = buildStep4ShotPrompt(f, visPos);
-            var isEditImgOpen = state.b4.activeImageEditIdx === origIdx;
+          cardsHtml = frags.map(function (f, fragIdx) {
+            var isInit = fragIdx === 0;
+            var startSec = isInit ? 0 : (15 + (fragIdx - 1) * 10);
+            var endSec = startSec + (isInit ? 15 : 10);
+            var customShots = Array.isArray(f.customShots) ? f.customShots : [];
+            var isCreatingHere = state.b4.activeCreateFragIdx === fragIdx;
 
-            var continuityHtml = visPos === 0
-              ? '<div class="continuity-bar">🎬 Plano inicial · Adjunta el escenario de referencia y las hojas de personajes si aplica.</div>'
-              : '<div class="continuity-bar ' + (f.sameSceneAsPrev ? '' : 'time-jump') + '">' +
-                  (f.sameSceneAsPrev
-                    ? '🔗 Continuidad directa desde el Plano #' + visPos + ' · Adjunta el frame anterior para conservar poses y ubicación.'
-                    : '⏭️ Cambio de escena / salto temporal respecto al plano anterior.') +
+            var createDrawerHtml = isCreatingHere
+              ? '<div class="edit-drawer" style="margin-top:12px;">' +
+                  '<div style="font-size:0.88rem;font-weight:700;color:#7dd3fc;margin-bottom:10px;">🎬 ¿Qué plano quieres crear para el ' + (isInit ? 'Bloque 1 (0s–15s)' : ('Bloque ' + (fragIdx + 1) + ' (' + startSec + 's–' + endSec + 's)')) + '?</div>' +
+                  '<div class="frag-controls-grid" style="margin-bottom:12px;">' +
+                    '<div class="field-group" style="margin-bottom:0;">' +
+                      '<label class="field-label" for="b4DraftShot">1. Tipo de plano</label>' +
+                      '<select class="select-control" id="b4DraftShot">' + draftShotOpts + '</select>' +
+                    '</div>' +
+                    '<div class="field-group" style="margin-bottom:0;">' +
+                      '<label class="field-label" for="b4DraftAngle">2. Ángulo de cámara</label>' +
+                      '<select class="select-control" id="b4DraftAngle">' + draftAngleOpts + '</select>' +
+                    '</div>' +
+                    '<div class="field-group" style="margin-bottom:0;">' +
+                      '<label class="field-label" for="b4DraftMov">3. Movimiento de cámara (video)</label>' +
+                      '<select class="select-control" id="b4DraftMov">' + draftMovOpts + '</select>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="field-group">' +
+                    '<label class="field-label" for="b4DraftMoment">4. ¿Qué momento o detalle específico de este fragmento quieres mostrar? (opcional)</label>' +
+                    '<input type="text" class="input-control" id="b4DraftMoment" value="' + escapeHtml(state.b4.draftMomentEs || '') + '" placeholder="Ej: Justo cuando mira el sobre sobre la mesa, o al iniciar este bloque..." />' +
+                  '</div>' +
+                  '<div class="btn-row">' +
+                    '<button type="button" class="btn-emerald btn-sm" data-b4-confirm-create="' + fragIdx + '">✨ Crear plano y generar prompt</button>' +
+                    '<button type="button" class="btn-ghost btn-sm" id="btnB4CancelCreate">Cancelar</button>' +
+                  '</div>' +
+                '</div>'
+              : '';
+
+            var createdShotsHtml = '';
+            if (customShots.length > 0) {
+              createdShotsHtml = customShots.map(function (shotObj, shotIdx) {
+                var promptText = buildStep4CustomShotPrompt(f, shotObj, fragIdx, shotIdx);
+                return (
+                  '<div style="margin-top:12px;padding:12px;border-radius:12px;background:rgba(15,23,42,0.88);border:1px solid rgba(16,185,129,0.34);">' +
+                    '<div class="frag-top" style="margin-bottom:8px;">' +
+                      '<div class="frag-badges">' +
+                        '<span class="frag-num" style="background:rgba(16,185,129,0.2);color:#6ee7b7;border-color:rgba(16,185,129,0.45);">Plano creado #' + (shotIdx + 1) + '</span>' +
+                        '<span class="frag-tag shot-highlight">' + escapeHtml(shotObj.shotType) + ' · ' + escapeHtml(shotObj.cameraAngle) + '</span>' +
+                        '<span class="frag-tag">🎥 ' + escapeHtml(shotObj.cameraMovement) + '</span>' +
+                        '<span class="frag-tag" style="color:#7dd3fc;">🔗 Automático en Prompt #' + (fragIdx + 1) + ' (Paso 5)</span>' +
+                      '</div>' +
+                      '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+                        '<button type="button" class="btn-secondary btn-sm" data-b4-refine-shot="' + fragIdx + ':' + shotIdx + '"' + (isBusy ? ' disabled' : '') + '>🔍 Refinar 1er frame</button>' +
+                        '<button type="button" class="btn-ghost btn-sm" data-b4-del-shot="' + fragIdx + ':' + shotIdx + '">🗑️ Quitar</button>' +
+                      '</div>' +
+                    '</div>' +
+                    (shotObj.momentEs
+                      ? '<div style="font-size:0.82rem;color:#bae6fd;margin-bottom:8px;">🎯 Momento indicado: ' + escapeHtml(shotObj.momentEs) + '</div>'
+                      : '') +
+                    '<div class="frag-visual-grid">' +
+                      '<div class="sketch-box">' +
+                        renderShotCompositionSvg(shotObj.shotType, shotObj.cameraAngle) +
+                        '<div class="sketch-caption">' + escapeHtml(shotObj.shotType) + '</div>' +
+                      '</div>' +
+                      '<div class="prompt-output-box">' + escapeHtml(promptText) + '</div>' +
+                    '</div>' +
+                    '<div class="btn-row" style="margin-top:10px;">' +
+                      '<button type="button" class="btn-primary btn-sm" data-b4-copy-shot="' + fragIdx + ':' + shotIdx + '">📋 Copiar prompt de este plano</button>' +
+                    '</div>' +
+                  '</div>'
+                );
+              }).join('');
+            } else if (!isCreatingHere) {
+              createdShotsHtml =
+                '<div style="margin-top:10px;padding:9px 12px;border-radius:10px;background:rgba(15,23,42,0.45);border:1px dashed rgba(148,163,184,0.28);font-size:0.8rem;color:var(--text-muted);">' +
+                  '🆓 Sin planos creados en este fragmento · En el Paso 5, Google Flow y Omni elegirán los planos libremente aquí.' +
                 '</div>';
+            }
 
             return (
               '<div class="frag-card">' +
                 '<div class="frag-top">' +
                   '<div class="frag-badges">' +
-                    '<span class="frag-num">Plano #' + (visPos + 1) + '</span>' +
+                    '<span class="frag-num ' + (isInit ? '' : 'ext-clip') + '">' +
+                      (isInit ? 'Bloque 1 · Inicial 15s' : ('Bloque ' + (fragIdx + 1) + ' · Ampliación 10s')) +
+                    '</span>' +
+                    '<span class="frag-tag shot-highlight">⏱️ ' + startSec + 's – ' + endSec + 's</span>' +
                     '<span class="frag-tag">📍 ' + escapeHtml(f.locationName) + '</span>' +
-                    '<span class="frag-tag shot-highlight">' + escapeHtml(f.shotType) + ' · ' + escapeHtml(f.cameraAngle) + '</span>' +
                   '</div>' +
-                  '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-                    '<button type="button" class="btn-secondary btn-sm" data-b4-analyze="' + origIdx + '"' + (isBusy ? ' disabled' : '') + '>🔍 Refinar 1er frame</button>' +
-                    '<button type="button" class="btn-ghost btn-sm" data-b4-toggle-img-edit="' + origIdx + '">🖼️ Editar solo imagen</button>' +
-                    '<button type="button" class="btn-violet" data-toggle-sync-edit="' + origIdx + '">✏️ Editar fragmento</button>' +
-                  '</div>' +
+                  '<button type="button" class="' + (isCreatingHere ? 'btn-ghost btn-sm' : 'btn-primary btn-sm') + '" data-b4-open-create="' + fragIdx + '">' +
+                    (isCreatingHere ? '✕ Cerrar' : '➕ Crear plano') +
+                  '</button>' +
                 '</div>' +
-                continuityHtml +
-                renderSyncEditDrawerHtml(f, origIdx) +
-                (isEditImgOpen
-                  ? '<div class="edit-drawer">' +
-                      '<div class="field-group">' +
-                        '<label class="field-label">¿Qué quieres ajustar únicamente en la imagen del primer frame?</label>' +
-                        '<input type="text" class="input-control" data-b4-img-instruction="' + origIdx + '" placeholder="Ej: Que sostenga una taza humeante en la mano izquierda y mire hacia la ventana..." />' +
-                      '</div>' +
-                      '<div class="btn-row">' +
-                        '<button type="button" class="btn-emerald btn-sm" data-b4-apply-img-edit="' + origIdx + '"' + (isBusy ? ' disabled' : '') + '>✓ Aplicar ajuste visual</button>' +
-                        '<button type="button" class="btn-ghost btn-sm" data-b4-toggle-img-edit="' + origIdx + '">Cancelar</button>' +
-                      '</div>' +
-                    '</div>'
-                  : '') +
-                '<div class="frag-visual-grid">' +
-                  '<div class="sketch-box">' +
-                    renderShotCompositionSvg(f.shotType, f.cameraAngle) +
-                    '<div class="sketch-caption">' + escapeHtml(f.shotType) + '</div>' +
-                  '</div>' +
-                  '<div class="prompt-output-box">' + escapeHtml(promptText) + '</div>' +
-                '</div>' +
-                '<div class="btn-row">' +
-                  '<button type="button" class="btn-primary btn-sm" data-b4-copy="' + origIdx + '" data-b4-vis="' + visPos + '">📋 Copiar prompt de primer frame #' + (visPos + 1) + '</button>' +
-                '</div>' +
+                '<div style="font-size:0.88rem;color:#e2e8f0;line-height:1.55;">' + escapeHtml(f.actionEs) + '</div>' +
+                (f.dialogue ? '<div style="font-size:0.82rem;color:#fcd34d;margin-top:6px;">💬 Diálogo: "' + escapeHtml(f.dialogue) + '"</div>' : '') +
+                createDrawerHtml +
+                createdShotsHtml +
               '</div>'
             );
           }).join('');
@@ -3602,184 +4409,516 @@
 
         var html =
           '<div class="question-box">' +
-            '<div class="panel-title">📸 Prompts de Primer Frame para Nano Banana (' + visibleEntries.length + ' planos activos)</div>' +
-            '<p class="panel-sub">Cada prompt describe únicamente la fotografía congelada inicial (segundo 0) para mantener continuidad visual antes de animar en video.</p>' +
+            '<div class="panel-title">📸 Crear planos opcionales por fragmento (' + totalCreated + (totalCreated === 1 ? ' plano creado' : ' planos creados') + ')</div>' +
+            '<p class="panel-sub">Por defecto no se predefine ningún plano. Presiona <strong>"➕ Crear plano"</strong> únicamente en los fragmentos donde quieras pedir un encuadre específico: se generará su prompt para Nano Banana y se incluirá automáticamente en el <strong>Paso 5</strong>. Si no creas ninguno, Google Flow y Omni tendrán libertad total para elegir los planos.</p>' +
           '</div>' +
           cardsHtml;
 
         renderBlockShell('block_4', html);
 
         var root = document.getElementById('appRoot');
-        Array.prototype.forEach.call(root.querySelectorAll('[data-b4-analyze]'), function (btn) {
-          btn.addEventListener('click', function () {
-            handleAnalyzeFirstFrameOnly(parseInt(btn.getAttribute('data-b4-analyze'), 10));
-          });
-        });
 
-        Array.prototype.forEach.call(root.querySelectorAll('[data-b4-toggle-img-edit]'), function (btn) {
+        var btnGoB1 = document.getElementById('btnGoBlock1FromB4');
+        if (btnGoB1) {
+          btnGoB1.addEventListener('click', function () {
+            openBlock('block_1');
+          });
+        }
+
+        Array.prototype.forEach.call(root.querySelectorAll('[data-b4-open-create]'), function (btn) {
           btn.addEventListener('click', function () {
-            var idx = parseInt(btn.getAttribute('data-b4-toggle-img-edit'), 10);
-            state.b4.activeImageEditIdx = state.b4.activeImageEditIdx === idx ? -1 : idx;
+            var idx = parseInt(btn.getAttribute('data-b4-open-create'), 10);
+            if (state.b4.activeCreateFragIdx === idx) {
+              state.b4.activeCreateFragIdx = -1;
+            } else {
+              state.b4.activeCreateFragIdx = idx;
+              state.b4.draftShotType = SHOT_TYPES[4];
+              state.b4.draftCameraAngle = CAMERA_ANGLES[0];
+              state.b4.draftCameraMovement = CAMERA_MOVEMENTS[0];
+              state.b4.draftMomentEs = '';
+            }
             saveState();
             renderApp();
           });
         });
 
-        Array.prototype.forEach.call(root.querySelectorAll('[data-b4-apply-img-edit]'), function (btn) {
+        var draftShotSel = document.getElementById('b4DraftShot');
+        if (draftShotSel) {
+          draftShotSel.addEventListener('change', function () {
+            state.b4.draftShotType = draftShotSel.value;
+            if (isTightShotType(state.b4.draftShotType)) {
+              state.b4.draftCameraMovement = 'Toma fija (sin movimiento)';
+              var movEl = document.getElementById('b4DraftMov');
+              if (movEl) movEl.value = 'Toma fija (sin movimiento)';
+              showToast('🔒 Toma fija activada automáticamente para ' + state.b4.draftShotType);
+            }
+            saveState();
+          });
+        }
+
+        var draftAngleSel = document.getElementById('b4DraftAngle');
+        if (draftAngleSel) {
+          draftAngleSel.addEventListener('change', function () {
+            state.b4.draftCameraAngle = draftAngleSel.value;
+            saveState();
+          });
+        }
+
+        var draftMovSel = document.getElementById('b4DraftMov');
+        if (draftMovSel) {
+          draftMovSel.addEventListener('change', function () {
+            if (isTightShotType(state.b4.draftShotType) && draftMovSel.value !== 'Toma fija (sin movimiento)') {
+              state.b4.draftCameraMovement = 'Toma fija (sin movimiento)';
+              draftMovSel.value = 'Toma fija (sin movimiento)';
+              showToast('🔒 En planos cerrados se usa toma fija');
+            } else {
+              state.b4.draftCameraMovement = draftMovSel.value;
+            }
+            saveState();
+          });
+        }
+
+        var draftMomentInp = document.getElementById('b4DraftMoment');
+        if (draftMomentInp) {
+          draftMomentInp.addEventListener('input', function () {
+            state.b4.draftMomentEs = draftMomentInp.value;
+            saveState();
+          });
+        }
+
+        var btnCancelCreate = document.getElementById('btnB4CancelCreate');
+        if (btnCancelCreate) {
+          btnCancelCreate.addEventListener('click', function () {
+            state.b4.activeCreateFragIdx = -1;
+            saveState();
+            renderApp();
+          });
+        }
+
+        Array.prototype.forEach.call(root.querySelectorAll('[data-b4-confirm-create]'), function (btn) {
           btn.addEventListener('click', function () {
-            var idx = parseInt(btn.getAttribute('data-b4-apply-img-edit'), 10);
-            var inp = root.querySelector('[data-b4-img-instruction="' + idx + '"]');
-            handleEditFrameImageOnly(idx, inp ? inp.value : '');
+            var fragIdx = parseInt(btn.getAttribute('data-b4-confirm-create'), 10);
+            var frag = state.b1.fragments[fragIdx];
+            if (!frag) return;
+            if (!Array.isArray(frag.customShots)) frag.customShots = [];
+            var chosenShot = (document.getElementById('b4DraftShot') || {}).value || state.b4.draftShotType || SHOT_TYPES[4];
+            var chosenAngle = (document.getElementById('b4DraftAngle') || {}).value || state.b4.draftCameraAngle || CAMERA_ANGLES[0];
+            var chosenMov = (document.getElementById('b4DraftMov') || {}).value || state.b4.draftCameraMovement || CAMERA_MOVEMENTS[0];
+            var chosenMoment = (document.getElementById('b4DraftMoment') || {}).value || state.b4.draftMomentEs || '';
+
+            frag.customShots.push(normalizeCustomShot({
+              shotType: chosenShot,
+              cameraAngle: chosenAngle,
+              cameraMovement: chosenMov,
+              momentEs: chosenMoment,
+              firstFrameDescEs: ''
+            }, frag.customShots.length));
+
+            state.b4.activeCreateFragIdx = -1;
+            state.b4.draftMomentEs = '';
+            saveState();
+            renderApp();
+            showToast('✅ Plano creado y vinculado automáticamente al Prompt #' + (fragIdx + 1) + ' de Paso 5');
           });
         });
 
-        Array.prototype.forEach.call(root.querySelectorAll('[data-b4-copy]'), function (btn) {
+        Array.prototype.forEach.call(root.querySelectorAll('[data-b4-del-shot]'), function (btn) {
           btn.addEventListener('click', function () {
-            var origIdx = parseInt(btn.getAttribute('data-b4-copy'), 10);
-            var visPos = parseInt(btn.getAttribute('data-b4-vis'), 10);
-            var f = state.b1.fragments[origIdx];
-            if (f) copyTextToClipboard(buildStep4ShotPrompt(f, visPos), 'Primer frame #' + (visPos + 1));
+            var parts = String(btn.getAttribute('data-b4-del-shot') || '').split(':');
+            var fIdx = parseInt(parts[0], 10);
+            var sIdx = parseInt(parts[1], 10);
+            var frag = state.b1.fragments[fIdx];
+            if (frag && Array.isArray(frag.customShots)) {
+              frag.customShots.splice(sIdx, 1);
+              saveState();
+              renderApp();
+              showToast('🗑️ Plano eliminado · Paso 5 actualizado automáticamente');
+            }
           });
         });
 
-        bindCommonFragmentEvents(root);
+        Array.prototype.forEach.call(root.querySelectorAll('[data-b4-refine-shot]'), function (btn) {
+          btn.addEventListener('click', function () {
+            var parts = String(btn.getAttribute('data-b4-refine-shot') || '').split(':');
+            handleRefineCustomShotFrame(parseInt(parts[0], 10), parseInt(parts[1], 10));
+          });
+        });
+
+        Array.prototype.forEach.call(root.querySelectorAll('[data-b4-copy-shot]'), function (btn) {
+          btn.addEventListener('click', function () {
+            var parts = String(btn.getAttribute('data-b4-copy-shot') || '').split(':');
+            var fIdx = parseInt(parts[0], 10);
+            var sIdx = parseInt(parts[1], 10);
+            var frag = state.b1.fragments[fIdx];
+            if (frag && Array.isArray(frag.customShots) && frag.customShots[sIdx]) {
+              copyTextToClipboard(
+                buildStep4CustomShotPrompt(frag, frag.customShots[sIdx], fIdx, sIdx),
+                'Plano #' + (sIdx + 1) + ' del Bloque #' + (fIdx + 1)
+              );
+            }
+          });
+        });
       }
 
       // =====================================================================
-      // PASO 5: GENERAR PROMPTS DE VIDEO
+      // PASO 5: CREADOR DE VIDEO (GOOGLE FLOW Y OMNI · 15s + AMPLIACIONES 10s)
       // =====================================================================
       function renderBlock5() {
-        var visibleEntries = [];
-        state.b1.fragments.forEach(function (f, i) {
-          if (f.visible) visibleEntries.push({ frag: f, origIdx: i });
-        });
+        var hasStory = Boolean(state.b1.storyEs && state.b1.storyEs.trim());
+        var durationSec = state.b5.durationSeconds || parseSecondsFromDuration(state.b1.duration);
+        var plan = computeVideoClipPlan(durationSec);
+        var currentOrient = state.b5.orientation || getAspectRatioFromPlatform(state.b1.platform);
+        var orientMeta = getOrientationMeta(currentOrient);
+        var currentRes = state.b5.resolution || state.b1.resolution || '1080p';
+        var clips = state.b5.videoClips || [];
+        var totalCustomShots = getTotalCustomShotsCount();
 
-        var cardsHtml = '';
-        if (!visibleEntries.length) {
-          cardsHtml =
+        var durPresetChips = VIDEO_DURATION_PRESETS.map(function (sec) {
+          var p = computeVideoClipPlan(sec);
+          var isSel = plan.requestedSeconds === sec;
+          return (
+            '<button type="button" class="choice-chip ' + (isSel ? 'selected' : '') + '" data-b5-dur-preset="' + sec + '">' +
+              sec + 's (' + p.totalClips + (p.totalClips === 1 ? ' clip' : ' clips') + ')' +
+            '</button>'
+          );
+        }).join('');
+
+        var orientChips = VIDEO_ORIENTATIONS.map(function (o) {
+          return (
+            '<button type="button" class="choice-chip ' + (currentOrient === o.value ? 'selected' : '') + '" data-b5-orient="' + escapeHtml(o.value) + '">' +
+              escapeHtml(o.label) +
+            '</button>'
+          );
+        }).join('');
+
+        var resChips = RESOLUTIONS.map(function (r) {
+          return (
+            '<button type="button" class="choice-chip ' + (currentRes === r ? 'selected' : '') + '" data-b5-res="' + escapeHtml(r) + '">' +
+              escapeHtml(r) +
+            '</button>'
+          );
+        }).join('');
+
+        var styleOpts = VISUAL_STYLES.map(function (s) {
+          return '<option value="' + escapeHtml(s) + '" ' + (state.b1.visualStyle === s ? 'selected' : '') + '>' + escapeHtml(s) + '</option>';
+        }).join('');
+
+        var timelineStripItems = plan.schedule.map(function (item, i) {
+          var cCount = getCustomShotsForClipIndex(i).length;
+          return (
+            (i > 0 ? '<span class="clip-step-arrow">→</span>' : '') +
+            '<span class="clip-step-chip ' + (item.type === 'initial' ? 'initial' : '') + '">' +
+              (item.type === 'initial'
+                ? ('Prompt 1 · Inicial 15s (0–15s)')
+                : ('Prompt ' + item.clipNumber + ' · +10s (' + item.startSec + '–' + item.endSec + 's)')) +
+              (cCount > 0 ? (' · 🎯 ' + cCount) : '') +
+            '</span>'
+          );
+        }).join('');
+
+        var staleHtml = (state.b5.storyChangedSinceGen && clips.length > 0)
+          ? '<div class="stale-story-alert">⚠️ La historia fue modificada en el Paso 1 después de generar estos prompts. Presiona "Regenerar secuencia completa" para sincronizar todos los clips.</div>'
+          : '';
+
+        var customShotsBannerHtml =
+          '<div class="continuity-bar" style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">' +
+            '<span>' +
+              (totalCustomShots > 0
+                ? ('🎯 <strong>' + totalCustomShots + (totalCustomShots === 1 ? ' plano personalizado</strong> creado en Paso 4 se inyectará automáticamente' : ' planos personalizados</strong> creados en Paso 4 se inyectarán automáticamente') + ' en su bloque correspondiente; el resto queda libre para Google Flow y Omni.')
+                : '🆓 <strong>Modo libre de planos:</strong> No has creado planos en el Paso 4, por lo que los prompts dejan a Google Flow y Omni elegir los planos libremente.') +
+            '</span>' +
+            '<button type="button" class="btn-secondary btn-sm" id="btnGoBlock4FromB5">📸 ' + (totalCustomShots > 0 ? 'Editar planos en Paso 4' : 'Crear plano opcional en Paso 4') + '</button>' +
+          '</div>';
+
+        var configPanelHtml =
+          '<div class="question-box">' +
+            '<div class="panel-title">🎬 Creador de Video · Google Flow y Omni</div>' +
+            '<p class="panel-sub">Divide tu historia cronológicamente en <strong>1 Video Inicial de 15s</strong> y <strong>Ampliaciones secuenciales de 10s</strong>. Todos los prompts salen en inglés (para máxima precisión del modelo) manteniendo los diálogos en su idioma y acento original.</p>' +
+
+            staleHtml +
+            customShotsBannerHtml +
+
+            '<div class="field-group">' +
+              '<label class="field-label">1. Duración total del video (Clip 1 = 15s · Ampliaciones = 10s c/u)</label>' +
+              '<div class="choice-grid" style="margin-bottom:8px;">' + durPresetChips + '</div>' +
+              '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+                '<span style="font-size:0.8rem;color:var(--text-muted);">Duración exacta en segundos (15–125s):</span>' +
+                '<input type="number" min="15" max="125" step="5" class="input-control" id="b5CustomDurationInput" style="width:110px;padding:7px 10px;" value="' + escapeHtml(String(plan.requestedSeconds)) + '" />' +
+                '<span class="meta-pill">' +
+                  plan.totalClips + (plan.totalClips === 1 ? ' prompt' : ' prompts') + ' · ' + plan.effectiveSeconds + 's efectivos (15s' + (plan.extensionCount > 0 ? ' + ' + plan.extensionCount + '×10s' : '') + ')' +
+                '</span>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="clip-plan-strip">' + timelineStripItems + '</div>' +
+
+            '<div class="frag-controls-grid" style="margin-bottom:12px;">' +
+              '<div class="field-group" style="margin-bottom:0;">' +
+                '<label class="field-label">2. Orientación / Relación de aspecto</label>' +
+                '<div class="choice-grid">' + orientChips + '</div>' +
+              '</div>' +
+              '<div class="field-group" style="margin-bottom:0;">' +
+                '<label class="field-label">3. Resolución (Prompt 1)</label>' +
+                '<div class="choice-grid">' + resChips + '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="frag-controls-grid" style="margin-bottom:12px;">' +
+              '<div class="field-group" style="margin-bottom:0;">' +
+                '<label class="field-label" for="b5StyleSelect">4. Estilo visual</label>' +
+                '<select class="select-control" id="b5StyleSelect">' + styleOpts + '</select>' +
+              '</div>' +
+              '<div class="field-group" style="margin-bottom:0;">' +
+                '<label class="field-label" for="b5AccentInput">5. Acento / dialecto de diálogos (opcional)</label>' +
+                '<input type="text" class="input-control" id="b5AccentInput" value="' + escapeHtml(state.b5.dialogueAccent || '') + '" placeholder="Automático: ' + escapeHtml(inferDefaultAccentEn(state.b1.location)) + '" />' +
+              '</div>' +
+            '</div>' +
+
+            (!hasStory
+              ? '<div class="empty-state" style="margin-top:8px;">' +
+                  '<div style="margin-bottom:10px;">Primero genera o pega tu historia en el <strong>Paso 1</strong> para dividirla en prompts de video (15s + 10s).</div>' +
+                  '<button type="button" class="btn-primary btn-sm" id="btnGoBlock1FromB5">← Ir al Paso 1 · Historia</button>' +
+                '</div>'
+              : '<div class="btn-row">' +
+                  '<button type="button" class="btn-primary" id="btnGenerateFlowOmniB5"' + (isBusy ? ' disabled' : '') + '>' +
+                    (isBusy
+                      ? '<span class="spinner"></span> Dividiendo historia y generando ' + plan.totalClips + ' prompts...'
+                      : (clips.length
+                          ? ('🔄 Regenerar secuencia completa (' + plan.totalClips + (plan.totalClips === 1 ? ' prompt' : ' prompts') + ')')
+                          : ('✨ Generar Prompts de Video (' + plan.totalClips + (plan.totalClips === 1 ? ' prompt · 15s)' : ' prompts · 15s + ' + plan.extensionCount + '×10s)')))) +
+                  '</button>' +
+                  (clips.length
+                    ? '<button type="button" class="btn-emerald" id="btnCopyAllFlowOmniB5">📋 Copiar todos los prompts (' + clips.length + ')</button>'
+                    : '') +
+                '</div>') +
+          '</div>';
+
+        var clipCardsHtml = '';
+        if (hasStory && !clips.length) {
+          clipCardsHtml =
             '<div class="empty-state">' +
-              'Aún no hay planos activos. Crea tu historia en el Paso 1 para construir los prompts de video.' +
+              'Presiona <strong>"Generar Prompts de Video"</strong> arriba para dividir tu historia automáticamente en <strong>Prompt 1: Video Inicial 15s</strong>' +
+              (plan.extensionCount > 0 ? ' y <strong>' + plan.extensionCount + (plan.extensionCount === 1 ? ' Ampliación de 10s' : ' Ampliaciones de 10s') + '</strong>' : '') +
+              ' listos para Google Flow y Omni.' +
             '</div>';
-        } else {
-          cardsHtml = visibleEntries.map(function (entry, visPos) {
-            var f = entry.frag;
-            var origIdx = entry.origIdx;
-            var videoPrompt = buildStep5VideoPrompt(f);
-
-            var shotOpts = SHOT_TYPES.map(function (s) {
-              return '<option value="' + escapeHtml(s) + '" ' + (f.shotType === s ? 'selected' : '') + '>' + escapeHtml(s) + '</option>';
-            }).join('');
-            var angleOpts = CAMERA_ANGLES.map(function (a) {
-              return '<option value="' + escapeHtml(a) + '" ' + (f.cameraAngle === a ? 'selected' : '') + '>' + escapeHtml(a) + '</option>';
-            }).join('');
-            var movOpts = CAMERA_MOVEMENTS.map(function (m) {
-              return '<option value="' + escapeHtml(m) + '" ' + (f.cameraMovement === m ? 'selected' : '') + '>' + escapeHtml(m) + '</option>';
-            }).join('');
+        } else if (clips.length) {
+          clipCardsHtml = clips.map(function (c, idx) {
+            var sec = buildFlowOmniClipSections(c, idx);
+            var isEditing = state.b5.editingClipIdx === idx;
+            var clipShots = sec.customShots || [];
+            var clipShotsDetailHtml = clipShots.length > 0
+              ? '<div class="bridge-callout" style="border-color:rgba(16,185,129,0.45);background:rgba(16,185,129,0.1);color:#a7f3d0;">' +
+                  '<strong>🎯 Planos del Paso 4 incluidos automáticamente en este prompt (' + clipShots.length + '):</strong> ' +
+                  escapeHtml(clipShots.map(function (s) {
+                    return s.shotType + ' (' + s.cameraAngle + ', ' + s.cameraMovement + ')' + (s.momentEs ? ' — ' + s.momentEs : '');
+                  }).join(' | ')) +
+                '</div>'
+              : '';
 
             return (
               '<div class="frag-card">' +
                 '<div class="frag-top">' +
                   '<div class="frag-badges">' +
-                    '<span class="frag-num">Video #' + (visPos + 1) + '</span>' +
-                    '<span class="frag-tag">📍 ' + escapeHtml(f.locationName) + '</span>' +
-                    '<span class="frag-tag shot-highlight">' + escapeHtml(f.cameraMovement) + '</span>' +
+                    '<span class="frag-num ' + (sec.isInitial ? '' : 'ext-clip') + '">' + escapeHtml(sec.titleLabel) + '</span>' +
+                    '<span class="frag-tag shot-highlight">⏱️ ' + escapeHtml(sec.timeLabel) + '</span>' +
+                    (sec.isInitial
+                      ? ('<span class="frag-tag">📐 ' + escapeHtml(orientMeta.label) + '</span>' +
+                         '<span class="frag-tag">📺 ' + escapeHtml(currentRes) + '</span>' +
+                         '<span class="frag-tag">🎨 ' + escapeHtml(state.b1.visualStyle) + '</span>')
+                      : '<span class="frag-tag">🔗 Solo continuidad física (sin encabezado técnico)</span>') +
+                    (clipShots.length > 0
+                      ? '<span class="frag-tag" style="color:#6ee7b7;border-color:rgba(16,185,129,0.45);">🎯 ' + clipShots.length + (clipShots.length === 1 ? ' plano de Paso 4' : ' planos de Paso 4') + '</span>'
+                      : '<span class="frag-tag" style="color:#94a3b8;">🆓 Planos libres (Omni / Flow)</span>') +
+                    (c.customPromptOverride ? '<span class="frag-tag" style="color:#fcd34d;">✏️ Editado manualmente</span>' : '') +
                   '</div>' +
-                  '<button type="button" class="btn-violet" data-toggle-sync-edit="' + origIdx + '">✏️ Editar acción / diálogo</button>' +
-                '</div>' +
-                renderSyncEditDrawerHtml(f, origIdx) +
-                '<div class="frag-controls-grid" style="margin-bottom:12px;">' +
-                  '<div class="field-group" style="margin-bottom:0;">' +
-                    '<label class="field-label">Tipo de plano</label>' +
-                    '<select class="select-control" data-b5-shot="' + origIdx + '">' + shotOpts + '</select>' +
-                  '</div>' +
-                  '<div class="field-group" style="margin-bottom:0;">' +
-                    '<label class="field-label">Ángulo</label>' +
-                    '<select class="select-control" data-b5-angle="' + origIdx + '">' + angleOpts + '</select>' +
-                  '</div>' +
-                  '<div class="field-group" style="margin-bottom:0;">' +
-                    '<label class="field-label">Movimiento de cámara</label>' +
-                    '<select class="select-control" data-b5-mov="' + origIdx + '">' + movOpts + '</select>' +
+                  '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+                    '<button type="button" class="btn-ghost btn-sm" data-b5-regen-clip="' + idx + '"' + (isBusy ? ' disabled' : '') + '>🔄 Regenerar clip</button>' +
+                    '<button type="button" class="btn-violet" data-b5-toggle-edit-clip="' + idx + '">' + (isEditing ? '✕ Cerrar editor' : '✏️ Editar texto') + '</button>' +
                   '</div>' +
                 '</div>' +
-                '<div class="prompt-output-box">' + escapeHtml(videoPrompt) + '</div>' +
+
+                (c.summaryEs
+                  ? '<div class="clip-summary-es"><strong>Resumen del fragmento:</strong> ' + escapeHtml(c.summaryEs) + '</div>'
+                  : '') +
+
+                clipShotsDetailHtml +
+
+                (!sec.isInitial && sec.bridgeText
+                  ? '<div class="bridge-callout"><strong>🔗 Puente de continuidad física (sin diálogos previos):</strong> ' + escapeHtml(sec.bridgeText) + '</div>'
+                  : '') +
+
+                (isEditing
+                  ? '<div class="edit-drawer">' +
+                      '<div class="field-group">' +
+                        '<label class="field-label">Edición directa del ' + escapeHtml(sec.titleLabel) + '</label>' +
+                        '<textarea class="textarea-control" style="min-height:175px;font-family:\'JetBrains Mono\',monospace;font-size:0.8rem;" data-b5-clip-ta="' + idx + '">' + escapeHtml(sec.fullPrompt) + '</textarea>' +
+                      '</div>' +
+                      '<div class="btn-row">' +
+                        '<button type="button" class="btn-emerald btn-sm" data-b5-save-clip="' + idx + '">✓ Guardar cambios</button>' +
+                        (c.customPromptOverride
+                          ? '<button type="button" class="btn-secondary btn-sm" data-b5-reset-clip="' + idx + '">↺ Restaurar formato automático</button>'
+                          : '') +
+                        '<button type="button" class="btn-ghost btn-sm" data-b5-toggle-edit-clip="' + idx + '">Cancelar</button>' +
+                      '</div>' +
+                    '</div>'
+                  : '<div class="prompt-output-box">' + escapeHtml(sec.fullPrompt) + '</div>') +
+
                 '<div class="btn-row" style="margin-top:12px;">' +
-                  '<button type="button" class="btn-primary btn-sm" data-b5-copy="' + origIdx + '" data-b5-vis="' + visPos + '">📋 Copiar prompt de video #' + (visPos + 1) + '</button>' +
+                  '<button type="button" class="btn-primary btn-sm" data-b5-copy-clip="' + idx + '">📋 Copiar ' + escapeHtml(sec.titleLabel) + '</button>' +
                 '</div>' +
               '</div>'
             );
           }).join('');
         }
 
-        var html =
-          '<div class="question-box">' +
-            '<div class="panel-title">🎥 Prompts de Video IA (' + visibleEntries.length + ' clips activos)</div>' +
-            '<p class="panel-sub">Encabezados por Camera movement:, con acción cinematográfica en inglés y diálogos en español original.</p>' +
-            '<div class="btn-row">' +
-              '<button type="button" class="btn-emerald" id="btnSyncEnglishB5"' + (isBusy ? ' disabled' : '') + '>' +
-                (isBusy ? '<span class="spinner"></span> Traduciendo acciones...' : '🌐 Sincronizar acciones en inglés con IA') +
-              '</button>' +
-            '</div>' +
-          '</div>' +
-          cardsHtml;
-
-        renderBlockShell('block_5', html);
+        renderBlockShell('block_5', configPanelHtml + clipCardsHtml);
 
         var root = document.getElementById('appRoot');
-        var btnSync = document.getElementById('btnSyncEnglishB5');
-        if (btnSync) btnSync.addEventListener('click', handleSyncEnglishActions);
 
-        Array.prototype.forEach.call(root.querySelectorAll('[data-b5-shot]'), function (sel) {
-          sel.addEventListener('change', function () {
-            var idx = parseInt(sel.getAttribute('data-b5-shot'), 10);
-            var frag = state.b1.fragments[idx];
-            if (!frag) return;
-            frag.shotType = sel.value;
-            if (isTightShotType(frag.shotType)) {
-              frag.cameraMovement = 'Toma fija (sin movimiento)';
-              showToast('🔒 Toma fija activada para ' + frag.shotType);
-            }
+        Array.prototype.forEach.call(root.querySelectorAll('[data-b5-dur-preset]'), function (btn) {
+          btn.addEventListener('click', function () {
+            var sec = parseInt(btn.getAttribute('data-b5-dur-preset'), 10) || 35;
+            state.b5.durationSeconds = sec;
+            var matchDur = DURATIONS.find(function (d) { return parseSecondsFromDuration(d) === sec; });
+            if (matchDur) state.b1.duration = matchDur;
             saveState();
             renderApp();
           });
         });
 
-        Array.prototype.forEach.call(root.querySelectorAll('[data-b5-angle]'), function (sel) {
-          sel.addEventListener('change', function () {
-            var idx = parseInt(sel.getAttribute('data-b5-angle'), 10);
-            if (state.b1.fragments[idx]) {
-              state.b1.fragments[idx].cameraAngle = sel.value;
+        var customDurInp = document.getElementById('b5CustomDurationInput');
+        if (customDurInp) {
+          customDurInp.addEventListener('change', function () {
+            var val = parseInt(customDurInp.value, 10);
+            if (isNaN(val) || val < 15) val = 15;
+            if (val > 125) val = 125;
+            state.b5.durationSeconds = val;
+            saveState();
+            renderApp();
+          });
+        }
+
+        Array.prototype.forEach.call(root.querySelectorAll('[data-b5-orient]'), function (btn) {
+          btn.addEventListener('click', function () {
+            var val = btn.getAttribute('data-b5-orient');
+            state.b5.orientation = val;
+            var matchPlat = PLATFORMS.find(function (p) { return getAspectRatioFromPlatform(p) === val; });
+            if (matchPlat) state.b1.platform = matchPlat;
+            saveState();
+            renderApp();
+          });
+        });
+
+        Array.prototype.forEach.call(root.querySelectorAll('[data-b5-res]'), function (btn) {
+          btn.addEventListener('click', function () {
+            var val = btn.getAttribute('data-b5-res');
+            state.b5.resolution = val;
+            state.b1.resolution = val;
+            saveState();
+            renderApp();
+          });
+        });
+
+        var styleSel = document.getElementById('b5StyleSelect');
+        if (styleSel) {
+          styleSel.addEventListener('change', function () {
+            state.b1.visualStyle = styleSel.value;
+            saveState();
+            renderApp();
+          });
+        }
+
+        var accentInp = document.getElementById('b5AccentInput');
+        if (accentInp) {
+          accentInp.addEventListener('input', function () {
+            state.b5.dialogueAccent = accentInp.value;
+            saveState();
+          });
+          accentInp.addEventListener('change', function () {
+            renderApp();
+          });
+        }
+
+        var btnGoB1 = document.getElementById('btnGoBlock1FromB5');
+        if (btnGoB1) {
+          btnGoB1.addEventListener('click', function () {
+            openBlock('block_1');
+          });
+        }
+
+        var btnGoB4 = document.getElementById('btnGoBlock4FromB5');
+        if (btnGoB4) {
+          btnGoB4.addEventListener('click', function () {
+            openBlock('block_4');
+          });
+        }
+
+        var btnGenFlow = document.getElementById('btnGenerateFlowOmniB5');
+        if (btnGenFlow) {
+          btnGenFlow.addEventListener('click', handleGenerateFlowOmniVideoPrompts);
+        }
+
+        var btnCopyAllFlow = document.getElementById('btnCopyAllFlowOmniB5');
+        if (btnCopyAllFlow) {
+          btnCopyAllFlow.addEventListener('click', function () {
+            copyTextToClipboard(buildAllFlowOmniPromptsText(), 'Todos los prompts (' + (state.b5.videoClips || []).length + ' clips)');
+          });
+        }
+
+        Array.prototype.forEach.call(root.querySelectorAll('[data-b5-copy-clip]'), function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = parseInt(btn.getAttribute('data-b5-copy-clip'), 10);
+            var c = (state.b5.videoClips || [])[idx];
+            if (!c) return;
+            var sec = buildFlowOmniClipSections(c, idx);
+            copyTextToClipboard(sec.fullPrompt, sec.titleLabel);
+          });
+        });
+
+        Array.prototype.forEach.call(root.querySelectorAll('[data-b5-toggle-edit-clip]'), function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = parseInt(btn.getAttribute('data-b5-toggle-edit-clip'), 10);
+            state.b5.editingClipIdx = state.b5.editingClipIdx === idx ? -1 : idx;
+            saveState();
+            renderApp();
+          });
+        });
+
+        Array.prototype.forEach.call(root.querySelectorAll('[data-b5-save-clip]'), function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = parseInt(btn.getAttribute('data-b5-save-clip'), 10);
+            var c = (state.b5.videoClips || [])[idx];
+            var ta = root.querySelector('[data-b5-clip-ta="' + idx + '"]');
+            if (c && ta) {
+              c.customPromptOverride = ta.value.trim();
+              state.b5.editingClipIdx = -1;
               saveState();
               renderApp();
+              showToast('✅ Prompt #' + (idx + 1) + ' actualizado');
             }
           });
         });
 
-        Array.prototype.forEach.call(root.querySelectorAll('[data-b5-mov]'), function (sel) {
-          sel.addEventListener('change', function () {
-            var idx = parseInt(sel.getAttribute('data-b5-mov'), 10);
-            var frag = state.b1.fragments[idx];
-            if (!frag) return;
-            if (isTightShotType(frag.shotType) && sel.value !== 'Toma fija (sin movimiento)') {
-              frag.cameraMovement = 'Toma fija (sin movimiento)';
-              showToast('🔒 En planos cerrados se recomienda toma fija');
-            } else {
-              frag.cameraMovement = sel.value;
-            }
-            saveState();
-            renderApp();
-          });
-        });
-
-        Array.prototype.forEach.call(root.querySelectorAll('[data-b5-copy]'), function (btn) {
+        Array.prototype.forEach.call(root.querySelectorAll('[data-b5-reset-clip]'), function (btn) {
           btn.addEventListener('click', function () {
-            var origIdx = parseInt(btn.getAttribute('data-b5-copy'), 10);
-            var visPos = parseInt(btn.getAttribute('data-b5-vis'), 10);
-            var f = state.b1.fragments[origIdx];
-            if (f) copyTextToClipboard(buildStep5VideoPrompt(f), 'Prompt video #' + (visPos + 1));
+            var idx = parseInt(btn.getAttribute('data-b5-reset-clip'), 10);
+            var c = (state.b5.videoClips || [])[idx];
+            if (c) {
+              c.customPromptOverride = '';
+              state.b5.editingClipIdx = -1;
+              saveState();
+              renderApp();
+              showToast('↺ Formato automático restaurado para Prompt #' + (idx + 1));
+            }
           });
         });
 
-        bindCommonFragmentEvents(root);
+        Array.prototype.forEach.call(root.querySelectorAll('[data-b5-regen-clip]'), function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = parseInt(btn.getAttribute('data-b5-regen-clip'), 10);
+            handleRegenerateSingleVideoClip(idx);
+          });
+        });
       }
 
       // =====================================================================
@@ -3795,6 +4934,86 @@
             ? 'Spoken dialogue (in original language, natural lip-sync): "' + frag.dialogue.trim().replace(/^"|"$/g, '') + '"'
             : 'No spoken dialogue, ambient environmental soundscape.'
         };
+      }
+
+      function openFlowClipZoomModal(clipIdx) {
+        var clip = (state.b5.videoClips || [])[clipIdx];
+        if (!clip) return;
+        var sec = buildFlowOmniClipSections(clip, clipIdx);
+
+        var titleEl = document.getElementById('zoomModalTitle');
+        var bodyEl = document.getElementById('zoomModalBody');
+        var modal = document.getElementById('zoomModal');
+        if (!titleEl || !bodyEl || !modal) return;
+
+        titleEl.textContent = '🔍 ' + sec.titleLabel + ' (' + sec.timeLabel + ')';
+
+        if (sec.isInitial) {
+          bodyEl.innerHTML =
+            '<div class="split-part-box">' +
+              '<div class="split-part-header">' +
+                '<span class="split-part-title">1. Encabezado Técnico + Estilo, Cámara y Física</span>' +
+                '<button type="button" class="btn-secondary btn-sm" id="zoomFlowP1">📋 Copiar</button>' +
+              '</div>' +
+              '<div class="split-part-text">' + escapeHtml(sec.technicalHeader + '\n\n' + sec.styleCameraPhysics) + '</div>' +
+            '</div>' +
+            '<div class="split-part-box">' +
+              '<div class="split-part-header">' +
+                '<span class="split-part-title">2. Narrativa Parte 1 (15s)</span>' +
+                '<button type="button" class="btn-secondary btn-sm" id="zoomFlowP2">📋 Copiar</button>' +
+              '</div>' +
+              '<div class="split-part-text">' + escapeHtml(sec.narrative) + '</div>' +
+            '</div>' +
+            '<div class="split-part-box">' +
+              '<div class="split-part-header">' +
+                '<span class="split-part-title">3. Cierre Técnico</span>' +
+                '<button type="button" class="btn-secondary btn-sm" id="zoomFlowP3">📋 Copiar</button>' +
+              '</div>' +
+              '<div class="split-part-text">' + escapeHtml(sec.closing) + '</div>' +
+            '</div>' +
+            '<div class="btn-row" style="margin-top:14px;">' +
+              '<button type="button" class="btn-primary" id="zoomFlowFull">📋 Copiar ' + escapeHtml(sec.titleLabel) + ' completo</button>' +
+            '</div>';
+
+          modal.classList.add('open');
+
+          var p1 = document.getElementById('zoomFlowP1');
+          if (p1) p1.addEventListener('click', function () { copyTextToClipboard(sec.technicalHeader + '\n\n' + sec.styleCameraPhysics, 'Encabezado y estilo'); });
+          var p2 = document.getElementById('zoomFlowP2');
+          if (p2) p2.addEventListener('click', function () { copyTextToClipboard(sec.narrative, 'Narrativa Parte 1'); });
+          var p3 = document.getElementById('zoomFlowP3');
+          if (p3) p3.addEventListener('click', function () { copyTextToClipboard(sec.closing, 'Cierre técnico'); });
+          var pf = document.getElementById('zoomFlowFull');
+          if (pf) pf.addEventListener('click', function () { copyTextToClipboard(sec.fullPrompt, sec.titleLabel); });
+        } else {
+          bodyEl.innerHTML =
+            '<div class="split-part-box">' +
+              '<div class="split-part-header">' +
+                '<span class="split-part-title">1. Continuidad Física + Desarrollo (10s)</span>' +
+                '<button type="button" class="btn-secondary btn-sm" id="zoomFlowP1">📋 Copiar</button>' +
+              '</div>' +
+              '<div class="split-part-text">' + escapeHtml(sec.narrative) + '</div>' +
+            '</div>' +
+            '<div class="split-part-box">' +
+              '<div class="split-part-header">' +
+                '<span class="split-part-title">2. Regla Cinematográfica de Cierre</span>' +
+                '<button type="button" class="btn-secondary btn-sm" id="zoomFlowP2">📋 Copiar</button>' +
+              '</div>' +
+              '<div class="split-part-text">' + escapeHtml(sec.closing) + '</div>' +
+            '</div>' +
+            '<div class="btn-row" style="margin-top:14px;">' +
+              '<button type="button" class="btn-primary" id="zoomFlowFull">📋 Copiar ' + escapeHtml(sec.titleLabel) + ' completo</button>' +
+            '</div>';
+
+          modal.classList.add('open');
+
+          var ep1 = document.getElementById('zoomFlowP1');
+          if (ep1) ep1.addEventListener('click', function () { copyTextToClipboard(sec.narrative, 'Continuidad y narrativa'); });
+          var ep2 = document.getElementById('zoomFlowP2');
+          if (ep2) ep2.addEventListener('click', function () { copyTextToClipboard(sec.closing, 'Regla de cierre'); });
+          var epf = document.getElementById('zoomFlowFull');
+          if (epf) epf.addEventListener('click', function () { copyTextToClipboard(sec.fullPrompt, sec.titleLabel); });
+        }
       }
 
       function openZoomModal(origIdx, visNumber) {
@@ -3848,104 +5067,129 @@
       }
 
       function renderBlock6() {
-        var visibleEntries = [];
-        state.b1.fragments.forEach(function (f, i) {
-          if (f.visible) visibleEntries.push({ frag: f, origIdx: i });
-        });
+        var clips = state.b5.videoClips || [];
+        var flowCardsHtml = '';
 
-        var cardsHtml = '';
-        if (!visibleEntries.length) {
-          cardsHtml =
+        if (!clips.length) {
+          flowCardsHtml =
             '<div class="empty-state">' +
-              'Aún no hay planos activos para ampliar. Crea tu historia en el Paso 1.' +
+              '<div style="margin-bottom:10px;">Aún no has generado la secuencia de video (15s + Ampliaciones 10s) en el Paso 5.</div>' +
+              '<button type="button" class="btn-primary btn-sm" id="btnGoBlock5FromB6">← Ir al Paso 5 · Creador de Video</button>' +
             '</div>';
         } else {
-          cardsHtml = visibleEntries.map(function (entry, visPos) {
-            var f = entry.frag;
-            var origIdx = entry.origIdx;
-            var parts = getVideoPartsForFragment(f);
-
+          flowCardsHtml = clips.map(function (c, idx) {
+            var sec = buildFlowOmniClipSections(c, idx);
             return (
               '<div class="frag-card">' +
                 '<div class="frag-top">' +
                   '<div class="frag-badges">' +
-                    '<span class="frag-num">Plano #' + (visPos + 1) + '</span>' +
-                    '<span class="frag-tag">📍 ' + escapeHtml(f.locationName) + '</span>' +
-                    '<span class="frag-tag shot-highlight">' + escapeHtml(f.shotType) + '</span>' +
+                    '<span class="frag-num ' + (sec.isInitial ? '' : 'ext-clip') + '">' + escapeHtml(sec.titleLabel) + '</span>' +
+                    '<span class="frag-tag shot-highlight">⏱️ ' + escapeHtml(sec.timeLabel) + '</span>' +
+                    (sec.customShots && sec.customShots.length > 0
+                      ? '<span class="frag-tag" style="color:#6ee7b7;">🎯 ' + sec.customShots.length + (sec.customShots.length === 1 ? ' plano de Paso 4' : ' planos de Paso 4') + '</span>'
+                      : '<span class="frag-tag" style="color:#94a3b8;">🆓 Planos libres</span>') +
                   '</div>' +
                   '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-                    '<button type="button" class="btn-primary btn-sm" data-b6-zoom="' + origIdx + '" data-b6-vis="' + (visPos + 1) + '">🔍 Ampliar</button>' +
-                    '<button type="button" class="btn-emerald btn-sm" data-b6-copy-full="' + origIdx + '" data-b6-vis="' + (visPos + 1) + '">📋 Copiar todo</button>' +
+                    '<button type="button" class="btn-primary btn-sm" data-b6-flow-zoom="' + idx + '">🔍 Ampliar</button>' +
+                    '<button type="button" class="btn-emerald btn-sm" data-b6-flow-copy-full="' + idx + '">📋 Copiar todo</button>' +
                   '</div>' +
                 '</div>' +
 
-                '<div class="split-part-box">' +
-                  '<div class="split-part-header">' +
-                    '<span class="split-part-title">🎥 Cámara y estilo</span>' +
-                    '<button type="button" class="btn-secondary btn-sm" data-b6-part="cam" data-b6-idx="' + origIdx + '">📋 Copiar</button>' +
-                  '</div>' +
-                  '<div class="split-part-text">' + escapeHtml(parts.cameraPart) + '</div>' +
-                '</div>' +
-
-                '<div class="split-part-box">' +
-                  '<div class="split-part-header">' +
-                    '<span class="split-part-title">🏃 Acción en inglés</span>' +
-                    '<button type="button" class="btn-secondary btn-sm" data-b6-part="act" data-b6-idx="' + origIdx + '">📋 Copiar</button>' +
-                  '</div>' +
-                  '<div class="split-part-text">' + escapeHtml(parts.actionPart) + '</div>' +
-                '</div>' +
-
-                '<div class="split-part-box">' +
-                  '<div class="split-part-header">' +
-                    '<span class="split-part-title">💬 Diálogo / Ambiente</span>' +
-                    '<button type="button" class="btn-secondary btn-sm" data-b6-part="diag" data-b6-idx="' + origIdx + '">📋 Copiar</button>' +
-                  '</div>' +
-                  '<div class="split-part-text">' + escapeHtml(parts.dialoguePart) + '</div>' +
-                '</div>' +
+                (sec.isInitial
+                  ? ('<div class="split-part-box">' +
+                       '<div class="split-part-header">' +
+                         '<span class="split-part-title">⚙️ Encabezado Técnico + Estilo, Cámara y Física</span>' +
+                         '<button type="button" class="btn-secondary btn-sm" data-b6-flow-part="head" data-b6-flow-idx="' + idx + '">📋 Copiar</button>' +
+                       '</div>' +
+                       '<div class="split-part-text">' + escapeHtml(sec.technicalHeader + '\n\n' + sec.styleCameraPhysics) + '</div>' +
+                     '</div>' +
+                     '<div class="split-part-box">' +
+                       '<div class="split-part-header">' +
+                         '<span class="split-part-title">📖 Narrativa Parte 1 (15s)</span>' +
+                         '<button type="button" class="btn-secondary btn-sm" data-b6-flow-part="nar" data-b6-flow-idx="' + idx + '">📋 Copiar</button>' +
+                       '</div>' +
+                       '<div class="split-part-text">' + escapeHtml(sec.narrative) + '</div>' +
+                     '</div>' +
+                     '<div class="split-part-box">' +
+                       '<div class="split-part-header">' +
+                         '<span class="split-part-title">🔒 Cierre Técnico</span>' +
+                         '<button type="button" class="btn-secondary btn-sm" data-b6-flow-part="close" data-b6-flow-idx="' + idx + '">📋 Copiar</button>' +
+                       '</div>' +
+                       '<div class="split-part-text">' + escapeHtml(sec.closing) + '</div>' +
+                     '</div>')
+                  : ('<div class="split-part-box">' +
+                       '<div class="split-part-header">' +
+                         '<span class="split-part-title">🔗 Puente Físico + Desarrollo (10s)</span>' +
+                         '<button type="button" class="btn-secondary btn-sm" data-b6-flow-part="nar" data-b6-flow-idx="' + idx + '">📋 Copiar</button>' +
+                       '</div>' +
+                       '<div class="split-part-text">' + escapeHtml(sec.narrative) + '</div>' +
+                     '</div>' +
+                     '<div class="split-part-box">' +
+                       '<div class="split-part-header">' +
+                         '<span class="split-part-title">🎬 Regla Cinematográfica de Cierre</span>' +
+                         '<button type="button" class="btn-secondary btn-sm" data-b6-flow-part="close" data-b6-flow-idx="' + idx + '">📋 Copiar</button>' +
+                       '</div>' +
+                       '<div class="split-part-text">' + escapeHtml(sec.closing) + '</div>' +
+                     '</div>')) +
               '</div>'
             );
           }).join('');
         }
 
-        var html =
+        var bodyHtml =
           '<div class="question-box">' +
-            '<div class="panel-title">🔍 Entrega Final · Ampliar y Copiar por Partes (' + visibleEntries.length + ' planos)</div>' +
-            '<p class="panel-sub">Copia cada componente de forma independiente (cámara, acción en inglés o diálogo) o abre la vista ampliada para trabajar cómodamente desde móvil o escritorio.</p>' +
+            '<div class="panel-title">🔍 Entrega Final · Google Flow / Omni (' + clips.length + ' prompts)</div>' +
+            '<p class="panel-sub">Visualiza cada clip en grande o copia por partes (encabezado técnico, narrativa, puente de continuidad física o regla de cierre).</p>' +
+            (clips.length
+              ? '<div class="btn-row"><button type="button" class="btn-emerald btn-sm" id="btnCopyAllFlowFromB6">📋 Copiar secuencia completa (' + clips.length + ' prompts)</button></div>'
+              : '') +
           '</div>' +
-          cardsHtml;
+          flowCardsHtml;
 
-        renderBlockShell('block_6', html);
+        renderBlockShell('block_6', bodyHtml);
 
         var root = document.getElementById('appRoot');
-        Array.prototype.forEach.call(root.querySelectorAll('[data-b6-zoom]'), function (btn) {
+
+        var btnGoB5 = document.getElementById('btnGoBlock5FromB6');
+        if (btnGoB5) {
+          btnGoB5.addEventListener('click', function () {
+            openBlock('block_5');
+          });
+        }
+
+        var btnCopyAllB6 = document.getElementById('btnCopyAllFlowFromB6');
+        if (btnCopyAllB6) {
+          btnCopyAllB6.addEventListener('click', function () {
+            copyTextToClipboard(buildAllFlowOmniPromptsText(), 'Secuencia completa (' + (state.b5.videoClips || []).length + ' prompts)');
+          });
+        }
+
+        Array.prototype.forEach.call(root.querySelectorAll('[data-b6-flow-zoom]'), function (btn) {
           btn.addEventListener('click', function () {
-            openZoomModal(
-              parseInt(btn.getAttribute('data-b6-zoom'), 10),
-              parseInt(btn.getAttribute('data-b6-vis'), 10)
-            );
+            openFlowClipZoomModal(parseInt(btn.getAttribute('data-b6-flow-zoom'), 10));
           });
         });
 
-        Array.prototype.forEach.call(root.querySelectorAll('[data-b6-copy-full]'), function (btn) {
+        Array.prototype.forEach.call(root.querySelectorAll('[data-b6-flow-copy-full]'), function (btn) {
           btn.addEventListener('click', function () {
-            var idx = parseInt(btn.getAttribute('data-b6-copy-full'), 10);
-            var vis = btn.getAttribute('data-b6-vis');
-            if (state.b1.fragments[idx]) {
-              copyTextToClipboard(buildStep5VideoPrompt(state.b1.fragments[idx]), 'Prompt completo #' + vis);
-            }
+            var idx = parseInt(btn.getAttribute('data-b6-flow-copy-full'), 10);
+            var c = (state.b5.videoClips || [])[idx];
+            if (!c) return;
+            var sec = buildFlowOmniClipSections(c, idx);
+            copyTextToClipboard(sec.fullPrompt, sec.titleLabel);
           });
         });
 
-        Array.prototype.forEach.call(root.querySelectorAll('[data-b6-part]'), function (btn) {
+        Array.prototype.forEach.call(root.querySelectorAll('[data-b6-flow-part]'), function (btn) {
           btn.addEventListener('click', function () {
-            var idx = parseInt(btn.getAttribute('data-b6-idx'), 10);
-            var part = btn.getAttribute('data-b6-part');
-            var f = state.b1.fragments[idx];
-            if (!f) return;
-            var parts = getVideoPartsForFragment(f);
-            if (part === 'cam') copyTextToClipboard(parts.cameraPart, 'Movimiento de cámara');
-            else if (part === 'act') copyTextToClipboard(parts.actionPart, 'Acción en inglés');
-            else copyTextToClipboard(parts.dialoguePart, 'Diálogo / Ambiente');
+            var idx = parseInt(btn.getAttribute('data-b6-flow-idx'), 10);
+            var part = btn.getAttribute('data-b6-flow-part');
+            var c = (state.b5.videoClips || [])[idx];
+            if (!c) return;
+            var sec = buildFlowOmniClipSections(c, idx);
+            if (part === 'head') copyTextToClipboard(sec.technicalHeader + '\n\n' + sec.styleCameraPhysics, 'Encabezado y estilo');
+            else if (part === 'nar') copyTextToClipboard(sec.narrative, sec.isInitial ? 'Narrativa Parte 1' : 'Continuidad y narrativa');
+            else copyTextToClipboard(sec.closing, sec.isInitial ? 'Cierre técnico' : 'Regla cinematográfica de cierre');
           });
         });
       }

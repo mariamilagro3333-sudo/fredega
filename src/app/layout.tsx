@@ -6,6 +6,8 @@ import { createClient } from '@/lib/supabase/server';
 import { cookies } from 'next/headers';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'Fredega Producciones',
   description: 'Graphic design and video editing products, templates, and plugins.',
@@ -20,16 +22,23 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   let session = null;
-  try {
-    const cookieStore = cookies();
-    const supabase = createClient(cookieStore);
-    const { data, error } = await supabase.auth.getSession();
-    if (error) {
-      console.error('Error getting Supabase session in RootLayout:', error);
+  if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    try {
+      const cookieStore = cookies();
+      const supabase = createClient(cookieStore);
+      const { data, error } = await supabase.auth.getSession();
+      if (error) {
+        console.error('Error getting Supabase session in RootLayout:', error);
+      }
+      session = data?.session ?? null;
+    } catch (error: unknown) {
+      const digest = typeof error === 'object' && error !== null && 'digest' in error
+        ? (error as { digest?: string }).digest
+        : undefined;
+      if (digest !== 'DYNAMIC_SERVER_USAGE') {
+        console.error('Error initializing Supabase in RootLayout:', error);
+      }
     }
-    session = data?.session ?? null;
-  } catch (error) {
-    console.error('Error initializing Supabase in RootLayout:', error);
   }
   
   return (

@@ -125,7 +125,7 @@ export function Header() {
                         <SheetHeader className="p-6 border-b border-white/5">
                         <SheetClose asChild>
                             <Link href="/" className="flex items-center justify-center">
-                                <Image src="https://media.fredegapro.com/2022/05/Logo-Blanco-1.png" alt="Logo" width={120} height={40} className="object-contain" />
+                                <Image src="/Logo completo blanco.png" alt="Logo" width={120} height={40} unoptimized className="object-contain" />
                             </Link>
                         </SheetClose>
                         <SheetTitle className="sr-only">Menú Principal</SheetTitle>
@@ -174,7 +174,7 @@ export function Header() {
                     </SheetContent>
                 </Sheet>
                 <Link href="/" className="absolute left-1/2 -translate-x-1/2 shrink-0">
-                    <Image src="https://media.fredegapro.com/2022/05/Logo-Blanco-1.png" alt="Logo" width={90} height={30} className="object-contain xs:w-[110px]" />
+                    <Image src="/Logo completo blanco.png" alt="Logo" width={90} height={30} unoptimized className="object-contain xs:w-[110px]" />
                 </Link>
                 <div className="flex items-center gap-1 shrink-0">
                     {user ? (
@@ -195,7 +195,7 @@ export function Header() {
                 {/* Lado Izquierdo: Logo + Inicio */}
                 <div className="flex items-center gap-x-8 xl:gap-x-12 shrink-0">
                     <Link href="/" className="shrink-0 transition-all hover:opacity-80 pr-4">
-                        <Image src="https://media.fredegapro.com/2022/05/Logo-Blanco-1.png" alt="Logo" width={110} height={36} className="object-contain xl:w-[130px]" />
+                        <Image src="/Logo completo blanco.png" alt="Logo" width={110} height={36} unoptimized className="object-contain xl:w-[130px]" />
                     </Link>
                     
                     <Link href="/" className={cn(

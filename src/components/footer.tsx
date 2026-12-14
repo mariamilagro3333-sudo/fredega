@@ -164,10 +164,11 @@ export function Footer() {
             <div className="container mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-16 text-white">
                 <div className="flex flex-col items-center sm:items-start lg:col-span-1">
                      <Image 
-                        src="https://media.fredegapro.com/2022/05/Logo-Blanco-1.png"
+                        src="/Logo completo blanco.png"
                         alt="Fredega Pro Logo"
                         width={180}
                         height={60}
+                        unoptimized
                         className="object-contain mb-8"
                     />
                     <p className="text-sm text-gray-500 leading-relaxed text-center sm:text-left font-normal">
