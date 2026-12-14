@@ -2068,17 +2068,19 @@
         renderApp();
 
         var prompt = [
-          'Eres guionista cinematográfico profesional especializado en videos cortos de IA (Google Flow y Omni).',
-          'Escribe una historia audiovisual completa en español, vívida, visualmente concreta y con buen ritmo cinematográfico (pacing), pensada para dividirse en un bloque inicial de 15 segundos y bloques de ampliación de 10 segundos.',
+          'Eres guionista cinematográfico especializado en videos cortos de IA (Google Flow y Omni).',
+          'Escribe una historia audiovisual completa en español, simple, visual y concreta, pensada para dividirse en 1 bloque inicial de 15 segundos y bloques de ampliación de 10 segundos.',
           'Objetivo: ' + state.b1.objective,
           'Plataforma: ' + state.b1.platform,
           'Duración estimada: ' + state.b1.duration,
           'Ubicación / País / Ciudad / Mundo: ' + (state.b1.location || 'Escenario realista'),
           'Estilo visual: ' + state.b1.visualStyle,
           'Idea o premisa base: ' + (state.b1.idea.trim() || 'Una escena dramática y visualmente memorable en ' + state.b1.location),
-          'Reglas de ritmo y redacción:',
-          '- Redacta en párrafos fluidos, visuales y en orden cronológico claro, dando aire a cada acción física para que el modelo de video pueda renderizar movimiento, clima y peso sin apresurar la escena.',
-          '- Mantén los diálogos breves y naturales (máximo 8 a 12 palabras por intervención), escritos entre comillas en español.',
+          'Reglas de ritmo y lenguaje:',
+          '- Usa lenguaje simple y concreto: describe acciones físicas observables por una cámara (quién hace qué, dónde y con qué objeto), evitando ideas abstractas o poéticas.',
+          '- Da aire a cada acción física en orden cronológico claro, manteniendo el fondo contenido sin multitudes inventadas.',
+          '- Usa actuación contenida y natural (sin melodrama ni gestos exagerados).',
+          '- Mantén los diálogos breves (máximo 8 a 12 palabras por intervención), escritos entre comillas en español.',
           '- No incluyas encabezados técnicos, planos de cámara ni listas, solo la historia narrativa.'
         ].join('\n');
 
@@ -2127,7 +2129,7 @@
           changeReq,
           '',
           'Contexto del proyecto: Objetivo: ' + state.b1.objective + ' | Plataforma: ' + state.b1.platform + ' | Duración: ' + state.b1.duration + ' | Ubicación: ' + (state.b1.location || 'Escenario realista') + ' | Estilo visual: ' + state.b1.visualStyle + '.',
-          'Reglas: Devuelve la historia completa ya modificada en español, en párrafos fluidos y concretos con buen ritmo visual. Si hay diálogos, mantenlos breves (máximo 8 a 12 palabras por intervención) entre comillas. No incluyas encabezados, planos de cámara, explicaciones ni listas, solo la historia narrativa actualizada.'
+          'Reglas: Devuelve la historia completa ya modificada en español con lenguaje simple y concreto (acciones físicas observables por una cámara: quién hace qué, dónde y con qué objeto). Si hay diálogos, mantenlos breves (máximo 8 a 12 palabras por intervención) entre comillas. No incluyas encabezados, planos de cámara, explicaciones ni listas, solo la historia narrativa actualizada.'
         ].join('\n');
 
         callGemini(prompt, false).then(function (updatedStory) {
@@ -2160,8 +2162,8 @@
         renderApp();
 
         var prompt = [
-          'Eres guionista cinematográfico profesional especializado en videos cortos de IA (Google Flow y Omni).',
-          'Escribe una historia audiovisual COMPLETAMENTE NUEVA Y DIFERENTE en español, vívida y visualmente concreta, con buen pacing para dividirse en un bloque inicial de 15 segundos y bloques de ampliación de 10 segundos.',
+          'Eres guionista cinematográfico especializado en videos cortos de IA (Google Flow y Omni).',
+          'Escribe una historia audiovisual COMPLETAMENTE NUEVA Y DIFERENTE en español, simple, visual y concreta, con buen ritmo para dividirse en 1 bloque inicial de 15 segundos y bloques de ampliación de 10 segundos.',
           'Objetivo: ' + state.b1.objective,
           'Plataforma: ' + state.b1.platform,
           'Duración estimada: ' + state.b1.duration,
@@ -2169,7 +2171,7 @@
           'Estilo visual: ' + state.b1.visualStyle,
           'Idea o premisa base: ' + ((customIdea || state.b1.idea || '').trim() || 'Una historia original, diferente y visualmente memorable en ' + state.b1.location),
           prevStory ? 'IMPORTANTE: Descarta por completo la trama, personajes y enfoque de la historia anterior y crea una propuesta totalmente distinta. Historia anterior a evitar:\n' + prevStory.slice(0, 800) : '',
-          'Reglas: Redacta en párrafos fluidos, concretos y cronológicos. Mantén los diálogos breves (máximo 8 a 12 palabras por intervención) entre comillas en español. No incluyas encabezados técnicos, planos de cámara ni listas, solo la historia narrativa.'
+          'Reglas: Usa lenguaje simple y concreto (acciones físicas observables por cámara: quién hace qué, dónde y con qué objeto), actuación contenida y diálogos breves (máximo 8 a 12 palabras por intervención) entre comillas en español. No incluyas encabezados técnicos, planos de cámara ni listas, solo la historia narrativa.'
         ].filter(Boolean).join('\n');
 
         callGemini(prompt, false).then(function (storyText) {
@@ -2201,32 +2203,32 @@
         var plan = computeVideoClipPlan(durationSec);
         var scheduleDesc = plan.schedule.map(function (s, idx) {
           if (idx === 0) {
-            return '- Fragmento 1 (Bloque inicial de 15 segundos: 0s–15s): SOLO las 1 o 2 acciones físicas iniciales de la historia (NO resumas toda la trama aquí).';
+            return '- Fragmento 1 (Bloque inicial de 15 segundos: 0s–15s): SOLO las 1 o 2 acciones físicas iniciales y observables de la historia (NO resumas toda la trama aquí).';
           }
-          return '- Fragmento ' + s.clipNumber + ' (Bloque de ampliación de 10 segundos: ' + s.startSec + 's–' + s.endSec + 's): Siguientes 1 o 2 acciones físicas continuas y cronológicas.';
+          return '- Fragmento ' + s.clipNumber + ' (Bloque de ampliación de 10 segundos: ' + s.startSec + 's–' + s.endSec + 's): Siguientes 1 o 2 acciones físicas concretas y cronológicas.';
         }).join('\n');
 
         var prompt = [
           'Analiza esta historia audiovisual en español y devuelve ÚNICAMENTE un objeto JSON válido con esta estructura exacta:',
           '{',
           '  "characters": [',
-          '    { "name": "Nombre o rol (incluye protagonistas, secundarios y extras o grupos)", "role": "Protagonista / Secundario / Extras", "appearanceEs": "Descripción física concisa y clara: edad aproximada, rasgo clave y vestuario principal acorde a ' + state.b1.visualStyle + ' en ' + state.b1.location + '" }',
+          '    { "name": "Nombre o rol (incluye protagonistas, secundarios y extras o grupos)", "role": "Protagonista / Secundario / Extras", "appearanceEs": "Descripción física simple y concisa: edad aproximada, rasgo clave y vestuario principal acorde a ' + state.b1.visualStyle + ' en ' + state.b1.location + '" }',
           '  ],',
           '  "fragments": [',
           '    {',
           '      "locationName": "Nombre breve y concreto del lugar donde ocurre este bloque",',
-          '      "actionEs": "Narrativa clara en español con MÁXIMO 1 o 2 acciones físicas continuas y fluidas para este bloque de tiempo (NO incluyas tipos de plano, ángulos ni movimientos de cámara)",',
-          '      "dialogue": "Diálogo breve en español (MÁXIMO 8 a 12 palabras) si alguien habla en este bloque, o cadena vacía si no hay diálogo"',
+          '      "actionEs": "Narrativa simple y concreta en español con MÁXIMO 1 o 2 acciones físicas observables por cámara (quién hace qué, dónde y con qué objeto; SIN tipos de plano, ángulos ni movimientos de cámara)",',
+          '      "dialogue": "Diálogo corto en español (MÁXIMO 8 a 12 palabras) si alguien habla en este bloque, o cadena vacía si no hay diálogo"',
           '    }',
           '  ]',
           '}',
-          'REGLAS ESTRICTAS DE DIVISIÓN Y PACING CINEMATOGRÁFICO:',
-          '1. Extrae TODOS los personajes y también los extras o grupos mencionados en la historia.',
+          'FASE 1 · REGLAS ESTRICTAS DE ANÁLISIS Y DIVISIÓN DE LA HISTORIA:',
+          '1. Extrae TODOS los personajes y extras mencionados en la historia con descripciones simples y concretas.',
           '2. Divide la historia cronológicamente en EXACTAMENTE ' + plan.totalClips + ' fragmentos (duración objetivo: ' + plan.effectiveSeconds + 's):',
           scheduleDesc,
-          '3. NO RESUMAS TODA LA TRAMA EN EL PRIMER BLOQUE: Reparte los eventos de forma equilibrada y progresiva entre el Bloque 1 (15s) y todas las ampliaciones de 10s.',
-          '4. MÁXIMO 2 ACCIONES FÍSICAS PRINCIPALES POR BLOQUE: Cada fragmento debe contener únicamente 1 o 2 acciones físicas continuas y fluidas. Si una escena tiene varios eventos (ej. mirar el cielo, caminar, empezar a llover, atascarse una carreta y pedir ayuda), sepáralos cronológicamente en bloques consecutivos para dar tiempo a que el modelo de video renderice física (agua, viento, peso, movimiento) sin deformaciones.',
-          '5. DIÁLOGOS BREVES POR BLOQUE: Limita cualquier diálogo en cada fragmento a un máximo de 8 a 12 palabras para que la sincronización labial y la expresión facial sean naturales dentro de los 10–15 segundos.',
+          '3. MÁXIMO 1 O 2 ACCIONES FÍSICAS POR CLIP: Nunca satures un fragmento con múltiples sucesos. Si ocurren varias cosas (ej. mirar el cielo, caminar, empezar a llover, atascarse una carreta y pedir auxilio), repártelas cronológicamente a lo largo de los clips disponibles.',
+          '4. LENGUAJE SIMPLE Y CONCRETO: Traduce cualquier idea compleja, abstracta o poética en acciones físicas observables por una cámara (quién hace qué, dónde y con qué objeto en contacto físico real).',
+          '5. DIÁLOGOS CORTOS: Limita el diálogo de cada fragmento a un máximo de 8 a 12 palabras, manteniendo el idioma y tono original.',
           '6. CERO PLANOS DE CÁMARA: NO incluyas tipos de plano, encuadres, ángulos ni movimientos de cámara en actionEs.',
           '7. Cubre el 100% de la historia de principio a fin sin omitir eventos.',
           'Historia:\n' + story
@@ -3197,13 +3199,13 @@
       // MOTOR DE CREADOR DE VIDEO (GOOGLE FLOW Y OMNI · 15s + AMPLIACIONES 10s)
       // =====================================================================
       var VIDEO_PROMPT_FEWSHOT_EXAMPLES = [
-        'REFERENCE FORMAT EXAMPLES (match this exact level of conciseness, present-tense cinematic rhythm, and zero meta-instructions):',
+        'EXPECTED OUTPUT EXAMPLES (match this exact simplicity, 50–85 words, present tense, physical grounding, understated acting, and zero meta-instructions):',
         '',
-        'Example Prompt 1 (Initial 15s):',
-        '"Naturalistic documentary photography style in a colorful Barranquilla street under darkening storm clouds. Don Aurelio, a thin 70-year-old man with gray hair, a faded short-sleeve shirt, and rolled-up dark trousers, looks up worriedly at the sky and mutters in a Colombian Caribbean Spanish accent, \'¡Uy no, hoy no!\'. He pushes his heavy wooden cart loaded with green mangoes up the sloped asphalt as warm wind blows dry almond leaves across the street. Tight profile close-up tracking his weathered, calloused hand gripping the rough wooden cart handle as he walks. Suddenly, heavy tropical rain begins to pour, drumming loudly on corrugated zinc roofs. Ambient sound of distant thunder, wind, and heavy rain."',
+        'Prompt 1 (Initial 15s):',
+        '"Naturalistic documentary style in an empty Barranquilla street under dark storm clouds. Don Aurelio, a thin 70-year-old man in a faded short-sleeve shirt and rolled-up trousers, looks up at the sky with a subtle furrowed brow and mutters in a Colombian Caribbean Spanish accent, \'¡Uy no, hoy no!\'. He pushes his heavy wooden cart of green mangoes up the sloped asphalt, wheels rolling firmly on the ground. Tight profile tracking shot of his weathered hand gripping the wooden handle. Heavy tropical rain starts falling on zinc roofs. Ambient sound of wind and rain."',
         '',
-        'Example Prompt 2 (Extension 10s):',
-        '"Immediately continuing the action in the torrential rain, the sloped street turns into a rushing brown stream that slams against the older man\'s knees. The wooden cart\'s front wheel jams into a storm grate, tilting violently as green mangoes spill into the muddy water. Bracing his body against the current with white knuckles on the handle, he shouts desperately in a Colombian Caribbean Spanish accent, \'¡Ayuda, por favor, se me va!\'. From a nearby shop doorway, the young man in the worn work vest and the woman in the cloth apron leap into the thigh-deep water to help him. Loud roar of rushing floodwater and drumming rain."'
+        'Prompt 2 (Extension 10s):',
+        '"Continuing directly as rain floods the sloped street, brown water rushes against the older man\'s knees and the cart\'s front wheel jams into a storm grate. Holding the wooden handle tightly with a tense, focused expression, he calls out in a Colombian Caribbean Spanish accent, \'¡Ayuda, por favor, se me va!\'. From a shop doorway, the young man in the worn vest and the woman in the cloth apron step into the water to help him. Loud sound of rushing water and rain."'
       ].join('\n');
 
       function getOrientationMeta(orientationValue) {
@@ -3268,7 +3270,7 @@
         var forbiddenSentencePatterns = [
           /[^.!?]*\bEnforce\s+zero\s+anatomical[^.!?]*[.!?]?/gi,
           /[^.!?]*\bMaintain\s+(?:strict\s+)?visual\s+fidelity[^.!?]*[.!?]?/gi,
-          /[^.!?]*\bstrict\s+visual\s+consistency\s+with\s+the\s+reference\s+images[^.!?]*[.!?]?/gi,
+          /[^.!?]*\bstrict\s+visual\s+consistency(?:\s+with\s+the\s+reference\s+images)?[^.!?]*[.!?]?/gi,
           /[^.!?]*\bthrough\s+the\s+very\s+last\s+frame[^.!?]*[.!?]?/gi,
           /[^.!?]*\bLeave\s+Google\s+Flow\s+and\s+Omni\s+completely\s+free[^.!?]*[.!?]?/gi,
           /[^.!?]*\bChange\s+camera\s+shots\s+only\s+when[^.!?]*[.!?]?/gi,
@@ -3280,10 +3282,19 @@
         });
 
         // Remove inline banned filler phrases & resolution/aspect tokens
-        text = text.replace(/\b(?:realistic\s+physics|natural\s+body\s+language|maintaining\s+strict\s+visual\s+consistency(?:\s+with\s+the\s+reference\s+images)?|maintain\s+visual\s+fidelity|through\s+the\s+very\s+last\s+frame|enforce\s+zero\s+anatomical\s+or\s+object\s+distortions)\b[,.]?/gi, '');
+        text = text.replace(/\b(?:realistic\s+physics|natural\s+body\s+language|maintaining\s+strict\s+visual\s+consistency(?:\s+with\s+the\s+reference\s+images)?|strict\s+visual\s+consistency|maintain\s+visual\s+fidelity|through\s+the\s+very\s+last\s+frame|enforce\s+zero\s+anatomical(?:\s+or\s+object)?\s+distortions)\b[,.]?/gi, '');
         text = text.replace(/\b(?:at\s+)?(?:360p|480p|720p|1080p|4K)\s*(?:resolution|HD|video)?\b/gi, '');
         text = text.replace(/\b(?:in\s+)?(?:16:9|9:16|21:9|4:5)\s*(?:aspect\s+ratio|horizontal|vertical|format)?\b/gi, '');
         text = text.replace(/\s*(?:to\s+be\s+continued\.?|the\s+story\s+continues[^.]*\.?|in\s+the\s+next\s+(?:clip|part|scene)[^.]*\.?)\s*$/i, '');
+
+        // Tone down any leaked melodramatic words into understated documentary expressions
+        text = text.replace(/\bfrantic\s+panic\b/gi, 'tense focus');
+        text = text.replace(/\bfrantically\b/gi, 'steadily');
+        text = text.replace(/\bdesperately\b/gi, 'urgently');
+        text = text.replace(/\bterrified\b/gi, 'tense');
+        text = text.replace(/\bshocked\b/gi, 'still with a subtle furrowed brow');
+        text = text.replace(/\bgasping\b/gi, 'exhaling quietly');
+        text = text.replace(/\bwide-eyed\b/gi, 'with a focused expression');
 
         // Clean extra punctuation and whitespace
         text = text.replace(/\s+([,.;!?])/g, '$1');
@@ -3293,40 +3304,61 @@
         return text;
       }
 
+      function promptHasSpokenDialogue(text) {
+        var s = String(text || '');
+        if (/["“”«»][^"“”«»]{2,}["“”«»]/.test(s)) return true;
+        if (/(?:^|[\s,:])'[^']{2,}'/.test(s)) return true;
+        return false;
+      }
+
+      function ensureSilenceControlIfNoDialogue(text, clipIdx) {
+        var clean = String(text || '').trim();
+        if (!clean) return clean;
+        var matchingFrag = (state.b1.fragments || [])[clipIdx] || null;
+        var fragHasDlg = Boolean(matchingFrag && matchingFrag.dialogue && matchingFrag.dialogue.trim());
+        if (fragHasDlg || promptHasSpokenDialogue(clean)) return clean;
+        if (/\bno\s+dialogue\b/i.test(clean) || /\bremain\s+silent\b/i.test(clean) || /\bmouths\s+closed\b/i.test(clean)) {
+          return clean;
+        }
+        if (!/[.!?]["”']?$/.test(clean)) clean += '.';
+        return clean + ' No dialogue, characters remain silent with mouths closed, only ambient sound.';
+      }
+
       function sanitizeContinuityBridge(rawBridge, fallbackEndingActionEn) {
         var text = String(rawBridge || '').trim();
         if (!text) text = String(fallbackEndingActionEn || '').trim();
 
         text = stripForbiddenMetaNoise(text);
         // Strip leading continuation prefixes so we normalize cleanly
-        text = text.replace(/^(?:immediately\s+continuing\s+(?:the\s+action\s*)?|continuing\s+(?:directly\s+)?(?:from\s+the\s+moment\s*(?:when\s+|that\s+)?|the\s+action\s*)?)/i, '');
+        text = text.replace(/^(?:immediately\s+continuing\s+(?:the\s+action\s*)?|continuing\s+(?:directly\s+)?(?:from\s+the\s+(?:previous\s+)?(?:moment|scene|clip)\s*(?:when\s+|that\s+)?|the\s+action\s*)?)/i, '');
         // Remove any quoted spoken dialogue that might have leaked in
         text = text.replace(/["“”«»][^"“”«»]*["“”«»]/g, '');
+        text = text.replace(/(?:^|[\s,:])'[^']{2,}'/g, '');
         // Remove trailing dialogue-reporting clauses
-        text = text.replace(/,?\s*(while\s+|as\s+\w+\s+)?(saying|speaking|shouting|whispering|asking|replying|telling|exclaiming|uttering)\b[^.,;]*$/i, '');
+        text = text.replace(/,?\s*(while\s+|as\s+\w+\s+)?(saying|speaking|shouting|calling\s+out|whispering|asking|replying|telling|exclaiming|uttering|muttering)\b[^.,;]*$/i, '');
         text = text.replace(/\s+/g, ' ').replace(/^[\s,.:;-]+|[\s,.:;-]+$/g, '').trim();
 
         if (!text) {
-          return 'Immediately continuing the action';
+          return 'Continuing directly';
         }
 
         if (/^(?:as|in|with|while|from|under|into|on|at|through|across)\b/i.test(text)) {
-          return 'Immediately continuing the action ' + text.charAt(0).toLowerCase() + text.slice(1);
+          return 'Continuing directly ' + text.charAt(0).toLowerCase() + text.slice(1);
         }
-        return 'Immediately continuing the action as ' + text.charAt(0).toLowerCase() + text.slice(1);
+        return 'Continuing directly as ' + text.charAt(0).toLowerCase() + text.slice(1);
       }
 
-      function sanitizeInitialNarrative(rawNarrative) {
+      function sanitizeInitialNarrative(rawNarrative, clipIdx) {
         var text = stripForbiddenMetaNoise(rawNarrative);
         if (text && !/[.!?]["”']?$/.test(text)) {
           text += '.';
         }
-        return text;
+        return ensureSilenceControlIfNoDialogue(text, typeof clipIdx === 'number' ? clipIdx : 0);
       }
 
       function sanitizeExtensionNarrative(rawNarrative) {
         var text = stripForbiddenMetaNoise(rawNarrative);
-        if (!text) return 'the scene unfolds smoothly into the next action.';
+        if (!text) return 'the scene moves smoothly into the next physical action.';
         if (!/[.!?]["”']?$/.test(text)) {
           text += '.';
         }
@@ -3365,7 +3397,7 @@
         var customShots = getCustomShotsForClipIndex(idx);
 
         if (idx === 0) {
-          var narrative1 = sanitizeInitialNarrative(clip.narrativeEn);
+          var narrative1 = sanitizeInitialNarrative(clip.narrativeEn, 0);
 
           return {
             isInitial: true,
@@ -3390,7 +3422,7 @@
         var cleanExtNar = sanitizeExtensionNarrative(clip.narrativeEn);
 
         var autoFullExt = '';
-        if (/^(?:immediately\s+continuing|continuing\s+directly)/i.test(cleanExtNar)) {
+        if (/^(?:continuing\s+directly|immediately\s+continuing)/i.test(cleanExtNar)) {
           autoFullExt = cleanExtNar;
           var commaPos = cleanExtNar.indexOf(',');
           if (commaPos > 10 && commaPos < 130) {
@@ -3402,6 +3434,7 @@
           });
           autoFullExt = cleanBridge + ', ' + joinedNar;
         }
+        autoFullExt = ensureSilenceControlIfNoDialogue(autoFullExt, idx);
 
         return {
           isInitial: false,
@@ -3443,19 +3476,25 @@
           var matchingFrag = frags[idx] || null;
           var customShots = getCustomShotsForClipIndex(idx);
           var shotNote = customShots.length > 0
-            ? (' | USER-DEFINED SHOT(S) FROM STEP 4 (weave naturally into the paragraph; if the subject is moving/walking, frame it as a smooth tracking shot instead of a static locked-off camera): ' + customShots.map(formatSingleCustomShotEn).join(' ; '))
-            : ' | NO CUSTOM SHOT CREATED: Do NOT mention camera shots, framing, lenses, or camera freedom at all in this clip.';
+            ? (' | STEP 4 CUSTOM SHOT(S) (describe simply and coherently with motion, e.g. "tight profile tracking shot of his hand gripping the wooden handle"): ' + customShots.map(formatSingleCustomShotEn).join(' ; '))
+            : ' | NO CUSTOM SHOT: Do NOT mention the camera at all in this clip.';
+          var hasDlg = Boolean(matchingFrag && matchingFrag.dialogue && matchingFrag.dialogue.trim());
+          var dlgHint = matchingFrag
+            ? (hasDlg
+                ? (' | DIALOGUE PRESENT (max 8-12 words, original language/accent, others listen silently): "' + matchingFrag.dialogue.trim() + '"')
+                : ' | IF NO DIALOGUE IN THIS CLIP: Explicitly end with "No dialogue, characters remain silent with mouths closed, only ambient sound."')
+            : '';
           var fragContentNote = matchingFrag && matchingFrag.actionEs
-            ? (' | STORY BLOCK (ES): ' + matchingFrag.actionEs + (matchingFrag.dialogue ? (' [Dialogue: "' + matchingFrag.dialogue + '"]') : ''))
+            ? (' | STORY BLOCK (ES): ' + matchingFrag.actionEs)
             : '';
 
           if (idx === 0) {
-            return '- Clip 1 (Initial Video, 15s, 0s-' + s.endSec + 's): 1 or 2 continuous opening physical actions only. Do NOT cram the whole plot here.' + fragContentNote + shotNote;
+            return '- Clip 1 (Initial Video, 15s, 0s-' + s.endSec + 's): 1 or 2 concrete physical actions only.' + fragContentNote + dlgHint + shotNote;
           }
           var isLast = idx === plan.schedule.length - 1;
           return '- Clip ' + s.clipNumber + ' (Extension, 10s, ' + s.startSec + 's-' + s.endSec + 's): ' +
-            (isLast ? 'Final 1-2 chronological physical actions completing the story.' : 'Next 1-2 chronological physical actions continuing smoothly from Clip ' + idx + '.') +
-            fragContentNote + shotNote;
+            (isLast ? 'Final 1-2 concrete physical actions completing the story.' : 'Next 1-2 concrete physical actions continuing smoothly from Clip ' + idx + '.') +
+            fragContentNote + dlgHint + shotNote;
         }).join('\n');
 
         var charContext = (state.b1.characters && state.b1.characters.length)
@@ -3465,14 +3504,14 @@
           : 'Extract concise character details directly from the story.';
 
         var prompt = [
-          'You are an expert AI film director and prompt engineer writing ultra-clean, direct, present-tense video prompts for Google Flow and Omni.',
+          'You are an expert AI video director writing SIMPLE, DIRECT, PRESENT-TENSE video prompts for Google Flow and Omni.',
           'Divide the COMPLETE story chronologically into EXACTLY ' + plan.totalClips + ' sequential clips:',
           scheduleLines,
           '',
           'STORY CONTEXT:',
           '- Visual Style: ' + state.b1.visualStyle + ' (' + styleEn + ')',
           '- Location / Setting: ' + (state.b1.location || 'Realistic setting'),
-          '- Lighting / Atmosphere: ' + (state.b2.lighting || 'Natural cinematic lighting'),
+          '- Lighting / Atmosphere: ' + (state.b2.lighting || 'Natural lighting'),
           '- Dialogue Accent Hint: ' + accentHint,
           '',
           'CHARACTERS REFERENCE (use concisely in Clip 1 ONLY; in Clips 2+, refer only by short tag like "the older man in the faded shirt"):',
@@ -3481,23 +3520,28 @@
           'COMPLETE STORY (original language):',
           story,
           '',
-          'STRICT RULES (MUST FOLLOW 100%):',
-          '1. PACING & DENSITY: Maximum 1 to 2 continuous physical actions per clip (both 15s and 10s). Never cram multiple plot turns into Clip 1—spread events chronologically across all ' + plan.totalClips + ' clips so the video model renders physics (water, wind, weight, movement) cleanly. Keep spoken dialogue brief (max 8 to 12 words per clip) in its ORIGINAL LANGUAGE inside single or double quotes, noting the natural accent.',
-          '2. ABSOLUTE PROHIBITIONS (NEVER WRITE ANY OF THESE):',
-          '   - NEVER include meta-instructions, filler, or negative constraints such as: "Enforce zero anatomical or object distortions", "Maintain visual fidelity", "realistic physics", "natural body language", "strict visual consistency with the reference images", "through the very last frame", or "Generate a single ... video".',
-          '   - NEVER include camera-freedom disclaimers like "Leave Google Flow and Omni completely free to choose camera shots..." or "Change camera shots only when...". If a clip has NO user-defined shot from Step 4, simply DO NOT mention the camera at all.',
-          '   - NEVER mention video resolution (e.g. 360p, 720p, 1080p) or aspect ratio (e.g. 16:9, 9:16, horizontal, vertical) inside the prompt paragraph.',
-          '3. PROMPT 1 STRUCTURE (Initial 15s):',
-          '   - Single clean cinematic paragraph in present-tense English.',
-          '   - Start directly with the visual style and environment atmosphere (e.g. "Naturalistic documentary photography style in a colorful Barranquilla street under darkening storm clouds.").',
-          '   - Introduce the main character concisely (age, one key trait, main wardrobe—no long lists of adjectives).',
-          '   - Describe the 1 or 2 opening actions chronologically, integrating brief original-language dialogue with its accent and concrete ambient sound at the end.',
-          '   - If Clip 1 has a user-defined shot from Step 4, weave it naturally into the paragraph and adapt it coherently to motion (e.g. if the subject is walking, write "Tight profile close-up tracking his hand as he walks" rather than "static locked-off camera").',
-          '4. PROMPTS 2 TO ' + plan.totalClips + ' STRUCTURE (Extensions 10s):',
-          '   - Single clean cinematic paragraph in present-tense English.',
-          '   - Clean continuity bridge: Start with a short, non-repetitive continuation phrase focusing on what happens NEXT (e.g. "Immediately continuing the action in the torrential rain,"). Do NOT summarize the whole previous clip and NEVER repeat or paraphrase previous spoken dialogue.',
-          '   - ZERO physical re-description: NEVER re-describe face, age, skin tone, hair, or full wardrobe of characters already in the scene or reference images. Identify them only by a short natural tag (e.g. "the older man in the faded shirt", "the young man in the worn work vest", "the woman in the cloth apron").',
-          '   - Focus on 1 or 2 clear physical actions, brief new original-language dialogue (max 8–12 words) if any, and real ambient sound at the end. Only mention camera framing if Step 4 has a custom shot for that clip.',
+          'PHASE 1 — PACING & CONCRETE ACTIONS:',
+          '- Maximum 1 or 2 concrete, camera-observable physical actions per clip (who does what, where, and with which object). Translate any abstract/poetic idea into simple visible physical action. Never cram multiple plot turns into Clip 1.',
+          '- Brief spoken dialogue only: max 8 to 12 words per clip in its ORIGINAL LANGUAGE and requested accent inside quotes.',
+          '',
+          'PHASE 2 — 6 STRICT RULES FOR WRITING EACH VIDEO PROMPT (ONE SHORT PARAGRAPH IN PRESENT-TENSE ENGLISH, IDEALLY 50 TO 85 WORDS):',
+          '1. ABSOLUTE SIMPLICITY (ZERO TECHNICAL NOISE):',
+          '   - FORBIDDEN meta-instructions, warnings, or negative phrases: NEVER write "Enforce zero anatomical distortions", "Maintain visual fidelity", "realistic physics", "strict visual consistency", "Leave Google Flow and Omni completely free...", "Change camera shots only when...", "through the very last frame", or "Generate a single ... video".',
+          '   - FORBIDDEN technical specs: NEVER write resolution (360p, 720p, 1080p) or aspect ratio (9:16, 16:9, horizontal, vertical) inside the prompt text.',
+          '   - DEFAULT FREE CAMERA: If NO custom shot was added in Step 4 for a clip, DO NOT mention the camera at all. If a custom shot WAS added in Step 4, describe it simply and coherently with movement (e.g. "Tight profile tracking shot of his weathered hand gripping the wooden handle.").',
+          '2. PHYSICAL GROUNDING & GRAVITY (ZERO FLOATING OBJECTS):',
+          '   - Every object that moves, is carried, or is held MUST have explicit physical contact and weight (e.g. "wheels rolling firmly on the wet asphalt", "lifting the heavy metal container with both hands against his chest", "resting inside the cart"). Never leave objects ungrounded.',
+          '3. UNDERSTATED ACTING (ZERO EXAGGERATED GESTURES):',
+          '   - FORBIDDEN melodramatic words: NEVER use "shocked", "terrified", "frantic panic", "desperately", "gasping", or "wide-eyed".',
+          '   - Use subtle, grounded documentary micro-expressions: "understated documentary acting", "subtle furrowed brow", "tense jaw", "quiet exhale", "focused expression".',
+          '4. STRICT DIALOGUE & SILENCE CONTROL:',
+          '   - If a clip has NO spoken dialogue, explicitly include: "No dialogue, characters remain silent with mouths closed, only ambient sound."',
+          '   - If a clip DOES have spoken dialogue, clearly state who speaks (with accent and short quote of max 8–12 words) and clarify that any other characters present listen silently.',
+          '5. CONTAINED SCENE (ZERO INVENTED ELEMENTS):',
+          '   - Clearly define who is in frame and keep the background clean so the model does not invent extra passersby or clutter (e.g. "in an empty Barranquilla street" / "empty street background, only the main characters present").',
+          '6. CLEAN CONTINUITY IN EXTENSIONS (PROMPTS 2+):',
+          '   - Start directly with the next action without repeating sentences or summarizing the previous clip (e.g. "Continuing directly as rain floods the sloped street,"). NEVER repeat previous spoken dialogue.',
+          '   - ZERO long physical re-descriptions of characters who already appeared or come from reference images: identify them simply (e.g. "the older man in the faded shirt", "the young man in the worn vest", "the woman in the cloth apron").',
           '',
           VIDEO_PROMPT_FEWSHOT_EXAMPLES,
           '',
@@ -3509,14 +3553,14 @@
           '      "clipNumber": 1,',
           '      "type": "initial",',
           '      "durationSeconds": 15,',
-          '      "summaryEs": "Resumen breve en español (1 línea) de las 1-2 acciones de este clip",',
+          '      "summaryEs": "Resumen breve en español (1 línea) de las 1-2 acciones físicas de este clip",',
           '      "continuityBridgeEn": "",',
-          '      "narrativeEn": "Complete clean single-paragraph present-tense prompt matching the reference examples above...",',
+          '      "narrativeEn": "One short, simple present-tense English paragraph (50–85 words) strictly following all 6 rules and the examples above...",',
           '      "endingPhysicalActionEn": "Short silent physical state at the end of the clip (zero dialogue)"',
           '    }',
           '  ]',
           '}',
-          'Note for Clips 2..N: put the short continuation opening phrase (e.g. "in the torrential rain" or "as the heavy rain pours down") in "continuityBridgeEn", and write the complete clean continuation paragraph starting with "Immediately continuing the action..." in "narrativeEn".'
+          'Note for Clips 2..N: put the short continuation context (e.g. "as rain floods the sloped street") in "continuityBridgeEn", and write the complete short single-paragraph continuation starting with "Continuing directly..." in "narrativeEn".'
         ].join('\n');
 
         isBusy = true;
@@ -3542,7 +3586,7 @@
           state.b6.mode = 'flow_omni';
           saveState();
           saveToHistory('Video ' + plan.effectiveSeconds + 's (' + state.b5.videoClips.length + ' clips): ' + story.slice(0, 32) + '...');
-          showToast('🎬 ' + state.b5.videoClips.length + ' prompts limpios de video listos (15s + ' + Math.max(0, state.b5.videoClips.length - 1) + '×10s)');
+          showToast('🎬 ' + state.b5.videoClips.length + ' prompts simples de video listos (15s + ' + Math.max(0, state.b5.videoClips.length - 1) + '×10s)');
         }).catch(function (err) {
           reportApiError('No se pudieron generar los prompts de video para Google Flow / Omni', err);
         }).finally(function () {
@@ -3565,11 +3609,11 @@
         var matchingFrag = (state.b1.fragments || [])[clipIdx] || null;
         var customShots = getCustomShotsForClipIndex(clipIdx);
         var customShotsPromptLine = customShots.length > 0
-          ? ('USER-DEFINED SHOT(S) FROM STEP 4 (integrate naturally and use tracking if the subject moves): ' + customShots.map(formatSingleCustomShotEn).join(' ; '))
-          : 'NO CUSTOM SHOT FROM STEP 4: Do NOT mention camera shots, angles, or camera freedom at all.';
+          ? ('STEP 4 CUSTOM SHOT(S) (describe simply and coherently with motion, e.g. tracking shot if moving): ' + customShots.map(formatSingleCustomShotEn).join(' ; '))
+          : 'NO CUSTOM SHOT FROM STEP 4: Do NOT mention the camera at all.';
 
         var prompt = [
-          'You are an expert AI film director writing ultra-clean, direct, present-tense video prompts for Google Flow and Omni.',
+          'You are an expert AI video director writing SIMPLE, DIRECT, PRESENT-TENSE video prompts (50–85 words) for Google Flow and Omni.',
           'Regenerate and improve ONLY Clip #' + (clipIdx + 1) + ' (' + (isInit ? 'Initial Video 15s' : 'Extension 10s') + ') out of ' + clips.length + ' total clips.',
           '',
           'VISUAL STYLE: ' + state.b1.visualStyle + ' (' + styleEn + ') | LOCATION: ' + (state.b1.location || 'Realistic setting') + ' | ACCENT: ' + accentHint,
@@ -3578,21 +3622,24 @@
           '',
           prevClip ? ('PREVIOUS CLIP #' + clipIdx + ' SUMMARY (ES): ' + prevClip.summaryEs + '\nPREVIOUS CLIP FINAL PHYSICAL STATE (NO DIALOGUE): ' + (prevClip.endingPhysicalActionEn || 'N/A')) : 'THIS IS CLIP 1 (OPENING 15 SECONDS).',
           'CURRENT CLIP #' + (clipIdx + 1) + ' SUMMARY (ES): ' + target.summaryEs,
-          matchingFrag && matchingFrag.actionEs ? ('CURRENT STORY BLOCK (ES): ' + matchingFrag.actionEs + (matchingFrag.dialogue ? (' [Dialogue: "' + matchingFrag.dialogue + '"]') : '')) : '',
+          matchingFrag && matchingFrag.actionEs ? ('CURRENT STORY BLOCK (ES): ' + matchingFrag.actionEs + (matchingFrag.dialogue ? (' [Dialogue: "' + matchingFrag.dialogue + '"]') : ' [NO DIALOGUE]')) : '',
           customShotsPromptLine,
           nextClip ? ('NEXT CLIP #' + (clipIdx + 2) + ' SUMMARY (ES): ' + nextClip.summaryEs) : 'THIS IS THE FINAL CLIP ENDING THE STORY.',
           '',
-          'STRICT RULES:',
-          '- Maximum 1 to 2 continuous physical actions, brief original-language dialogue (max 8–12 words) with accent, and real ambient sound at the end.',
-          '- NEVER include meta-instructions ("Enforce zero anatomical...", "Maintain visual fidelity", "realistic physics", "natural body language", "strict visual consistency...", "through the very last frame", "Leave Google Flow and Omni completely free...", "Change camera shots only when..."), and NEVER mention resolution or aspect ratio.',
+          'STRICT RULES (ONE SHORT PARAGRAPH, 50–85 WORDS, PRESENT TENSE):',
+          '- 1 or 2 concrete physical actions only, with explicit physical contact and weight for every object (zero floating objects).',
+          '- Understated documentary acting only ("subtle furrowed brow", "tense jaw", "quiet exhale", "focused expression"). FORBIDDEN: "shocked", "terrified", "frantic panic", "desperately", "gasping", "wide-eyed".',
+          '- Contained scene background (specify empty/clean background and only the characters present so nothing extra is invented).',
+          '- Dialogue control: If NO dialogue, explicitly include "No dialogue, characters remain silent with mouths closed, only ambient sound." If dialogue exists, keep it max 8–12 words in original language/accent and clarify others listen silently.',
+          '- FORBIDDEN meta-instructions ("Enforce zero anatomical...", "Maintain visual fidelity", "realistic physics", "strict visual consistency", "Leave Google Flow and Omni completely free...", "Change camera shots only when...", "through the very last frame"), and NEVER write resolution or aspect ratio.',
           isInit
-            ? '- Clip 1: Start directly with visual style + atmosphere, introduce the main character concisely (age, key feature, main wardrobe), and describe only the 1–2 opening actions.'
-            : '- Extension Clip: Start directly with a short clean bridge ("Immediately continuing the action...") focusing on what happens NEXT. ZERO physical re-description of already-present characters (use only short tags like "the older man in the faded shirt"). NEVER repeat previous dialogue.',
+            ? '- Clip 1: Start directly with visual style + clean setting atmosphere, concise main character intro, and 1–2 grounded opening actions.'
+            : '- Extension Clip: Start directly with "Continuing directly..." focusing on what happens NEXT. ZERO long physical re-description of already-present characters (use only short tags like "the older man in the faded shirt"). NEVER repeat previous dialogue.',
           '',
           VIDEO_PROMPT_FEWSHOT_EXAMPLES,
           '',
           'Return ONLY valid JSON:',
-          '{ "summaryEs": "...", "continuityBridgeEn": "' + (isInit ? '' : 'short physical continuation context without dialogue') + '", "narrativeEn": "clean single-paragraph present-tense prompt...", "endingPhysicalActionEn": "short silent physical state at end of clip" }'
+          '{ "summaryEs": "...", "continuityBridgeEn": "' + (isInit ? '' : 'short physical continuation context without dialogue') + '", "narrativeEn": "one short simple present-tense paragraph (50–85 words)...", "endingPhysicalActionEn": "short silent physical state at end of clip" }'
         ].filter(Boolean).join('\n');
 
         isBusy = true;
