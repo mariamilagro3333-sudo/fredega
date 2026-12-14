@@ -1557,6 +1557,7 @@
             photoRefCount: 'varias',
             photoRefFidelity: 'muy_parecido',
             photoRefNotes: '',
+            multiPerspCount: '6_a_8',
             flowImagePart: 'izquierda',
             flowShotType: SHOT_TYPES[1],
             flowCameraAngle: CAMERA_ANGLES[0],
@@ -2990,6 +2991,36 @@
 
         lines.push('Composición amplia y rica en profundidad de campo para permitir explorar distintas zonas del lugar, acabado cinematográfico de alta resolución, texturas orgánicas reales, sin texto ni marcas de agua.');
         return lines.join('\n');
+      }
+
+      function buildStep2MultiPerspectivesPrompt(locName) {
+        var ratio = getAspectRatioFromPlatform(state.b1.platform);
+        var ratioLabel = ratio === '9:16'
+          ? '9:16 (Vertical)'
+          : ratio === '21:9'
+          ? '21:9 (Panorámico)'
+          : ratio === '4:5'
+          ? '4:5 (Vertical 4:5)'
+          : '16:9 (Horizontal)';
+        var countChoice = state.b2.multiPerspCount || '6_a_8';
+        var countText = countChoice === '6'
+          ? '6 imágenes'
+          : countChoice === '8'
+          ? '8 imágenes'
+          : '6 u 8 imágenes';
+
+        return [
+          'Primero analiza detalladamente la imagen adjunta o de referencia de este escenario (' + locName + ') y, teniendo en cuenta todos los elementos que están, la escena completa, la iluminación (' + state.b2.lighting + ') y el estilo visual (' + state.b1.visualStyle + '), crea varias perspectivas o ángulos coherentes de exactamente ese mismo escenario (sin añadir personajes):',
+          '- La parte de atrás',
+          '- En frente',
+          '- El otro lado',
+          '- Perfil derecho',
+          '- Perfil izquierdo',
+          '- Una vista general',
+          '- Un plano bastante general vista dron',
+          '',
+          'Genera ' + countText + ' en la relación de aspecto de la historia: ' + ratioLabel + ' (' + state.b1.platform + '). Mantén exactamente la misma arquitectura, objetos, iluminación, resolución y estilo visual de la imagen de referencia, sin texto ni marcas de agua.'
+        ].join('\n');
       }
 
       function buildStep2PhotoBasedPrompt(locName) {
@@ -4602,8 +4633,11 @@
         }).join('');
 
         var promptVertical = buildStep2SingleVerticalPrompt(activeLoc);
+        var promptMultiPersp = buildStep2MultiPerspectivesPrompt(activeLoc);
         var promptPhotoRef = buildStep2PhotoBasedPrompt(activeLoc);
         var promptGoogleFlow = buildStep2GoogleFlowPrompt(activeLoc);
+        var multiPerspCount = state.b2.multiPerspCount || '6_a_8';
+        var storyAspectRatio = getAspectRatioFromPlatform(state.b1.platform);
         var photoRefOpen = Boolean(state.b2.photoRefEnabled);
         var photoCount = state.b2.photoRefCount === 'una' ? 'una' : 'varias';
         var photoFidelity = state.b2.photoRefFidelity === 'exactamente_igual' ? 'exactamente_igual' : 'muy_parecido';
@@ -4624,11 +4658,28 @@
           '</div>' +
 
           '<div class="question-box">' +
-            '<div class="panel-title">🖼️ Prompt del escenario · Una sola imagen en formato vertical (9:16)</div>' +
+            '<div class="panel-title">🖼️ 1. Prompt del escenario · Una sola imagen en formato vertical (9:16)</div>' +
             '<p class="panel-sub">Genera una única imagen vertical de un solo fragmento teniendo en cuenta el escenario y las referencias ambientales de tu historia.</p>' +
             '<div class="prompt-output-box" id="b2VerticalPromptBox">' + escapeHtml(promptVertical) + '</div>' +
             '<div class="btn-row" style="margin-top:12px;">' +
               '<button type="button" class="btn-primary" id="btnCopyB2Vertical">📋 Copiar prompt de escenario vertical</button>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="question-box" style="border-color:rgba(16,185,129,0.35);">' +
+            '<div class="panel-title">🌐 2. Prompt de múltiples perspectivas del escenario · Nano Banana 3 en Google Flow</div>' +
+            '<p class="panel-sub">Adjunta tu imagen de referencia en <strong>Nano Banana 3 en Google Flow</strong> para generar automáticamente todas las perspectivas y ángulos del escenario (atrás, frente, otro lado, perfiles, vista general y vista dron) en la relación de aspecto de tu historia (<strong>' + escapeHtml(storyAspectRatio) + '</strong>).</p>' +
+            '<div class="field-group" style="margin-bottom:10px;">' +
+              '<label class="field-label">Cantidad de imágenes a generar</label>' +
+              '<div class="choice-grid">' +
+                '<button type="button" class="choice-chip ' + (multiPerspCount === '6_a_8' ? 'selected' : '') + '" data-b2-multi-count="6_a_8">🎞️ 6 u 8 imágenes</button>' +
+                '<button type="button" class="choice-chip ' + (multiPerspCount === '6' ? 'selected' : '') + '" data-b2-multi-count="6">6️⃣ 6 imágenes</button>' +
+                '<button type="button" class="choice-chip ' + (multiPerspCount === '8' ? 'selected' : '') + '" data-b2-multi-count="8">8️⃣ 8 imágenes</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="prompt-output-box" id="b2MultiPerspPromptBox">' + escapeHtml(promptMultiPersp) + '</div>' +
+            '<div class="btn-row" style="margin-top:12px;">' +
+              '<button type="button" class="btn-emerald" id="btnCopyB2MultiPersp">📋 Copiar prompt de perspectivas (Nano Banana 3 · Google Flow)</button>' +
             '</div>' +
           '</div>' +
 
@@ -4822,6 +4873,21 @@
         if (copyVert) {
           copyVert.addEventListener('click', function () {
             copyTextToClipboard(buildStep2SingleVerticalPrompt(activeLoc), 'Escenario vertical (' + activeLoc + ')');
+          });
+        }
+
+        Array.prototype.forEach.call(root.querySelectorAll('[data-b2-multi-count]'), function (btn) {
+          btn.addEventListener('click', function () {
+            state.b2.multiPerspCount = btn.getAttribute('data-b2-multi-count') || '6_a_8';
+            saveState();
+            renderApp();
+          });
+        });
+
+        var copyMultiPersp = document.getElementById('btnCopyB2MultiPersp');
+        if (copyMultiPersp) {
+          copyMultiPersp.addEventListener('click', function () {
+            copyTextToClipboard(buildStep2MultiPerspectivesPrompt(activeLoc), 'Múltiples perspectivas Nano Banana 3 (' + activeLoc + ')');
           });
         }
 
