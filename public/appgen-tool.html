@@ -3438,9 +3438,18 @@
         return inferDefaultAccentEn(state.b1.location);
       }
 
-      function stripForbiddenMetaNoise(rawText) {
+      function stripForbiddenMetaNoise(rawText, opts) {
         var text = String(rawText || '').trim();
         if (!text) return '';
+
+        var preservedResHeader = '';
+        if (opts && opts.preserveInitialResolutionHeader) {
+          var headerMatch = text.match(/^(Generate\s+a\s+video\s+at\s+[A-Za-z0-9.]+\s+resolution)\b/i);
+          if (headerMatch) {
+            preservedResHeader = headerMatch[1];
+            text = text.slice(headerMatch[0].length).trim();
+          }
+        }
 
         // Remove accidental clip/prompt headers
         text = text.replace(/^(prompt\s*\d+[^:\n]*:|clip\s*\d+[^:\n]*:|part\s*\d+[^:\n]*:|extension\s*\d*[^:\n]*:)\s*/i, '');
@@ -3483,6 +3492,16 @@
         text = text.replace(/,\s*,+/g, ',');
         text = text.replace(/\.\s*\.+/g, '.');
         text = text.replace(/\s+/g, ' ').trim();
+
+        if (preservedResHeader) {
+          if (!text) {
+            text = preservedResHeader + '.';
+          } else if (/^[,.;:!?]/.test(text)) {
+            text = preservedResHeader + text;
+          } else {
+            text = preservedResHeader + ' ' + text;
+          }
+        }
         return text;
       }
 
@@ -3603,8 +3622,8 @@
         return 'Continuing directly as ' + text.charAt(0).toLowerCase() + text.slice(1);
       }
 
-      function sanitizeInitialNarrative(rawNarrative, clipIdx) {
-        var text = normalizeDialogueQuotePunctuation(stripForbiddenMetaNoise(rawNarrative));
+      function sanitizeInitialNarrative(rawNarrative, clipIdx, opts) {
+        var text = normalizeDialogueQuotePunctuation(stripForbiddenMetaNoise(rawNarrative, opts));
         if (text && !/[.!?]["”']?$/.test(text)) {
           text += '.';
         }
@@ -3655,7 +3674,9 @@
         var customShots = getCustomShotsForClipIndex(idx);
 
         if (idx === 0) {
-          var narrative1 = sanitizeInitialNarrative(clip.narrativeEn, 0);
+          var narrative1 = sanitizeInitialNarrative(clip.narrativeEn, 0, {
+            preserveInitialResolutionHeader: Boolean(state.b5.sequencePolished)
+          });
 
           return {
             isInitial: true,
@@ -3886,6 +3907,105 @@
         });
       }
 
+      function insertSentenceBeforeAmbientClosing(rawText, sentenceToInsert, ambientSoundClosingEn) {
+        var text = String(rawText || '').trim();
+        var addition = String(sentenceToInsert || '').trim();
+        if (!addition) return text;
+        if (!/[.!?]$/.test(addition)) addition += '.';
+        if (!text) return addition;
+
+        var amb = String(ambientSoundClosingEn || '').trim();
+        if (amb) {
+          var ambNoDot = amb.replace(/[.!?]+$/, '');
+          var lowerText = text.toLowerCase();
+          var lowerAmb = ambNoDot.toLowerCase();
+          var pos = lowerText.lastIndexOf(lowerAmb);
+          if (pos > 0) {
+            var before = text.slice(0, pos).trim();
+            var after = text.slice(pos).trim();
+            if (before && !/[.!?]["”']?$/.test(before)) before += '.';
+            return (before ? (before + ' ') : '') + addition + ' ' + after;
+          }
+        }
+
+        var ambTailMatch = text.match(/^(.*?[.!?]["”']?)\s+((?:Steady|Sound|Loud|Quiet|Soft|Natural|Ambient|Distant|Faint|Heavy|Gentle|Constant|Rhythmic)\b[^.!?]*[.!?]?)\s*$/);
+        if (ambTailMatch) {
+          return ambTailMatch[1].trim() + ' ' + addition + ' ' + ambTailMatch[2].trim();
+        }
+
+        if (!/[.!?]["”']?$/.test(text)) text += '.';
+        return text + ' ' + addition;
+      }
+
+      function enforcePolishedPromptRequirements(rawNarrative, idx, opts) {
+        var text = String(rawNarrative || '').trim();
+        if (!text) return '';
+
+        var resolution = String((opts && opts.resolution) || '1080p').trim() || '1080p';
+        var hasCustomShots = Boolean(opts && opts.hasCustomShots);
+        var ambientClosing = String((opts && opts.ambientSoundClosingEn) || '').trim();
+
+        if (idx === 0) {
+          // 1. Prompt 1 MUST begin with "Generate a video at [resolution] resolution..." without duration in seconds
+          if (/^Generate\s+(?:a\s+)?(?:single\s+)?(?:\d+\s*-?\s*seconds?\s+)?video\s+at\s+[^\s,.;]+\s+resolution\b/i.test(text)) {
+            text = text.replace(
+              /^Generate\s+(?:a\s+)?(?:single\s+)?(?:\d+\s*-?\s*seconds?\s+)?video\s+at\s+[^\s,.;]+\s+resolution\b/i,
+              'Generate a video at ' + resolution + ' resolution'
+            );
+          } else if (/^Generate\s+(?:a\s+)?(?:single\s+)?(?:\d+\s*-?\s*seconds?\s+)?video\b/i.test(text)) {
+            text = text.replace(
+              /^Generate\s+(?:a\s+)?(?:single\s+)?(?:\d+\s*-?\s*seconds?\s+)?video\b/i,
+              'Generate a video at ' + resolution + ' resolution'
+            );
+          } else if (/^(?:in|with|under|from|during|inside|outside|on|at)\b/i.test(text)) {
+            text = 'Generate a video at ' + resolution + ' resolution ' + text.charAt(0).toLowerCase() + text.slice(1);
+          } else if (/^(?:Naturalistic|Cinematic|Realistic|Documentary|35mm|Photorealistic|Pixar|Disney|Anime|Neo-noir|Film|Hand-drawn|Dramatic|Warm|Cold|Dark|Muted|Vibrant)\b[^,.]*\bstyle\b/i.test(text)) {
+            text = 'Generate a video at ' + resolution + ' resolution in a ' + text.charAt(0).toLowerCase() + text.slice(1);
+          } else {
+            text = 'Generate a video at ' + resolution + ' resolution. ' + text;
+          }
+          text = text.replace(/\b(?:a\s+)?(?:15|10)\s*-?\s*seconds?\s+(video|clip)\b/gi, 'a $1');
+        } else {
+          // Extensions (Prompts 2..N) MUST NOT carry the "Generate a video at ... resolution" header
+          text = text.replace(/^Generate\s+a\s+(?:single\s+)?(?:\d+\s*-?\s*seconds?\s+)?video(?:\s+at\s+[^\s,.;]+\s+resolution)?[,.:;\s-]*/i, '').trim();
+        }
+
+        // 2. Camera shot change control when Step 4 has NO custom shots for this block
+        if (!hasCustomShots) {
+          if (idx === 0) {
+            var hasTwoShots = /\b(?:two\s+(?:distinct\s+)?camera\s+shots?|two\s+(?:distinct\s+)?(?:camera\s+)?angles?|two\s+(?:distinct\s+)?shots?|across\s+two\s+shots?|(?:wide|medium)\s+shot[\s\S]{0,80}(?:shifts?|cuts?|moves?|transitions?)\s+to\s+a\s+(?:closer|tighter|close-up|medium))\b/i.test(text);
+            if (!hasTwoShots) {
+              text = insertSentenceBeforeAmbientClosing(
+                text,
+                'Show the scene across two distinct camera shots.',
+                ambientClosing
+              );
+            }
+          } else {
+            var hasSingleChange = /\b(?:single\s+camera\s+(?:angle|shot)\s+change|one\s+camera\s+(?:angle|shot)\s+change|at\s+most\s+one\s+camera\s+(?:angle|shot)\s+change|single\s+(?:subtle\s+)?camera\s+(?:angle|shot)\s+shift|one\s+(?:subtle\s+)?camera\s+(?:angle|shot)\s+shift)\b/i.test(text);
+            if (!hasSingleChange) {
+              text = insertSentenceBeforeAmbientClosing(
+                text,
+                'Use a single camera angle change, keeping the framing steady.',
+                ambientClosing
+              );
+            }
+          }
+        }
+
+        // 3. Explicit instruction against exaggerated gestures and facial expressions on EVERY polished clip
+        var hasRestrainedRule = /\b(?:no\s+exaggerated\s+(?:gestures?|expressions?|facial\s+expressions?|movements?)|without\s+exaggerated\s+(?:gestures?|expressions?|facial\s+expressions?|movements?)|avoiding\s+exaggerated\s+(?:gestures?|expressions?|movements?))\b/i.test(text);
+        if (!hasRestrainedRule) {
+          text = insertSentenceBeforeAmbientClosing(
+            text,
+            'Characters keep natural, restrained facial expressions and no exaggerated gestures.',
+            ambientClosing
+          );
+        }
+
+        return text.replace(/\s+/g, ' ').trim();
+      }
+
       function handlePolishFlowOmniVideoPrompts() {
         var clips = state.b5.videoClips || [];
         var story = (state.b1.storyEs || '').trim();
@@ -3895,6 +4015,7 @@
         }
         if (isBusy) return;
 
+        var currentResolution = (state.b5.resolution || state.b1.resolution || '1080p').trim() || '1080p';
         var styleEn = mapStyleToEn(state.b1.visualStyle);
         var actingStyleEn = getActingStylePhraseEn(state.b1.visualStyle);
         var accentHint = getEffectiveAccentEn();
@@ -3909,8 +4030,10 @@
           var sec = buildFlowOmniClipSections(c, idx);
           var customShots = getCustomShotsForClipIndex(idx);
           var shotLine = customShots.length > 0
-            ? ('\n  STEP 4 CUSTOM SHOT(S): ' + customShots.map(formatSingleCustomShotEn).join(' ; '))
-            : '\n  STEP 4 CUSTOM SHOT(S): NONE (do NOT mention camera at all)';
+            ? ('\n  STEP 4 CUSTOM SHOT(S) (RESPECT THIS CUSTOM SHOT — DO NOT OVERRIDE WITH DEFAULT SHOT COUNT): ' + customShots.map(formatSingleCustomShotEn).join(' ; '))
+            : (idx === 0
+                ? '\n  STEP 4 CUSTOM SHOT(S): NONE -> REQUIRED 15s CAMERA RULE: Naturally show the scene across two distinct camera shots (e.g. "Show the scene across two distinct camera shots", such as a wide/medium establishing framing shifting to a closer shot for the key action or dialogue).'
+                : '\n  STEP 4 CUSTOM SHOT(S): NONE -> REQUIRED 10s CAMERA RULE: Naturally indicate at most a single camera angle change (e.g. "Use a single camera angle change") while keeping the framing steady with no abrupt cuts.');
           var frag = (state.b1.fragments || [])[idx] || null;
           var locLine = frag && frag.locationName ? (' | SPACE: ' + frag.locationName) : '';
           return (
@@ -3922,9 +4045,10 @@
 
         var prompt = [
           'You are a senior AI Video Prompt Auditor & Continuity Editor for Google Flow and Omni.',
-          'Review and POLISH the entire current sequence of video prompts below against the original story, fixing EVERY physical, spatial, dialogue, punctuation, lighting, audio, and reference-sheet flaw while keeping each prompt as ONE simple, direct, present-tense English paragraph (50–85 words).',
+          'Review and POLISH the entire current sequence of video prompts below against the original story, fixing EVERY physical, spatial, dialogue, punctuation, lighting, audio, and reference-sheet flaw while keeping each prompt as ONE simple, direct, present-tense English paragraph (60–100 words).',
           '',
           'PROJECT CONTEXT:',
+          '- Selected Video Resolution (ONLY for Prompt 1 opening header): ' + currentResolution,
           '- Visual Style: ' + state.b1.visualStyle + ' (' + styleEn + ')',
           '- Restrained Acting Style: "' + actingStyleEn + '"',
           '- Location / Setting: ' + (state.b1.location || 'Realistic setting'),
@@ -3941,7 +4065,7 @@
           'CURRENT VIDEO PROMPT SEQUENCE TO AUDIT & POLISH (' + clips.length + ' clips):',
           currentSequenceBlock,
           '',
-          '6 MANDATORY AUDITING & POLISHING RULES (APPLY STRICTLY TO EVERY CLIP):',
+          '9 MANDATORY AUDITING & POLISHING RULES (APPLY STRICTLY TO EVERY CLIP):',
           '1. ABSOLUTE RESPECT FOR ORIGINAL DIALOGUE TEXT (ZERO PARAPHRASING OR DELETION):',
           '   - It is STRICTLY FORBIDDEN to alter, summarize, paraphrase, or delete ANY words from the original dialogues in the story.',
           '   - If a spoken dialogue is too long (more than 10–12 words) to fit comfortably in a single 10s or 15s clip without speeding up the voice, SPLIT THAT EXACT DIALOGUE NATURALLY across that clip and the following 10s extension (you MAY insert an extra 10s extension clip in "clips" if needed so 100% of the original words are spoken calmly at natural speed).',
@@ -3958,10 +4082,18 @@
           '   - Ensure coherent, contradiction-free lighting across all consecutive cuts.',
           '   - Fix ALL dialogue quote punctuation: NEVER put commas or periods inside closing quotes when the sentence continues (`\'Todo bien, maestro, ya pasó\' while...`), and place the final period OUTSIDE closing quotes right before the ambient sound sentence (`...accent, \'¡Ayuda, por favor, se me va!\'. Sound of rushing water...`).',
           '   - Close every clip with concrete ambient audio naming BOTH sound source AND surface/action, and keep the EXACT SAME ambient sound closing sentence verbatim across consecutive clips in the same physical space.',
-          '6. RESTRAINED ACTING, NAMED LISTENERS & ZERO TECHNICAL NOISE:',
-          '   - Ensure every emotional reaction uses restrained micro-expressions paired with "' + actingStyleEn + '" with ZERO melodramatic adjectives ("shocked", "terrified", "frantic panic", "desperately", "gasping", "wide-eyed").',
+          '6. NAMED LISTENERS & ZERO FORBIDDEN META-NOISE:',
           '   - NEVER use generic pronouns or labels like "as they listen silently" or "characters remain silent" — explicitly name every listener or silent participant (e.g. "while Don Aurelio and the woman listen silently", "no dialogue, Don Aurelio, the young man, and the woman remain silent with mouths closed").',
-          '   - Remove any meta-instructions, resolution (720p/1080p), aspect ratio (9:16/16:9), or unrequested camera mentions (keep camera ONLY where Step 4 custom shots exist).',
+          '   - Remove any forbidden meta-instructions ("Enforce zero anatomical distortions", "Maintain visual fidelity", "strict visual consistency", "through the very last frame") and NEVER write aspect ratios (9:16, 16:9) or clip durations in seconds ("15 seconds", "10 seconds").',
+          '7. MANDATORY GENERATION & RESOLUTION OPENING HEADER IN PROMPT 1 ONLY:',
+          '   - Prompt 1 (Initial, clipNumber 1) MUST ALWAYS start directly by commanding video generation at the selected resolution: "Generate a video at ' + currentResolution + ' resolution ..." (for example: "Generate a video at ' + currentResolution + ' resolution in a ' + styleEn + ' style..."), WITHOUT mentioning duration in seconds.',
+          '   - Prompts 2..N (Extensions) MUST NEVER include that generation or resolution header; every extension MUST begin directly with the physical continuity phrase ("Continuing directly...").',
+          '8. MANDATORY CAMERA SHOT CHANGE CONTROL BY CLIP DURATION (UNLESS A STEP 4 CUSTOM SHOT EXISTS):',
+          '   - In Prompt 1 (15s), if NO Step 4 custom shot is listed for Clip 1, naturally indicate that the scene is shown across two distinct camera shots (e.g. "Show the scene across two distinct camera shots" or describing an initial wide/medium framing shifting to a closer shot for the key action or dialogue).',
+          '   - In ALL Extensions (10s, Prompts 2..N, including any newly added 10s extension), if NO Step 4 custom shot is listed for that clip, naturally indicate at most one single camera angle change (e.g. "Use a single camera angle change") while keeping the framing steady without abrupt cuts.',
+          '   - Whenever a clip DOES have a Step 4 custom shot listed above, RESPECT that custom shot instead of applying the default shot-change rule.',
+          '9. MANDATORY EXPLICIT INSTRUCTION AGAINST EXAGGERATED GESTURES & EXPRESSIONS (ALL CLIPS):',
+          '   - In EVERY polished clip (BOTH Prompt 1 AND every Extension 2..N), explicitly and naturally include the direction that characters keep contained, natural facial and body expressions without exaggerating (e.g. "with natural, restrained facial expressions and no exaggerated gestures"), paired with "' + actingStyleEn + '" and ZERO melodramatic adjectives ("shocked", "terrified", "frantic panic", "desperately", "gasping", "wide-eyed").',
           '',
           VIDEO_PROMPT_FEWSHOT_EXAMPLES,
           '',
@@ -3978,12 +4110,12 @@
           '      "summaryEs": "Resumen breve en español (1 línea) de este clip pulido",',
           '      "continuityBridgeEn": "",',
           '      "ambientSoundClosingEn": "Exact concrete ambient sound closing sentence used at the end of this clip",',
-          '      "narrativeEn": "Polished single present-tense English paragraph (50–85 words) ending with ambientSoundClosingEn...",',
+          '      "narrativeEn": "Polished single present-tense English paragraph (60–100 words) starting with \'Generate a video at ' + currentResolution + ' resolution...\' for Clip 1 (or \'Continuing directly...\' for Clips 2..N), integrating the camera shot rule, restrained expressions with no exaggerated gestures, and ending with ambientSoundClosingEn...",',
           '      "endingPhysicalActionEn": "Short silent physical state and spatial anchor at the end of the clip"',
           '    }',
           '  ]',
           '}',
-          'Note: Clip 1 is always 15s ("type": "initial") and Clips 2..N are always 10s ("type": "extension", starting with "Continuing directly..."). Max 12 clips total.'
+          'Note: Clip 1 is always 15s ("type": "initial", starting with "Generate a video at ' + currentResolution + ' resolution...") and Clips 2..N are always 10s ("type": "extension", starting directly with "Continuing directly..." with NO resolution header). Max 12 clips total.'
         ].filter(Boolean).join('\n');
 
         isBusy = true;
@@ -4006,11 +4138,18 @@
 
           var polishedRaw = parsed.clips.slice(0, 12);
           state.b5.videoClips = polishedRaw.map(function (c, idx) {
+            var customShots = getCustomShotsForClipIndex(idx);
+            var ambientClosing = String((c && c.ambientSoundClosingEn) || '').trim();
+            var enforcedNarrative = enforcePolishedPromptRequirements(c.narrativeEn || '', idx, {
+              resolution: currentResolution,
+              hasCustomShots: customShots.length > 0,
+              ambientSoundClosingEn: ambientClosing
+            });
             var norm = normalizeVideoClip({
               summaryEs: c.summaryEs || (clips[idx] && clips[idx].summaryEs) || '',
               continuityBridgeEn: idx === 0 ? '' : (c.continuityBridgeEn || ''),
-              narrativeEn: c.narrativeEn || '',
-              ambientSoundClosingEn: c.ambientSoundClosingEn || '',
+              narrativeEn: enforcedNarrative,
+              ambientSoundClosingEn: ambientClosing,
               endingPhysicalActionEn: c.endingPhysicalActionEn || '',
               customPromptOverride: ''
             }, idx);
