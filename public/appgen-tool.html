@@ -1526,6 +1526,7 @@
       // ESTADO GLOBAL Y MEMORIA DE SCROLL POR BLOQUE
       // =====================================================================
       var isBusy = false;
+      var busyAction = '';
       var scrollPositions = {};
 
       function createDefaultState() {
@@ -1552,12 +1553,16 @@
           },
           b2: {
             lighting: LIGHTING_OPTIONS[0],
+            customLocation: '',
+            customSceneDetail: '',
             selectedLocationIdx: 0,
             photoRefEnabled: false,
             photoRefCount: 'varias',
             photoRefFidelity: 'muy_parecido',
             photoRefNotes: '',
             multiPerspCount: '6_a_8',
+            multiPerspSelectedViews: ['Perfil', 'Plano general', 'Toma de dron'],
+            multiPerspCustomView: '',
             flowImagePart: 'izquierda',
             flowShotType: SHOT_TYPES[1],
             flowCameraAngle: CAMERA_ANGLES[0],
@@ -1572,6 +1577,7 @@
             draftShotType: SHOT_TYPES[4],
             draftCameraAngle: CAMERA_ANGLES[0],
             draftCameraMovement: CAMERA_MOVEMENTS[0],
+            draftCustomShotEs: '',
             draftMomentEs: ''
           },
           b5: {
@@ -1586,7 +1592,9 @@
             characterWardrobeAnchors: [],
             videoClips: [],
             editingClipIdx: -1,
-            storyChangedSinceGen: false
+            storyChangedSinceGen: false,
+            sequencePolished: false,
+            polishedClipDelta: 0
           },
           b6: {
             selectedFragIdx: 0,
@@ -1668,8 +1676,9 @@
 
       function normalizeCustomShot(s, sIdx) {
         var shot = (s && s.shotType) || 'Plano Medio';
+        var customShotText = String((s && s.customShotTextEs) || '').trim();
         var isTight = isTightShotType(shot);
-        var camMove = isTight
+        var camMove = (isTight && !customShotText)
           ? 'Toma fija (sin movimiento)'
           : ((s && s.cameraMovement) || 'Toma fija (sin movimiento)');
         return {
@@ -1677,6 +1686,7 @@
           shotType: shot,
           cameraAngle: (s && s.cameraAngle) || 'Nivel de los ojos',
           cameraMovement: camMove,
+          customShotTextEs: customShotText,
           momentEs: String((s && s.momentEs) || '').trim(),
           firstFrameDescEs: String((s && s.firstFrameDescEs) || '').trim()
         };
@@ -1749,11 +1759,32 @@
           } else {
             merged.b5.videoClips = merged.b5.videoClips.map(normalizeVideoClip);
           }
+          if (typeof merged.b2.customLocation !== 'string') {
+            merged.b2.customLocation = '';
+          }
+          if (typeof merged.b2.customSceneDetail !== 'string') {
+            merged.b2.customSceneDetail = '';
+          }
+          if (!Array.isArray(merged.b2.multiPerspSelectedViews) || !merged.b2.multiPerspSelectedViews.length) {
+            merged.b2.multiPerspSelectedViews = ['Perfil', 'Plano general', 'Toma de dron'];
+          }
+          if (typeof merged.b2.multiPerspCustomView !== 'string') {
+            merged.b2.multiPerspCustomView = '';
+          }
+          if (typeof merged.b4.draftCustomShotEs !== 'string') {
+            merged.b4.draftCustomShotEs = '';
+          }
           if (typeof merged.b5.consistentLightingEn !== 'string') {
             merged.b5.consistentLightingEn = '';
           }
           if (!Array.isArray(merged.b5.characterWardrobeAnchors)) {
             merged.b5.characterWardrobeAnchors = [];
+          }
+          if (typeof merged.b5.sequencePolished !== 'boolean') {
+            merged.b5.sequencePolished = false;
+          }
+          if (typeof merged.b5.polishedClipDelta !== 'number') {
+            merged.b5.polishedClipDelta = 0;
           }
           return merged;
         } catch (e) {
@@ -2097,6 +2128,9 @@
           'Plataforma y formato: ' + state.b1.platform,
           'Duración estimada: ' + state.b1.duration + ' (' + plan.effectiveSeconds + 's efectivos · ' + plan.totalClips + ' clips)',
           'Ubicación / País / Ciudad / Mundo: ' + (state.b1.location || 'Escenario realista'),
+          (state.b2.customSceneDetail && state.b2.customSceneDetail.trim())
+            ? ('Detalle o escenario personalizado prioritario (Paso 2): ' + state.b2.customSceneDetail.trim())
+            : '',
           'Estilo visual: ' + state.b1.visualStyle,
           'Idea o premisa base: ' + (state.b1.idea.trim() || 'Una escena dramática y visualmente memorable en ' + state.b1.location),
           'REGLAS DE DISEÑO NARRATIVO PARA GENERACIÓN DE VIDEO (OBLIGATORIAS AL CREAR LA HISTORIA):',
@@ -2109,7 +2143,7 @@
           '7. Diálogos cortos y oyentes claros: Mantén cada intervención hablada en un MÁXIMO ESTRICTO de 8 a 12 palabras entre comillas en español, dejando claro quién habla y quiénes escuchan en silencio.',
           '8. Sonido ambiental concreto y continuo: Incluye referencias sutiles a sonidos reales ligados a superficies concretas del lugar (lluvia sobre techo de zinc, agua corriendo por el asfalto, viento, pasos) coherentes mientras la escena permanezca en el mismo espacio.',
           '9. Formato limpio: Devuelve ÚNICAMENTE la historia narrativa en español (sin encabezados técnicos, sin planos de cámara, sin listas ni notas).'
-        ].join('\n');
+        ].filter(Boolean).join('\n');
 
         callGemini(prompt, false).then(function (storyText) {
           state.b1.storyEs = storyText.trim();
@@ -2122,6 +2156,8 @@
           state.b5.consistentLightingEn = '';
           state.b5.characterWardrobeAnchors = [];
           state.b5.storyChangedSinceGen = false;
+          state.b5.sequencePolished = false;
+          state.b5.polishedClipDelta = 0;
           saveState();
           saveToHistory('Historia: ' + state.b1.storyEs.slice(0, 42) + '...');
           showToast('📖 Historia generada · Dividiendo en bloques (15s + 10s)...');
@@ -2159,7 +2195,7 @@
           'El usuario quiere modificar ÚNICAMENTE lo siguiente de la historia, conservando el resto de la trama, tono, personajes y estructura lo más fiel posible:',
           changeReq,
           '',
-          'Contexto del proyecto: Objetivo: ' + state.b1.objective + ' | Plataforma: ' + state.b1.platform + ' | Duración: ' + state.b1.duration + ' (' + plan.totalClips + ' clips: 15s + ampliaciones 10s) | Ubicación: ' + (state.b1.location || 'Escenario realista') + ' | Estilo visual: ' + state.b1.visualStyle + '.',
+          'Contexto del proyecto: Objetivo: ' + state.b1.objective + ' | Plataforma: ' + state.b1.platform + ' | Duración: ' + state.b1.duration + ' (' + plan.totalClips + ' clips: 15s + ampliaciones 10s) | Ubicación: ' + (state.b1.location || 'Escenario realista') + ((state.b2.customSceneDetail && state.b2.customSceneDetail.trim()) ? (' | Escenario personalizado: ' + state.b2.customSceneDetail.trim()) : '') + ' | Estilo visual: ' + state.b1.visualStyle + '.',
           'Reglas obligatorias al reescribir: Devuelve la historia completa ya modificada en español cumpliendo las reglas de generación de video (acciones físicas concretas con contacto real y materiales exactos de cada objeto, coherencia de luz/clima, elenco contenido con nombres claros, ritmo pausado de 1–2 acciones por bloque, trayectorias completas al entrar o rescatar, extracción/guardado reversible paso a paso, actuación contenida y diálogos de MÁXIMO 8 a 12 palabras entre comillas). Sin encabezados, planos de cámara, explicaciones ni listas.'
         ].join('\n');
 
@@ -2169,6 +2205,7 @@
           state.b1.englishSynced = false;
           if (state.b5.videoClips.length > 0) {
             state.b5.storyChangedSinceGen = true;
+            state.b5.sequencePolished = false;
           }
           saveState();
           saveToHistory('Historia modificada: ' + state.b1.storyEs.slice(0, 38) + '...');
@@ -2201,6 +2238,9 @@
           'Plataforma y formato: ' + state.b1.platform,
           'Duración estimada: ' + state.b1.duration + ' (' + plan.effectiveSeconds + 's efectivos)',
           'Ubicación / País / Ciudad / Mundo: ' + (state.b1.location || 'Escenario realista'),
+          (state.b2.customSceneDetail && state.b2.customSceneDetail.trim())
+            ? ('Detalle o escenario personalizado prioritario (Paso 2): ' + state.b2.customSceneDetail.trim())
+            : '',
           'Estilo visual: ' + state.b1.visualStyle,
           'Idea o premisa base: ' + ((customIdea || state.b1.idea || '').trim() || 'Una historia original, diferente y visualmente memorable en ' + state.b1.location),
           prevStory ? 'IMPORTANTE: Descarta por completo la trama, personajes y enfoque de la historia anterior y crea una propuesta totalmente distinta. Historia anterior a evitar:\n' + prevStory.slice(0, 800) : '',
@@ -2218,6 +2258,8 @@
           state.b5.consistentLightingEn = '';
           state.b5.characterWardrobeAnchors = [];
           state.b5.storyChangedSinceGen = false;
+          state.b5.sequencePolished = false;
+          state.b5.polishedClipDelta = 0;
           saveState();
           saveToHistory('Nueva historia: ' + state.b1.storyEs.slice(0, 40) + '...');
           showToast('🎲 Nueva historia generada · Dividiendo en bloques (15s + 10s)...');
@@ -3021,12 +3063,18 @@
 
       function buildStep2SingleVerticalPrompt(locName) {
         var storyRef = getStoryContextForLocation(locName);
+        var customScene = (state.b2.customSceneDetail || '').trim();
         var lines = [
           'Genera UNA SOLA imagen completa y continua del escenario en formato VERTICAL (9:16), de un solo fragmento (NO dividida en paneles ni en varias vistas), sin personajes ni personas, mostrando únicamente el entorno arquitectónico, ambiental y los elementos del lugar.',
-          'Escenario / Locación principal: ' + locName + ' (' + (state.b1.location || 'escenario realista') + ').',
-          'Estilo visual: ' + state.b1.visualStyle + '.',
-          'Iluminación y atmósfera: ' + state.b2.lighting + '.'
+          'Escenario / Locación principal: ' + locName + ' (' + (state.b1.location || 'escenario realista') + ').'
         ];
+
+        if (customScene) {
+          lines.push('Detalle o escenario personalizado prioritario del usuario (reflejar con máxima fidelidad): ' + customScene + '.');
+        }
+
+        lines.push('Estilo visual: ' + state.b1.visualStyle + '.');
+        lines.push('Iluminación y atmósfera: ' + state.b2.lighting + '.');
 
         if (storyRef) {
           lines.push('Referencias y detalles ambientales de la historia a reflejar fielmente en este escenario (sin incluir personajes): ' + storyRef);
@@ -3035,6 +3083,12 @@
         lines.push('Composición amplia y rica en profundidad de campo para permitir explorar distintas zonas del lugar, acabado cinematográfico de alta resolución, texturas orgánicas reales, sin texto ni marcas de agua.');
         return lines.join('\n');
       }
+
+      var STEP2_COMPACT_PERSPECTIVES = [
+        { id: 'Perfil', label: '👤 Perfil', promptLine: '- Vista de perfil lateral del escenario' },
+        { id: 'Plano general', label: '🏞️ Plano general', promptLine: '- Plano general amplio del escenario' },
+        { id: 'Toma de dron', label: '🚁 Toma de dron', promptLine: '- Toma aérea vista dron (plano bastante general)' }
+      ];
 
       function buildStep2MultiPerspectivesPrompt(locName) {
         var ratio = getAspectRatioFromPlatform(state.b1.platform);
@@ -3046,30 +3100,88 @@
           ? '4:5 (Vertical 4:5)'
           : '16:9 (Horizontal)';
         var countChoice = state.b2.multiPerspCount || '6_a_8';
-        var countText = countChoice === '6'
+        var isCompactMode = countChoice === '1' || countChoice === '2' || countChoice === '3';
+        var customScene = (state.b2.customSceneDetail || '').trim();
+        var customView = (state.b2.multiPerspCustomView || '').trim();
+
+        var countText = countChoice === '1'
+          ? 'exactamente 1 imagen adicional'
+          : countChoice === '2'
+          ? 'exactamente 2 imágenes adicionales'
+          : countChoice === '3'
+          ? 'exactamente 3 imágenes adicionales'
+          : countChoice === '6'
           ? '6 imágenes'
           : countChoice === '8'
           ? '8 imágenes'
           : '6 u 8 imágenes';
 
-        return [
-          'Primero analiza detalladamente la imagen adjunta o de referencia de este escenario (' + locName + ') y, teniendo en cuenta todos los elementos que están, la escena completa, la iluminación (' + state.b2.lighting + ') y el estilo visual (' + state.b1.visualStyle + '), crea varias perspectivas o ángulos coherentes de exactamente ese mismo escenario (sin añadir personajes):',
-          '- La parte de atrás',
-          '- En frente',
-          '- El otro lado',
-          '- Perfil derecho',
-          '- Perfil izquierdo',
-          '- Una vista general',
-          '- Un plano bastante general vista dron',
+        var introAction = countChoice === '1'
+          ? 'crea 1 perspectiva o ángulo coherente adicional de exactamente ese mismo escenario (sin añadir personajes):'
+          : countChoice === '2'
+          ? 'crea exactamente 2 perspectivas o ángulos coherentes adicionales de exactamente ese mismo escenario (sin añadir personajes):'
+          : countChoice === '3'
+          ? 'crea exactamente 3 perspectivas o ángulos coherentes adicionales de exactamente ese mismo escenario (sin añadir personajes):'
+          : 'crea varias perspectivas o ángulos coherentes de exactamente ese mismo escenario (sin añadir personajes):';
+
+        var lines = [
+          'Primero analiza detalladamente la imagen adjunta o de referencia de este escenario (' + locName + ') y, teniendo en cuenta todos los elementos que están, la escena completa, la iluminación (' + state.b2.lighting + ') y el estilo visual (' + state.b1.visualStyle + '), ' + introAction
+        ];
+        if (customScene) {
+          lines.push('Conserva prioritariamente en todas las perspectivas este detalle personalizado del escenario: ' + customScene + '.');
+        }
+
+        if (isCompactMode) {
+          var targetNum = parseInt(countChoice, 10) || 3;
+          var selectedIds = Array.isArray(state.b2.multiPerspSelectedViews) && state.b2.multiPerspSelectedViews.length
+            ? state.b2.multiPerspSelectedViews
+            : ['Perfil', 'Plano general', 'Toma de dron'];
+          var chosenLines = [];
+          STEP2_COMPACT_PERSPECTIVES.forEach(function (item) {
+            if (selectedIds.indexOf(item.id) !== -1) {
+              chosenLines.push(item.promptLine);
+            }
+          });
+          if (!chosenLines.length) {
+            chosenLines = STEP2_COMPACT_PERSPECTIVES.slice(0, targetNum).map(function (item) { return item.promptLine; });
+          } else {
+            chosenLines = chosenLines.slice(0, targetNum);
+          }
+          if (customView) {
+            if (chosenLines.length >= targetNum) {
+              chosenLines[chosenLines.length - 1] = '- ' + customView;
+            } else {
+              chosenLines.push('- ' + customView);
+            }
+          }
+          chosenLines.forEach(function (ln) { lines.push(ln); });
+        } else {
+          lines.push(
+            '- La parte de atrás',
+            '- En frente',
+            '- El otro lado',
+            '- Perfil derecho',
+            '- Perfil izquierdo',
+            '- Una vista general',
+            '- Un plano bastante general vista dron'
+          );
+          if (customView) {
+            lines.push('- ' + customView);
+          }
+        }
+
+        lines.push(
           '',
           'Genera ' + countText + ' en la relación de aspecto de la historia: ' + ratioLabel + ' (' + state.b1.platform + '). Mantén exactamente la misma arquitectura, objetos, iluminación, resolución y estilo visual de la imagen de referencia, sin texto ni marcas de agua.'
-        ].join('\n');
+        );
+        return lines.join('\n');
       }
 
       function buildStep2PhotoBasedPrompt(locName) {
         var countMode = state.b2.photoRefCount === 'una' ? 'una' : 'varias';
         var fidelityMode = state.b2.photoRefFidelity === 'exactamente_igual' ? 'exactamente_igual' : 'muy_parecido';
         var extraNotes = (state.b2.photoRefNotes || '').trim();
+        var customScene = (state.b2.customSceneDetail || '').trim();
         var storyRef = getStoryContextForLocation(locName);
 
         var imgRefText = countMode === 'una'
@@ -3083,10 +3195,15 @@
         var lines = [
           'Genera UNA SOLA imagen completa y continua del escenario en formato VERTICAL (9:16), de un solo fragmento (sin dividir en paneles ni vistas múltiples) y sin personajes ni personas, basándote directamente en ' + imgRefText + '.',
           fidelityLine,
-          'Locación de referencia: ' + locName + ' (' + (state.b1.location || 'escenario realista') + ').',
-          'Estilo visual: ' + state.b1.visualStyle + '.',
-          'Iluminación y atmósfera: ' + state.b2.lighting + '.'
+          'Locación de referencia: ' + locName + ' (' + (state.b1.location || 'escenario realista') + ').'
         ];
+
+        if (customScene) {
+          lines.push('Detalle o escenario personalizado prioritario del usuario: ' + customScene + '.');
+        }
+
+        lines.push('Estilo visual: ' + state.b1.visualStyle + '.');
+        lines.push('Iluminación y atmósfera: ' + state.b2.lighting + '.');
 
         if (storyRef) {
           lines.push('Contexto ambiental de la historia (solo elementos de entorno, sin añadir personas): ' + storyRef);
@@ -3104,7 +3221,8 @@
         var part = (state.b2.flowImagePart || 'izquierda').trim() || 'izquierda';
         var shot = (state.b2.flowShotType || SHOT_TYPES[1]).trim();
         var angle = (state.b2.flowCameraAngle || CAMERA_ANGLES[0]).trim();
-        var defaultDetail = 'el entorno y los detalles de ' + (locName || state.b1.location || 'la escena');
+        var customScene = (state.b2.customSceneDetail || '').trim();
+        var defaultDetail = customScene || ('el entorno y los detalles de ' + (locName || state.b1.location || 'la escena'));
         var detail = (state.b2.flowShowDetail || '').trim() || defaultDetail;
 
         return (
@@ -3149,17 +3267,27 @@
       function buildStep4CustomShotPrompt(frag, shotObj, fragIdx, shotIdx) {
         var ratio = state.b5.orientation || getAspectRatioFromPlatform(state.b1.platform);
         var combinedFrag = {
-          actionEs: (shotObj.momentEs || '') + ' ' + (frag.actionEs || ''),
+          actionEs: (shotObj.momentEs || '') + ' ' + (shotObj.customShotTextEs || '') + ' ' + (frag.actionEs || ''),
           firstFrameDescEs: shotObj.firstFrameDescEs || '',
           dialogue: frag.dialogue || ''
         };
         var hasChars = fragmentHasCharacters(combinedFrag);
         var visualFocus = (shotObj.firstFrameDescEs || shotObj.momentEs || frag.actionEs || '').trim();
+        var customShotDesc = (shotObj.customShotTextEs || '').trim();
+        var customScene = (state.b2.customSceneDetail || '').trim();
+
+        var framingLine = customShotDesc
+          ? ('Genera una fotografía fija de referencia (primer frame) en estilo ' + state.b1.visualStyle + ', relación de aspecto ' + ratio + ', aplicando prioritariamente este plano/movimiento personalizado: ' + customShotDesc + ' (referencia base: ' + shotObj.shotType + ', ángulo ' + shotObj.cameraAngle + ').')
+          : ('Genera una fotografía fija de referencia (primer frame) en estilo ' + state.b1.visualStyle + ', relación de aspecto ' + ratio + ', encuadrando un ' + shotObj.shotType + ' desde un ángulo ' + shotObj.cameraAngle + '.');
 
         var lines = [
-          'Genera una fotografía fija de referencia (primer frame) en estilo ' + state.b1.visualStyle + ', relación de aspecto ' + ratio + ', encuadrando un ' + shotObj.shotType + ' desde un ángulo ' + shotObj.cameraAngle + '.',
+          framingLine,
           'Usa la imagen adjunta del escenario (' + (frag.locationName || state.b1.location) + ') como referencia visual fiel del entorno, materiales y atmósfera, adaptando la perspectiva al encuadre solicitado.'
         ];
+
+        if (customScene) {
+          lines.push('Detalle ambiental personalizado del escenario a conservar: ' + customScene + '.');
+        }
 
         if (fragIdx > 0 || shotIdx > 0) {
           lines.push('Al pertenecer a la continuación de la historia (' + (fragIdx === 0 ? 'Bloque 1 · 15s' : 'Bloque ' + (fragIdx + 1) + ' · 10s') + '), mantén continuidad visual estricta con las poses, vestuario, iluminación y ubicación del momento anterior.');
@@ -3185,8 +3313,9 @@
         var prompt = [
           'Describe únicamente la fotografía fija (primer frame estático congelado en el instante inicial) para este plano específico.',
           'Bloque de la historia: ' + frag.actionEs,
+          shotObj.customShotTextEs ? ('Plano o movimiento personalizado prioritario: ' + shotObj.customShotTextEs) : '',
           shotObj.momentEs ? ('Momento o detalle solicitado por el usuario: ' + shotObj.momentEs) : '',
-          'Encuadre elegido: ' + shotObj.shotType + ' · Ángulo: ' + shotObj.cameraAngle,
+          'Encuadre base: ' + shotObj.shotType + ' · Ángulo: ' + shotObj.cameraAngle,
           'Reglas estrictas:',
           '- Describe solo lo que se ve congelado en esa fotografía: poses, ubicación espacial, objetos y encuadre.',
           '- NO narres movimientos futuros ni diálogos.',
@@ -3506,13 +3635,16 @@
       }
 
       function formatSingleCustomShotEn(shot) {
+        var customDesc = String((shot && shot.customShotTextEs) || '').trim();
         var shotEn = mapShotToEn(shot.shotType);
         var angleEn = mapAngleToEn(shot.cameraAngle);
         var hasExplicitMove = shot.cameraMovement && shot.cameraMovement !== 'Toma fija (sin movimiento)';
         var movEn = hasExplicitMove ? mapCameraMovementToEn(shot.cameraMovement).replace(/\.$/, '') : '';
         var parts = [shotEn, angleEn];
         if (movEn) parts.push(movEn);
-        var base = parts.join(', ');
+        var base = customDesc
+          ? ('PRIORITY CUSTOM SHOT/MOVEMENT (translate into clean present-tense English camera phrasing): "' + customDesc.replace(/"/g, "'") + '" [base reference: ' + parts.join(', ') + ']')
+          : parts.join(', ');
         if (shot.momentEs && shot.momentEs.trim()) {
           base += ' (for moment: "' + shot.momentEs.trim().replace(/"/g, "'") + '")';
         }
@@ -3643,6 +3775,9 @@
           '- Visual Style: ' + state.b1.visualStyle + ' (' + styleEn + ')',
           '- Recommended Acting Direction for this Genre: "' + actingStyleEn + '"',
           '- Location / Setting: ' + (state.b1.location || 'Realistic setting'),
+          (state.b2.customSceneDetail && state.b2.customSceneDetail.trim())
+            ? ('- Custom Scenario / Environment Detail (PRIORITY): ' + state.b2.customSceneDetail.trim())
+            : '',
           '- Optional Lighting Preset (ONLY use if fully compatible with the story\'s weather/time of day; if the story specifies storm, rain, overcast sky, night, indoors, etc., ALWAYS obey the story\'s actual atmosphere and IGNORE any conflicting preset): ' + (state.b2.lighting || 'Natural lighting'),
           '- Dialogue Accent Hint: ' + accentHint,
           '',
@@ -3672,9 +3807,9 @@
           '6. COMPLETE 3-STEP EXTRACTION & REVERSIBLE STOWING OF OBJECTS:',
           '   - Whenever a character removes an object from a bag or container, write all 3 physical steps in exact order: (a) open/untie, (b) lift the object out with both hands, (c) brace/rest its weight against a surface or body (e.g. "unties a damp plastic bag, lifts out a dry metal lunchbox with both hands, and presses its weight firmly against his chest").',
           '   - If a later clip puts the object back away, follow the COMPLETE REVERSE PHYSICAL ORDER (e.g. place the metal lunchbox back inside the plastic bag first, then tuck it beneath the wet mangoes) without skipping the container or teleporting the object.',
-          '7. SPATIAL CONTINUITY, CONTAINED SCENE & RESTRAINED ACTING:',
-          '   - Anchor key props/vehicles spatially relative to the characters (e.g. "beside the wooden cart parked on the concrete sidewalk") and keep the background contained ("empty street", "empty room").',
-          '   - FORBIDDEN melodramatic words: NEVER use "shocked", "terrified", "frantic panic", "desperately", "gasping", or "wide-eyed". Pair subtle micro-expressions ("subtle furrowed brow", "tense jaw", "quiet exhale", "focused expression", "subtle smile") with "' + actingStyleEn + '".',
+          '7. SPATIAL CONTINUITY, SECONDARY PROP PERMANENCE, CONTAINED SCENE & RESTRAINED ACTING:',
+          '   - Anchor key props/vehicles spatially relative to the characters (e.g. "beside the wooden cart parked on the concrete sidewalk") and keep secondary environment props/vehicles mentioned in intermediate clips if they appear earlier and are used again later.',
+          '   - Keep the background contained ("empty street", "empty room"). FORBIDDEN melodramatic words: NEVER use "shocked", "terrified", "frantic panic", "desperately", "gasping", or "wide-eyed". Pair subtle micro-expressions ("subtle furrowed brow", "tense jaw", "quiet exhale", "focused expression", "subtle smile") with "' + actingStyleEn + '".',
           '8. NAMED LISTENERS & ZERO GENERIC PRONOUNS:',
           '   - Whenever characters speak or remain silent (especially with 3+ people in frame), NEVER use generic pronouns or labels like "as they listen silently" or "characters remain silent". ALWAYS name the exact listeners or silent people by proper name or short 2-word role (e.g. "while Don Aurelio and the woman listen silently", "no dialogue, Don Aurelio, the young man, and the woman remain silent with mouths closed").',
           '9. STRICT DIALOGUE QUOTE PUNCTUATION:',
@@ -3707,9 +3842,10 @@
           '  ]',
           '}',
           'Note for Clips 2..N: put the short continuation context in "continuityBridgeEn", and write the complete short single-paragraph continuation starting with "Continuing directly..." in "narrativeEn". Remember: ZERO physical or clothing descriptions anywhere in any clip!'
-        ].join('\n');
+        ].filter(Boolean).join('\n');
 
         isBusy = true;
+        busyAction = 'gen_video';
         renderApp();
 
         callGemini(prompt, true).then(function (raw) {
@@ -3734,6 +3870,8 @@
           });
           state.b5.editingClipIdx = -1;
           state.b5.storyChangedSinceGen = false;
+          state.b5.sequencePolished = false;
+          state.b5.polishedClipDelta = 0;
           state.b5.mode = 'flow_omni';
           state.b6.mode = 'flow_omni';
           saveState();
@@ -3743,6 +3881,165 @@
           reportApiError('No se pudieron generar los prompts de video para Google Flow / Omni', err);
         }).finally(function () {
           isBusy = false;
+          busyAction = '';
+          renderApp();
+        });
+      }
+
+      function handlePolishFlowOmniVideoPrompts() {
+        var clips = state.b5.videoClips || [];
+        var story = (state.b1.storyEs || '').trim();
+        if (!clips.length || !story) {
+          showToast('⚠️ Primero genera la secuencia de prompts de video');
+          return;
+        }
+        if (isBusy) return;
+
+        var styleEn = mapStyleToEn(state.b1.visualStyle);
+        var actingStyleEn = getActingStylePhraseEn(state.b1.visualStyle);
+        var accentHint = getEffectiveAccentEn();
+        var lockedLighting = (state.b5.consistentLightingEn || '').trim();
+        var customScene = (state.b2.customSceneDetail || '').trim();
+        var minimalRoster = getMinimalCharacterRosterForStep5();
+        var charRosterLine = minimalRoster.length
+          ? minimalRoster.map(function (nm) { return '- ' + nm; }).join('\n')
+          : '- Use ONLY proper names or minimal 2-word roles ("Don Aurelio", "the young man", "the woman").';
+
+        var currentSequenceBlock = clips.map(function (c, idx) {
+          var sec = buildFlowOmniClipSections(c, idx);
+          var customShots = getCustomShotsForClipIndex(idx);
+          var shotLine = customShots.length > 0
+            ? ('\n  STEP 4 CUSTOM SHOT(S): ' + customShots.map(formatSingleCustomShotEn).join(' ; '))
+            : '\n  STEP 4 CUSTOM SHOT(S): NONE (do NOT mention camera at all)';
+          var frag = (state.b1.fragments || [])[idx] || null;
+          var locLine = frag && frag.locationName ? (' | SPACE: ' + frag.locationName) : '';
+          return (
+            '--- ' + sec.titleLabel + ' (' + sec.timeLabel + locLine + ') ---\n' +
+            'Summary (ES): ' + (c.summaryEs || '') + shotLine + '\n' +
+            'Current Prompt:\n' + sec.fullPrompt
+          );
+        }).join('\n\n');
+
+        var prompt = [
+          'You are a senior AI Video Prompt Auditor & Continuity Editor for Google Flow and Omni.',
+          'Review and POLISH the entire current sequence of video prompts below against the original story, fixing EVERY physical, spatial, dialogue, punctuation, lighting, audio, and reference-sheet flaw while keeping each prompt as ONE simple, direct, present-tense English paragraph (50–85 words).',
+          '',
+          'PROJECT CONTEXT:',
+          '- Visual Style: ' + state.b1.visualStyle + ' (' + styleEn + ')',
+          '- Restrained Acting Style: "' + actingStyleEn + '"',
+          '- Location / Setting: ' + (state.b1.location || 'Realistic setting'),
+          customScene ? ('- Custom Scenario / Environment Detail (PRIORITY): ' + customScene) : '',
+          lockedLighting ? ('- Locked Lighting Baseline: ' + lockedLighting) : '',
+          '- Dialogue Language / Accent: ' + accentHint,
+          '',
+          'ALLOWED CHARACTER NAMES / MINIMAL ROLES ONLY (ZERO PHYSICAL OR CLOTHING DESCRIPTIONS):',
+          charRosterLine,
+          '',
+          'ORIGINAL STORY (SOURCE OF TRUTH FOR DIALOGUES, MATERIALS & PLOT):',
+          story,
+          '',
+          'CURRENT VIDEO PROMPT SEQUENCE TO AUDIT & POLISH (' + clips.length + ' clips):',
+          currentSequenceBlock,
+          '',
+          '6 MANDATORY AUDITING & POLISHING RULES (APPLY STRICTLY TO EVERY CLIP):',
+          '1. ABSOLUTE RESPECT FOR ORIGINAL DIALOGUE TEXT (ZERO PARAPHRASING OR DELETION):',
+          '   - It is STRICTLY FORBIDDEN to alter, summarize, paraphrase, or delete ANY words from the original dialogues in the story.',
+          '   - If a spoken dialogue is too long (more than 10–12 words) to fit comfortably in a single 10s or 15s clip without speeding up the voice, SPLIT THAT EXACT DIALOGUE NATURALLY across that clip and the following 10s extension (you MAY insert an extra 10s extension clip in "clips" if needed so 100% of the original words are spoken calmly at natural speed).',
+          '2. PHYSICAL & SPATIAL AUDIT (SOLID CONTACT & COMPLETE REVERSIBILITY):',
+          '   - Verify EVERY character and object has explicit solid contact and weight (wheels firmly on asphalt, feet planted firmly on submerged ground beneath water/mud/smoke/vegetation, hands gripping and holding weight when lifting, extracting, or stowing).',
+          '   - Verify complete 3-step extraction (open/untie -> lift out with both hands -> brace/press weight against body/surface) AND complete reverse physical order whenever an object is put back away (never skip the bag/container or teleport the object).',
+          '   - Verify explicit entry trajectories whenever characters move from shelter/dry ground into an obstacle or fluid to help, and strict material fidelity (never swap container and contents materials).',
+          '3. SECONDARY PROP PERMANENCE:',
+          '   - If any secondary environment prop or vehicle (e.g. a parked motorcycle, cart, table, stall, chair, bag) appears in an earlier clip and is used again in a later clip, EXPLICITLY keep it anchored/mentioned in the background or beside the characters in ALL intermediate clips so it never disappears and reappears between cuts.',
+          '4. ZERO INVENTED PHYSICAL OR CLOTHING DESCRIPTIONS (REFERENCE SHEETS RULE):',
+          '   - Remove EVERY physical trait adjective (age, face, beard, mustache, hair, skin tone, build) AND EVERY unauthorized clothing or accessory mention (hats, vest colors, shirts, aprons, pants) across BOTH Clip 1 and all Extensions.',
+          '   - Keep ONLY proper names or minimal 2-word roles ("Don Aurelio", "the young man", "the woman") so reference sheets control 100% of visuals.',
+          '5. LIGHTING COHERENCE, STRICT QUOTE PUNCTUATION & PERSISTENT AMBIENT SOUND:',
+          '   - Ensure coherent, contradiction-free lighting across all consecutive cuts.',
+          '   - Fix ALL dialogue quote punctuation: NEVER put commas or periods inside closing quotes when the sentence continues (`\'Todo bien, maestro, ya pasó\' while...`), and place the final period OUTSIDE closing quotes right before the ambient sound sentence (`...accent, \'¡Ayuda, por favor, se me va!\'. Sound of rushing water...`).',
+          '   - Close every clip with concrete ambient audio naming BOTH sound source AND surface/action, and keep the EXACT SAME ambient sound closing sentence verbatim across consecutive clips in the same physical space.',
+          '6. RESTRAINED ACTING, NAMED LISTENERS & ZERO TECHNICAL NOISE:',
+          '   - Ensure every emotional reaction uses restrained micro-expressions paired with "' + actingStyleEn + '" with ZERO melodramatic adjectives ("shocked", "terrified", "frantic panic", "desperately", "gasping", "wide-eyed").',
+          '   - NEVER use generic pronouns or labels like "as they listen silently" or "characters remain silent" — explicitly name every listener or silent participant (e.g. "while Don Aurelio and the woman listen silently", "no dialogue, Don Aurelio, the young man, and the woman remain silent with mouths closed").',
+          '   - Remove any meta-instructions, resolution (720p/1080p), aspect ratio (9:16/16:9), or unrequested camera mentions (keep camera ONLY where Step 4 custom shots exist).',
+          '',
+          VIDEO_PROMPT_FEWSHOT_EXAMPLES,
+          '',
+          'Return ONLY valid JSON matching this exact schema:',
+          '{',
+          '  "dialogueLanguageAndAccent": "Short English accent label",',
+          '  "consistentLightingEn": "One locked, contradiction-free English lighting & weather baseline shared across all clips",',
+          '  "polishNotesEs": "Breve resumen en español (1 línea) de las mejoras principales aplicadas",',
+          '  "clips": [',
+          '    {',
+          '      "clipNumber": 1,',
+          '      "type": "initial",',
+          '      "durationSeconds": 15,',
+          '      "summaryEs": "Resumen breve en español (1 línea) de este clip pulido",',
+          '      "continuityBridgeEn": "",',
+          '      "ambientSoundClosingEn": "Exact concrete ambient sound closing sentence used at the end of this clip",',
+          '      "narrativeEn": "Polished single present-tense English paragraph (50–85 words) ending with ambientSoundClosingEn...",',
+          '      "endingPhysicalActionEn": "Short silent physical state and spatial anchor at the end of the clip"',
+          '    }',
+          '  ]',
+          '}',
+          'Note: Clip 1 is always 15s ("type": "initial") and Clips 2..N are always 10s ("type": "extension", starting with "Continuing directly..."). Max 12 clips total.'
+        ].filter(Boolean).join('\n');
+
+        isBusy = true;
+        busyAction = 'polish_video';
+        renderApp();
+
+        callGemini(prompt, true).then(function (raw) {
+          var parsed = parseJsonSafe(raw);
+          if (!parsed || !Array.isArray(parsed.clips) || !parsed.clips.length) {
+            throw new Error('La IA no devolvió la secuencia pulida en el formato esperado.');
+          }
+
+          var prevCount = clips.length;
+          if (parsed.dialogueLanguageAndAccent && typeof parsed.dialogueLanguageAndAccent === 'string') {
+            state.b5.detectedAccentEn = parsed.dialogueLanguageAndAccent.trim();
+          }
+          if (parsed.consistentLightingEn && typeof parsed.consistentLightingEn === 'string') {
+            state.b5.consistentLightingEn = parsed.consistentLightingEn.trim();
+          }
+
+          var polishedRaw = parsed.clips.slice(0, 12);
+          state.b5.videoClips = polishedRaw.map(function (c, idx) {
+            var norm = normalizeVideoClip({
+              summaryEs: c.summaryEs || (clips[idx] && clips[idx].summaryEs) || '',
+              continuityBridgeEn: idx === 0 ? '' : (c.continuityBridgeEn || ''),
+              narrativeEn: c.narrativeEn || '',
+              ambientSoundClosingEn: c.ambientSoundClosingEn || '',
+              endingPhysicalActionEn: c.endingPhysicalActionEn || '',
+              customPromptOverride: ''
+            }, idx);
+            return norm;
+          });
+
+          var newCount = state.b5.videoClips.length;
+          var newTotalSec = 15 + Math.max(0, newCount - 1) * 10;
+          if (newCount !== prevCount) {
+            state.b5.durationSeconds = Math.min(125, Math.max(15, newTotalSec));
+            var matchedPreset = DURATIONS.find(function (d) { return parseSecondsFromDuration(d) === state.b5.durationSeconds; });
+            state.b1.duration = matchedPreset || (state.b5.durationSeconds + ' segundos');
+          }
+
+          state.b5.editingClipIdx = -1;
+          state.b5.storyChangedSinceGen = false;
+          state.b5.sequencePolished = true;
+          state.b5.polishedClipDelta = newCount - prevCount;
+          saveState();
+
+          var extraNote = newCount > prevCount
+            ? (' (+' + (newCount - prevCount) + (newCount - prevCount === 1 ? ' ampliación de 10s añadida' : ' ampliaciones de 10s añadidas') + ' para dividir diálogos largos sin acelerar la voz)')
+            : '';
+          showToast('✨ Secuencia pulida y optimizada (' + newCount + (newCount === 1 ? ' clip' : ' clips') + ' · ' + newTotalSec + 's)' + extraNote);
+        }).catch(function (err) {
+          reportApiError('No se pudo pulir la secuencia de prompts', err);
+        }).finally(function () {
+          isBusy = false;
+          busyAction = '';
           renderApp();
         });
       }
@@ -3792,6 +4089,9 @@
           'Regenerate and improve ONLY Clip #' + (clipIdx + 1) + ' (' + (isInit ? 'Initial Video 15s' : 'Extension 10s') + ') out of ' + clips.length + ' total clips.',
           '',
           'VISUAL STYLE: ' + state.b1.visualStyle + ' (' + styleEn + ') | ACTING DIRECTION: "' + actingStyleEn + '" | LOCATION: ' + (state.b1.location || 'Realistic setting') + ' | ACCENT: ' + accentHint,
+          (state.b2.customSceneDetail && state.b2.customSceneDetail.trim())
+            ? ('CUSTOM SCENARIO / ENVIRONMENT DETAIL (PRIORITY): ' + state.b2.customSceneDetail.trim())
+            : '',
           lockedLighting
             ? ('LOCKED SEQUENCE LIGHTING (MUST MATCH EXACTLY, zero contradictory lighting): ' + lockedLighting)
             : 'LIGHTING COHERENCE: Match the exact weather and lighting of the story and neighboring clips (NEVER mix contradictory lighting like warm sunset with dark storm clouds).',
@@ -4948,15 +5248,21 @@
         if (state.b2.selectedLocationIdx >= locations.length) {
           state.b2.selectedLocationIdx = 0;
         }
-        var activeLoc = locations[state.b2.selectedLocationIdx] || locations[0];
+        function getCurrentActiveLoc() {
+          var customLoc = (state.b2.customLocation || '').trim();
+          return customLoc || locations[state.b2.selectedLocationIdx] || locations[0];
+        }
+        var activeLoc = getCurrentActiveLoc();
+        var hasCustomLoc = Boolean((state.b2.customLocation || '').trim());
 
         var locChips = locations.map(function (loc, idx) {
-          return '<button type="button" class="choice-chip ' + (state.b2.selectedLocationIdx === idx ? 'selected' : '') + '" data-b2-loc="' + idx + '">📍 ' + escapeHtml(loc) + '</button>';
+          return '<button type="button" class="choice-chip ' + (!hasCustomLoc && state.b2.selectedLocationIdx === idx ? 'selected' : '') + '" data-b2-loc="' + idx + '">📍 ' + escapeHtml(loc) + '</button>';
         }).join('');
 
         var lightChips = LIGHTING_OPTIONS.map(function (l) {
           return '<button type="button" class="choice-chip ' + (state.b2.lighting === l ? 'selected' : '') + '" data-b2-light="' + escapeHtml(l) + '">' + escapeHtml(l) + '</button>';
         }).join('');
+        var customLightingVal = LIGHTING_OPTIONS.indexOf(state.b2.lighting) === -1 ? (state.b2.lighting || '') : '';
 
         var currentPart = state.b2.flowImagePart || 'izquierda';
         var currentShot = state.b2.flowShotType || SHOT_TYPES[1];
@@ -4970,16 +5276,26 @@
         var shotOpts = SHOT_TYPES.map(function (s) {
           return '<option value="' + escapeHtml(s) + '" ' + (currentShot === s ? 'selected' : '') + '>' + escapeHtml(s) + '</option>';
         }).join('');
+        var customFlowShotVal = SHOT_TYPES.indexOf(currentShot) === -1 ? currentShot : '';
 
         var angleOpts = CAMERA_ANGLES.map(function (a) {
           return '<option value="' + escapeHtml(a) + '" ' + (currentAngle === a ? 'selected' : '') + '>' + escapeHtml(a) + '</option>';
         }).join('');
+        var customFlowAngleVal = CAMERA_ANGLES.indexOf(currentAngle) === -1 ? currentAngle : '';
 
         var promptVertical = buildStep2SingleVerticalPrompt(activeLoc);
         var promptMultiPersp = buildStep2MultiPerspectivesPrompt(activeLoc);
         var promptPhotoRef = buildStep2PhotoBasedPrompt(activeLoc);
         var promptGoogleFlow = buildStep2GoogleFlowPrompt(activeLoc);
         var multiPerspCount = state.b2.multiPerspCount || '6_a_8';
+        var isCompactPersp = multiPerspCount === '1' || multiPerspCount === '2' || multiPerspCount === '3';
+        var selectedCompactViews = Array.isArray(state.b2.multiPerspSelectedViews) && state.b2.multiPerspSelectedViews.length
+          ? state.b2.multiPerspSelectedViews
+          : ['Perfil', 'Plano general', 'Toma de dron'];
+        var compactViewChips = STEP2_COMPACT_PERSPECTIVES.map(function (item) {
+          var isSel = selectedCompactViews.indexOf(item.id) !== -1;
+          return '<button type="button" class="choice-chip ' + (isSel ? 'selected' : '') + '" data-b2-persp-view="' + escapeHtml(item.id) + '">' + escapeHtml(item.label) + '</button>';
+        }).join('');
         var storyAspectRatio = getAspectRatioFromPlatform(state.b1.platform);
         var photoRefOpen = Boolean(state.b2.photoRefEnabled);
         var photoCount = state.b2.photoRefCount === 'una' ? 'una' : 'varias';
@@ -4993,10 +5309,16 @@
             '<div class="field-group">' +
               '<label class="field-label">Locación seleccionada</label>' +
               '<div class="choice-grid">' + locChips + '</div>' +
+              '<input type="text" class="input-control" id="b2CustomLocationInput" style="margin-top:8px;" value="' + escapeHtml(state.b2.customLocation || '') + '" placeholder="¿No está en la lista? Escribe otra locación o escenario personalizado..." />' +
             '</div>' +
-            '<div class="field-group" style="margin-bottom:0;">' +
+            '<div class="field-group">' +
               '<label class="field-label">Iluminación y atmósfera</label>' +
               '<div class="choice-grid">' + lightChips + '</div>' +
+              '<input type="text" class="input-control" id="b2CustomLightingInput" style="margin-top:8px;" value="' + escapeHtml(customLightingVal) + '" placeholder="¿No está en la lista? Escribe otra iluminación o clima (ej. Tormenta tropical nublada, Luz fluorescente fría...)" />' +
+            '</div>' +
+            '<div class="field-group" style="margin-bottom:0;">' +
+              '<label class="field-label" for="b2CustomSceneDetailInput">Otro detalle o escenario personalizado (opcional)</label>' +
+              '<input type="text" class="input-control" id="b2CustomSceneDetailInput" value="' + escapeHtml(state.b2.customSceneDetail || '') + '" placeholder="Ej. Calle empedrada con charcos tras la lluvia, fachada colonial desgastada..." />' +
             '</div>' +
           '</div>' +
 
@@ -5011,15 +5333,27 @@
 
           '<div class="question-box" style="border-color:rgba(16,185,129,0.35);">' +
             '<div class="panel-title">🌐 2. Prompt de múltiples perspectivas del escenario · Nano Banana 3 en Google Flow</div>' +
-            '<p class="panel-sub">Adjunta tu imagen de referencia en <strong>Nano Banana 3 en Google Flow</strong> para generar automáticamente todas las perspectivas y ángulos del escenario (atrás, frente, otro lado, perfiles, vista general y vista dron) en la relación de aspecto de tu historia (<strong>' + escapeHtml(storyAspectRatio) + '</strong>).</p>' +
+            '<p class="panel-sub">Adjunta tu imagen de referencia en <strong>Nano Banana 3 en Google Flow</strong> para generar solo <strong>1, 2 o 3 imágenes adicionales</strong> (perfil, plano general y toma de dron) o el set completo de <strong>6 u 8 ángulos</strong> en la relación de aspecto de tu historia (<strong>' + escapeHtml(storyAspectRatio) + '</strong>).</p>' +
             '<div class="field-group" style="margin-bottom:10px;">' +
               '<label class="field-label">Cantidad de imágenes a generar</label>' +
               '<div class="choice-grid">' +
-                '<button type="button" class="choice-chip ' + (multiPerspCount === '6_a_8' ? 'selected' : '') + '" data-b2-multi-count="6_a_8">🎞️ 6 u 8 imágenes</button>' +
+                '<button type="button" class="choice-chip ' + (multiPerspCount === '1' ? 'selected' : '') + '" data-b2-multi-count="1">1️⃣ 1 imagen más</button>' +
+                '<button type="button" class="choice-chip ' + (multiPerspCount === '2' ? 'selected' : '') + '" data-b2-multi-count="2">2️⃣ 2 imágenes más</button>' +
+                '<button type="button" class="choice-chip ' + (multiPerspCount === '3' ? 'selected' : '') + '" data-b2-multi-count="3">3️⃣ 3 imágenes más (Perfil, General y Dron)</button>' +
+                '<button type="button" class="choice-chip ' + (multiPerspCount === '6_a_8' ? 'selected' : '') + '" data-b2-multi-count="6_a_8">🎞️ 6 u 8 imágenes (Todas)</button>' +
                 '<button type="button" class="choice-chip ' + (multiPerspCount === '6' ? 'selected' : '') + '" data-b2-multi-count="6">6️⃣ 6 imágenes</button>' +
                 '<button type="button" class="choice-chip ' + (multiPerspCount === '8' ? 'selected' : '') + '" data-b2-multi-count="8">8️⃣ 8 imágenes</button>' +
               '</div>' +
             '</div>' +
+            (isCompactPersp
+              ? '<div class="field-group" style="margin-bottom:10px;">' +
+                  '<label class="field-label">Perspectivas a incluir (' + (multiPerspCount === '1' ? 'elige 1' : ('elige ' + multiPerspCount + ' de 3')) + ': Perfil, Plano general y Toma de dron)</label>' +
+                  '<div class="choice-grid">' + compactViewChips + '</div>' +
+                  '<input type="text" class="input-control" id="b2MultiPerspCustomViewInput" style="margin-top:8px;" value="' + escapeHtml(state.b2.multiPerspCustomView || '') + '" placeholder="¿No está en la lista? Escribe otra perspectiva personalizada (ej. Contrapicado desde la esquina...)" />' +
+                '</div>'
+              : '<div class="field-group" style="margin-bottom:10px;">' +
+                  '<input type="text" class="input-control" id="b2MultiPerspCustomViewInput" value="' + escapeHtml(state.b2.multiPerspCustomView || '') + '" placeholder="¿Quieres añadir otra perspectiva extra que no esté en la lista? (opcional)" />' +
+                '</div>') +
             '<div class="prompt-output-box" id="b2MultiPerspPromptBox">' + escapeHtml(promptMultiPersp) + '</div>' +
             '<div class="btn-row" style="margin-top:12px;">' +
               '<button type="button" class="btn-emerald" id="btnCopyB2MultiPersp">📋 Copiar prompt de perspectivas (Nano Banana 3 · Google Flow)</button>' +
@@ -5083,10 +5417,12 @@
               '<div class="field-group" style="margin-bottom:0;">' +
                 '<label class="field-label" for="b2FlowShotSelect">2. Plano</label>' +
                 '<select class="select-control" id="b2FlowShotSelect">' + shotOpts + '</select>' +
+                '<input type="text" class="input-control" id="b2FlowCustomShotInput" style="margin-top:8px;" value="' + escapeHtml(customFlowShotVal) + '" placeholder="¿No está en la lista? Escribe otro plano..." />' +
               '</div>' +
               '<div class="field-group" style="margin-bottom:0;">' +
                 '<label class="field-label" for="b2FlowAngleSelect">3. Ángulo de cámara</label>' +
                 '<select class="select-control" id="b2FlowAngleSelect">' + angleOpts + '</select>' +
+                '<input type="text" class="input-control" id="b2FlowCustomAngleInput" style="margin-top:8px;" value="' + escapeHtml(customFlowAngleVal) + '" placeholder="¿No está en la lista? Escribe otro ángulo..." />' +
               '</div>' +
             '</div>' +
 
@@ -5107,22 +5443,57 @@
         renderBlockShell('block_2', html);
 
         var root = document.getElementById('appRoot');
+        function refreshAllStep2Previews() {
+          var locNow = getCurrentActiveLoc();
+          var vBox = document.getElementById('b2VerticalPromptBox');
+          if (vBox) vBox.textContent = buildStep2SingleVerticalPrompt(locNow);
+          var mBox = document.getElementById('b2MultiPerspPromptBox');
+          if (mBox) mBox.textContent = buildStep2MultiPerspectivesPrompt(locNow);
+          var pBox = document.getElementById('b2PhotoRefPromptBox');
+          if (pBox) pBox.textContent = buildStep2PhotoBasedPrompt(locNow);
+          var fBox = document.getElementById('b2FlowPromptBox');
+          if (fBox) fBox.textContent = buildStep2GoogleFlowPrompt(locNow);
+        }
         function refreshFlowPreview() {
           var box = document.getElementById('b2FlowPromptBox');
-          if (box) box.textContent = buildStep2GoogleFlowPrompt(activeLoc);
+          if (box) box.textContent = buildStep2GoogleFlowPrompt(getCurrentActiveLoc());
         }
         function refreshPhotoRefPreview() {
           var box = document.getElementById('b2PhotoRefPromptBox');
-          if (box) box.textContent = buildStep2PhotoBasedPrompt(activeLoc);
+          if (box) box.textContent = buildStep2PhotoBasedPrompt(getCurrentActiveLoc());
+        }
+        function refreshMultiPerspPreview() {
+          var box = document.getElementById('b2MultiPerspPromptBox');
+          if (box) box.textContent = buildStep2MultiPerspectivesPrompt(getCurrentActiveLoc());
         }
 
         Array.prototype.forEach.call(root.querySelectorAll('[data-b2-loc]'), function (btn) {
           btn.addEventListener('click', function () {
             state.b2.selectedLocationIdx = parseInt(btn.getAttribute('data-b2-loc'), 10) || 0;
+            state.b2.customLocation = '';
             saveState();
             renderApp();
           });
         });
+
+        var customLocInp = document.getElementById('b2CustomLocationInput');
+        if (customLocInp) {
+          customLocInp.addEventListener('input', function () {
+            state.b2.customLocation = customLocInp.value;
+            var hasTyped = Boolean(customLocInp.value.trim());
+            Array.prototype.forEach.call(root.querySelectorAll('[data-b2-loc]'), function (el) {
+              var idx = parseInt(el.getAttribute('data-b2-loc'), 10) || 0;
+              if (hasTyped) {
+                el.classList.remove('selected');
+              } else {
+                el.classList.toggle('selected', idx === state.b2.selectedLocationIdx);
+              }
+            });
+            saveState();
+            refreshAllStep2Previews();
+          });
+        }
+
         Array.prototype.forEach.call(root.querySelectorAll('[data-b2-light]'), function (btn) {
           btn.addEventListener('click', function () {
             state.b2.lighting = btn.getAttribute('data-b2-light');
@@ -5130,6 +5501,30 @@
             renderApp();
           });
         });
+
+        var customLightInp = document.getElementById('b2CustomLightingInput');
+        if (customLightInp) {
+          customLightInp.addEventListener('input', function () {
+            var val = customLightInp.value.trim();
+            if (val) {
+              state.b2.lighting = val;
+              Array.prototype.forEach.call(root.querySelectorAll('[data-b2-light]'), function (el) {
+                el.classList.remove('selected');
+              });
+              saveState();
+              refreshAllStep2Previews();
+            }
+          });
+        }
+
+        var customSceneInp = document.getElementById('b2CustomSceneDetailInput');
+        if (customSceneInp) {
+          customSceneInp.addEventListener('input', function () {
+            state.b2.customSceneDetail = customSceneInp.value;
+            saveState();
+            refreshAllStep2Previews();
+          });
+        }
 
         var btnTogglePhoto = document.getElementById('btnToggleB2PhotoRef');
         if (btnTogglePhoto) {
@@ -5164,7 +5559,8 @@
         var copyPhotoRefBtn = document.getElementById('btnCopyB2PhotoRef');
         if (copyPhotoRefBtn) {
           copyPhotoRefBtn.addEventListener('click', function () {
-            copyTextToClipboard(buildStep2PhotoBasedPrompt(activeLoc), 'Escenario desde foto(s) (' + activeLoc + ')');
+            var locNow = getCurrentActiveLoc();
+            copyTextToClipboard(buildStep2PhotoBasedPrompt(locNow), 'Escenario desde foto(s) (' + locNow + ')');
           });
         }
 
@@ -5189,8 +5585,26 @@
         if (shotSel) {
           shotSel.addEventListener('change', function () {
             state.b2.flowShotType = shotSel.value;
+            var customShotEl = document.getElementById('b2FlowCustomShotInput');
+            if (customShotEl) customShotEl.value = '';
             saveState();
             refreshFlowPreview();
+          });
+        }
+
+        var customFlowShotInp = document.getElementById('b2FlowCustomShotInput');
+        if (customFlowShotInp) {
+          customFlowShotInp.addEventListener('input', function () {
+            var val = customFlowShotInp.value.trim();
+            if (val) {
+              state.b2.flowShotType = val;
+              saveState();
+              refreshFlowPreview();
+            } else if (shotSel) {
+              state.b2.flowShotType = shotSel.value;
+              saveState();
+              refreshFlowPreview();
+            }
           });
         }
 
@@ -5198,8 +5612,26 @@
         if (angleSel) {
           angleSel.addEventListener('change', function () {
             state.b2.flowCameraAngle = angleSel.value;
+            var customAngleEl = document.getElementById('b2FlowCustomAngleInput');
+            if (customAngleEl) customAngleEl.value = '';
             saveState();
             refreshFlowPreview();
+          });
+        }
+
+        var customFlowAngleInp = document.getElementById('b2FlowCustomAngleInput');
+        if (customFlowAngleInp) {
+          customFlowAngleInp.addEventListener('input', function () {
+            var val = customFlowAngleInp.value.trim();
+            if (val) {
+              state.b2.flowCameraAngle = val;
+              saveState();
+              refreshFlowPreview();
+            } else if (angleSel) {
+              state.b2.flowCameraAngle = angleSel.value;
+              saveState();
+              refreshFlowPreview();
+            }
           });
         }
 
@@ -5215,29 +5647,82 @@
         var copyVert = document.getElementById('btnCopyB2Vertical');
         if (copyVert) {
           copyVert.addEventListener('click', function () {
-            copyTextToClipboard(buildStep2SingleVerticalPrompt(activeLoc), 'Escenario vertical (' + activeLoc + ')');
+            var locNow = getCurrentActiveLoc();
+            copyTextToClipboard(buildStep2SingleVerticalPrompt(locNow), 'Escenario vertical (' + locNow + ')');
           });
         }
 
         Array.prototype.forEach.call(root.querySelectorAll('[data-b2-multi-count]'), function (btn) {
           btn.addEventListener('click', function () {
-            state.b2.multiPerspCount = btn.getAttribute('data-b2-multi-count') || '6_a_8';
+            var chosen = btn.getAttribute('data-b2-multi-count') || '6_a_8';
+            state.b2.multiPerspCount = chosen;
+            var allIds = STEP2_COMPACT_PERSPECTIVES.map(function (p) { return p.id; });
+            var curViews = Array.isArray(state.b2.multiPerspSelectedViews) ? state.b2.multiPerspSelectedViews.slice() : allIds.slice();
+            if (chosen === '1') {
+              state.b2.multiPerspSelectedViews = [curViews[0] || 'Perfil'];
+            } else if (chosen === '2') {
+              var nextTwo = curViews.slice(0, 2);
+              for (var i = 0; i < allIds.length && nextTwo.length < 2; i++) {
+                if (nextTwo.indexOf(allIds[i]) === -1) nextTwo.push(allIds[i]);
+              }
+              state.b2.multiPerspSelectedViews = nextTwo;
+            } else if (chosen === '3') {
+              state.b2.multiPerspSelectedViews = allIds.slice();
+            }
             saveState();
             renderApp();
           });
         });
 
+        Array.prototype.forEach.call(root.querySelectorAll('[data-b2-persp-view]'), function (btn) {
+          btn.addEventListener('click', function () {
+            var viewId = btn.getAttribute('data-b2-persp-view');
+            if (!viewId) return;
+            var countChoice = state.b2.multiPerspCount || '3';
+            var cur = Array.isArray(state.b2.multiPerspSelectedViews) ? state.b2.multiPerspSelectedViews.slice() : ['Perfil', 'Plano general', 'Toma de dron'];
+            if (countChoice === '1') {
+              state.b2.multiPerspSelectedViews = [viewId];
+            } else {
+              var idx = cur.indexOf(viewId);
+              if (idx !== -1) {
+                if (cur.length > 1) {
+                  cur.splice(idx, 1);
+                }
+              } else {
+                cur.push(viewId);
+              }
+              state.b2.multiPerspSelectedViews = cur;
+              if (cur.length === 1 || cur.length === 2 || cur.length === 3) {
+                state.b2.multiPerspCount = String(cur.length);
+              }
+            }
+            saveState();
+            renderApp();
+          });
+        });
+
+        var multiPerspCustomViewInp = document.getElementById('b2MultiPerspCustomViewInput');
+        if (multiPerspCustomViewInp) {
+          multiPerspCustomViewInp.addEventListener('input', function () {
+            state.b2.multiPerspCustomView = multiPerspCustomViewInp.value;
+            saveState();
+            refreshMultiPerspPreview();
+          });
+        }
+
         var copyMultiPersp = document.getElementById('btnCopyB2MultiPersp');
         if (copyMultiPersp) {
           copyMultiPersp.addEventListener('click', function () {
-            copyTextToClipboard(buildStep2MultiPerspectivesPrompt(activeLoc), 'Múltiples perspectivas Nano Banana 3 (' + activeLoc + ')');
+            var locNow = getCurrentActiveLoc();
+            copyTextToClipboard(buildStep2MultiPerspectivesPrompt(locNow), 'Perspectivas Nano Banana 3 (' + locNow + ')');
           });
         }
 
         var copyFlow = document.getElementById('btnCopyB2GoogleFlow');
         if (copyFlow) {
           copyFlow.addEventListener('click', function () {
-            copyTextToClipboard(buildStep2GoogleFlowPrompt(activeLoc), 'Prompt Google Flow (' + activeLoc + ')');
+            var locNow = getCurrentActiveLoc();
+            copyTextToClipboard(buildStep2GoogleFlowPrompt(locNow), 'Prompt Google Flow (' + locNow + ')');
           });
         }
       }
@@ -5414,7 +5899,11 @@
                     '</div>' +
                   '</div>' +
                   '<div class="field-group">' +
-                    '<label class="field-label" for="b4DraftMoment">4. ¿Qué momento o detalle específico de este fragmento quieres mostrar? (opcional)</label>' +
+                    '<label class="field-label" for="b4DraftCustomShot">4. Plano o movimiento personalizado (opcional)</label>' +
+                    '<input type="text" class="input-control" id="b4DraftCustomShot" value="' + escapeHtml(state.b4.draftCustomShotEs || '') + '" placeholder="Ej. Plano detalle en movimiento siguiendo la mano sobre el manubrio..." />' +
+                  '</div>' +
+                  '<div class="field-group">' +
+                    '<label class="field-label" for="b4DraftMoment">5. ¿Qué momento o detalle específico de este fragmento quieres mostrar? (opcional)</label>' +
                     '<input type="text" class="input-control" id="b4DraftMoment" value="' + escapeHtml(state.b4.draftMomentEs || '') + '" placeholder="Ej: Justo cuando mira el sobre sobre la mesa, o al iniciar este bloque..." />' +
                   '</div>' +
                   '<div class="btn-row">' +
@@ -5433,8 +5922,10 @@
                     '<div class="frag-top" style="margin-bottom:8px;">' +
                       '<div class="frag-badges">' +
                         '<span class="frag-num" style="background:rgba(16,185,129,0.2);color:#6ee7b7;border-color:rgba(16,185,129,0.45);">Plano creado #' + (shotIdx + 1) + '</span>' +
-                        '<span class="frag-tag shot-highlight">' + escapeHtml(shotObj.shotType) + ' · ' + escapeHtml(shotObj.cameraAngle) + '</span>' +
-                        '<span class="frag-tag">🎥 ' + escapeHtml(shotObj.cameraMovement) + '</span>' +
+                        (shotObj.customShotTextEs
+                          ? '<span class="frag-tag shot-highlight">✨ ' + escapeHtml(shotObj.customShotTextEs) + '</span>'
+                          : ('<span class="frag-tag shot-highlight">' + escapeHtml(shotObj.shotType) + ' · ' + escapeHtml(shotObj.cameraAngle) + '</span>' +
+                             '<span class="frag-tag">🎥 ' + escapeHtml(shotObj.cameraMovement) + '</span>')) +
                         '<span class="frag-tag" style="color:#7dd3fc;">🔗 Automático en Prompt #' + (fragIdx + 1) + ' (Paso 5)</span>' +
                       '</div>' +
                       '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
@@ -5516,6 +6007,7 @@
               state.b4.draftShotType = SHOT_TYPES[4];
               state.b4.draftCameraAngle = CAMERA_ANGLES[0];
               state.b4.draftCameraMovement = CAMERA_MOVEMENTS[0];
+              state.b4.draftCustomShotEs = '';
               state.b4.draftMomentEs = '';
             }
             saveState();
@@ -5527,7 +6019,7 @@
         if (draftShotSel) {
           draftShotSel.addEventListener('change', function () {
             state.b4.draftShotType = draftShotSel.value;
-            if (isTightShotType(state.b4.draftShotType)) {
+            if (isTightShotType(state.b4.draftShotType) && !(state.b4.draftCustomShotEs || '').trim()) {
               state.b4.draftCameraMovement = 'Toma fija (sin movimiento)';
               var movEl = document.getElementById('b4DraftMov');
               if (movEl) movEl.value = 'Toma fija (sin movimiento)';
@@ -5548,13 +6040,21 @@
         var draftMovSel = document.getElementById('b4DraftMov');
         if (draftMovSel) {
           draftMovSel.addEventListener('change', function () {
-            if (isTightShotType(state.b4.draftShotType) && draftMovSel.value !== 'Toma fija (sin movimiento)') {
+            if (isTightShotType(state.b4.draftShotType) && !(state.b4.draftCustomShotEs || '').trim() && draftMovSel.value !== 'Toma fija (sin movimiento)') {
               state.b4.draftCameraMovement = 'Toma fija (sin movimiento)';
               draftMovSel.value = 'Toma fija (sin movimiento)';
-              showToast('🔒 En planos cerrados se usa toma fija');
+              showToast('🔒 En planos cerrados se usa toma fija (o escribe un movimiento personalizado abajo)');
             } else {
               state.b4.draftCameraMovement = draftMovSel.value;
             }
+            saveState();
+          });
+        }
+
+        var draftCustomShotInp = document.getElementById('b4DraftCustomShot');
+        if (draftCustomShotInp) {
+          draftCustomShotInp.addEventListener('input', function () {
+            state.b4.draftCustomShotEs = draftCustomShotInp.value;
             saveState();
           });
         }
@@ -5585,17 +6085,20 @@
             var chosenShot = (document.getElementById('b4DraftShot') || {}).value || state.b4.draftShotType || SHOT_TYPES[4];
             var chosenAngle = (document.getElementById('b4DraftAngle') || {}).value || state.b4.draftCameraAngle || CAMERA_ANGLES[0];
             var chosenMov = (document.getElementById('b4DraftMov') || {}).value || state.b4.draftCameraMovement || CAMERA_MOVEMENTS[0];
+            var chosenCustomShot = (document.getElementById('b4DraftCustomShot') || {}).value || state.b4.draftCustomShotEs || '';
             var chosenMoment = (document.getElementById('b4DraftMoment') || {}).value || state.b4.draftMomentEs || '';
 
             frag.customShots.push(normalizeCustomShot({
               shotType: chosenShot,
               cameraAngle: chosenAngle,
               cameraMovement: chosenMov,
+              customShotTextEs: chosenCustomShot,
               momentEs: chosenMoment,
               firstFrameDescEs: ''
             }, frag.customShots.length));
 
             state.b4.activeCreateFragIdx = -1;
+            state.b4.draftCustomShotEs = '';
             state.b4.draftMomentEs = '';
             saveState();
             renderApp();
@@ -5680,7 +6183,11 @@
           );
         }).join('');
 
-        var styleOpts = VISUAL_STYLES.map(function (s) {
+        var allStyleChoices = VISUAL_STYLES.slice();
+        if (state.b1.visualStyle && allStyleChoices.indexOf(state.b1.visualStyle) === -1) {
+          allStyleChoices.unshift(state.b1.visualStyle);
+        }
+        var styleOpts = allStyleChoices.map(function (s) {
           return '<option value="' + escapeHtml(s) + '" ' + (state.b1.visualStyle === s ? 'selected' : '') + '>' + escapeHtml(s) + '</option>';
         }).join('');
 
@@ -5701,6 +6208,15 @@
           ? '<div class="stale-story-alert">⚠️ La historia fue modificada en el Paso 1 después de generar estos prompts. Presiona "Regenerar secuencia completa" para sincronizar todos los clips.</div>'
           : '';
 
+        var polishedBannerHtml = (state.b5.sequencePolished && clips.length > 0 && !state.b5.storyChangedSinceGen)
+          ? '<div class="continuity-bar" style="margin-bottom:12px;border-color:rgba(139,92,246,0.5);background:rgba(139,92,246,0.14);color:#ddd6fe;">' +
+              '✨ <strong>Secuencia pulida y optimizada:</strong> diálogos originales intactos, apoyos físicos y secuencia reversible auditados, utilería secundaria persistente, cero descripciones físicas inventadas y continuidad lumínica/sonora verificada.' +
+              (state.b5.polishedClipDelta > 0
+                ? (' Se añadió +' + state.b5.polishedClipDelta + (state.b5.polishedClipDelta === 1 ? ' ampliación de 10s' : ' ampliaciones de 10s') + ' para dividir diálogos largos de forma natural.')
+                : '') +
+            '</div>'
+          : '';
+
         var customShotsBannerHtml =
           '<div class="continuity-bar" style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">' +
             '<span>' +
@@ -5717,6 +6233,7 @@
             '<p class="panel-sub">Divide tu historia cronológicamente en <strong>1 Video Inicial de 15s</strong> y <strong>Ampliaciones secuenciales de 10s</strong>. Todos los prompts salen en inglés (para máxima precisión del modelo) manteniendo los diálogos en su idioma y acento original.</p>' +
 
             staleHtml +
+            polishedBannerHtml +
             customShotsBannerHtml +
 
             '<div class="field-group">' +
@@ -5762,14 +6279,19 @@
                 '</div>'
               : '<div class="btn-row">' +
                   '<button type="button" class="btn-primary" id="btnGenerateFlowOmniB5"' + (isBusy ? ' disabled' : '') + '>' +
-                    (isBusy
+                    (isBusy && busyAction !== 'polish_video'
                       ? '<span class="spinner"></span> Dividiendo historia y generando ' + plan.totalClips + ' prompts...'
                       : (clips.length
                           ? ('🔄 Regenerar secuencia completa (' + plan.totalClips + (plan.totalClips === 1 ? ' prompt' : ' prompts') + ')')
                           : ('✨ Generar Prompts de Video (' + plan.totalClips + (plan.totalClips === 1 ? ' prompt · 15s)' : ' prompts · 15s + ' + plan.extensionCount + '×10s)')))) +
                   '</button>' +
                   (clips.length
-                    ? '<button type="button" class="btn-emerald" id="btnCopyAllFlowOmniB5">📋 Copiar todos los prompts (' + clips.length + ')</button>'
+                    ? '<button type="button" class="btn-violet" id="btnPolishFlowOmniB5" style="padding:10px 16px;font-size:0.86rem;font-weight:700;border-width:1px;"' + (isBusy ? ' disabled' : '') + '>' +
+                        (isBusy && busyAction === 'polish_video'
+                          ? '<span class="spinner"></span> Puliendo secuencia de prompts...'
+                          : '✨ Pulir secuencia de prompts') +
+                      '</button>' +
+                      '<button type="button" class="btn-emerald" id="btnCopyAllFlowOmniB5">📋 Copiar todos los prompts (' + clips.length + ')</button>'
                     : '') +
                 '</div>') +
           '</div>';
@@ -5791,7 +6313,10 @@
               ? '<div class="bridge-callout" style="border-color:rgba(16,185,129,0.45);background:rgba(16,185,129,0.1);color:#a7f3d0;">' +
                   '<strong>🎯 Planos del Paso 4 incluidos automáticamente en este prompt (' + clipShots.length + '):</strong> ' +
                   escapeHtml(clipShots.map(function (s) {
-                    return s.shotType + ' (' + s.cameraAngle + ', ' + s.cameraMovement + ')' + (s.momentEs ? ' — ' + s.momentEs : '');
+                    var label = s.customShotTextEs
+                      ? ('✨ Personalizado: ' + s.customShotTextEs)
+                      : (s.shotType + ' (' + s.cameraAngle + ', ' + s.cameraMovement + ')');
+                    return label + (s.momentEs ? ' — ' + s.momentEs : '');
                   }).join(' | ')) +
                 '</div>'
               : '';
@@ -5937,6 +6462,11 @@
         var btnGenFlow = document.getElementById('btnGenerateFlowOmniB5');
         if (btnGenFlow) {
           btnGenFlow.addEventListener('click', handleGenerateFlowOmniVideoPrompts);
+        }
+
+        var btnPolishFlow = document.getElementById('btnPolishFlowOmniB5');
+        if (btnPolishFlow) {
+          btnPolishFlow.addEventListener('click', handlePolishFlowOmniVideoPrompts);
         }
 
         var btnCopyAllFlow = document.getElementById('btnCopyAllFlowOmniB5');
