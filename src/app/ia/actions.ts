@@ -139,3 +139,26 @@ export async function recordExpressionGeneration(userRole?: string | null): Prom
         }
     }
 }
+
+export async function syncHotmartAccessForCurrentUser(): Promise<{ claimed: boolean; role?: string }> {
+  try {
+    const { cookies } = await import('next/headers');
+    const { createClient } = await import('@/lib/supabase/server');
+    const { claimPendingHotmartAccess } = await import('@/lib/hotmart-access');
+
+    const cookieStore = cookies();
+    const supabase = createClient(cookieStore);
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user?.id || !user.email) {
+      return { claimed: false };
+    }
+
+    return await claimPendingHotmartAccess(user.id, user.email);
+  } catch (error) {
+    console.error('[syncHotmartAccessForCurrentUser] Error:', error);
+    return { claimed: false };
+  }
+}

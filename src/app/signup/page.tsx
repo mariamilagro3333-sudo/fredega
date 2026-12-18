@@ -17,8 +17,8 @@ import {
 import { Input } from '@/components/ui/input';
 import { signupSchema, type SignupFormData } from '@/types';
 import { useAuth } from '@/context/auth-context';
-import { Eye, EyeOff, FileText } from 'lucide-react';
-import { IA_INSTRUCTIONS_PDF_URL } from '@/lib/ia-curriculum';
+import { Eye, EyeOff } from 'lucide-react';
+import { InstructionsModalButton } from '@/components/instructions-dialog';
 
 
 export default function SignupPage() {
@@ -47,17 +47,11 @@ export default function SignupPage() {
         <div className="text-center space-y-2">
           <h1 className="text-2xl sm:text-3xl font-bold font-headline">Crear una cuenta</h1>
           <p className="text-sm text-muted-foreground">
-            Al terminar tu registro pasarás a comprar tu acceso único al Curso de IA para habilitar automáticamente las descargas.
+            Al terminar tu registro pasarás a activar tu acceso único al Curso de IA para habilitar automáticamente las descargas.
           </p>
-          <a
-            href={IA_INSTRUCTIONS_PDF_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline pt-1"
-          >
-            <FileText className="h-3.5 w-3.5" />
-            Descargar instrucciones en PDF
-          </a>
+          <div className="pt-1">
+            <InstructionsModalButton variant="link" label="Ver instrucciones de acceso aquí" />
+          </div>
         </div>
 
         <Form {...form}>

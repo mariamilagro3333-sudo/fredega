@@ -7,8 +7,32 @@ export const IA_MODULE_2_DOWNLOAD_URL =
 export const IA_WHATSAPP_CHANNEL_URL =
   'https://whatsapp.com/channel/0029Vb9ptJvEAKWLbEBGNN10';
 
-export const IA_INSTRUCTIONS_PDF_URL =
-  '/01/ia/instrucciones.pdf';
+export const IA_ACCESS_INSTRUCTIONS = [
+  {
+    step: '01',
+    title: 'Regístrate con tu correo principal',
+    detail:
+      'Crea tu cuenta gratis en FredegaPro (o inicia sesión si ya tienes cuenta). Usa un correo electrónico al que tengas acceso directo.',
+  },
+  {
+    step: '02',
+    title: 'Elige tu medio de pago (Hotmart automático o Transferencia/Giro)',
+    detail:
+      'Si pagas por Hotmart (tarjeta, PayPal o internacional) usando el mismo correo de tu cuenta, tu acceso de por vida se activa automáticamente. Si pagas por Nequi, Daviplata, Bre-B o Western Union, envíanos tu comprobante por WhatsApp para activación manual.',
+  },
+  {
+    step: '03',
+    title: 'Descarga los módulos en tu cuenta',
+    detail:
+      'Una vez activo el acceso único, entra al Curso de IA y verás habilitados automáticamente todos los botones de descarga de módulos y el Canal de WhatsApp de actualizaciones.',
+  },
+  {
+    step: '04',
+    title: 'Qué necesitas para empezar',
+    detail:
+      'Solo un ordenador o laptop (no importa que sea de baja capacidad) y un teléfono o tablet. Todo funciona automatizado con Google Antigravity, sin prompts y sin experiencia previa.',
+  },
+] as const;
 
 export const IA_NO_PRO_EDITOR_NOTICE =
   'Todo automatizado con Google Antigravity: sin prompts complicados, sin pensar mucho y aunque no tengas experiencia previa';

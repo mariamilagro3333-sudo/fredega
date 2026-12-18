@@ -529,7 +529,11 @@ export function UsersTable() {
                                             onClick={() => handleDateEdit(user.id, 'membership_end_date', user.membership_end_date)}
                                         >
                                             <CalendarIcon className="h-3 w-3" />
-                                            {user.membership_end_date ? formatDate(user.membership_end_date) : "Sin fecha"}
+                                            {user.membership_end_date
+                                              ? new Date(user.membership_end_date).getUTCFullYear() >= 2090
+                                                ? 'De por vida'
+                                                : formatDate(user.membership_end_date)
+                                              : 'Sin fecha'}
                                         </Button>
                                     </PopoverTrigger>
                                     <PopoverContent className="w-auto p-0" align="start">

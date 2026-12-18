@@ -8,7 +8,6 @@ import {
   Crown,
   Download,
   ExternalLink,
-  FileText,
   LogIn,
   Sparkles,
   UserPlus,
@@ -24,8 +23,8 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
+import { InstructionsModalButton } from '@/components/instructions-dialog';
 import {
-  IA_INSTRUCTIONS_PDF_URL,
   IA_WHATSAPP_CHANNEL_URL,
   MEMBERSHIP_PAYMENT_CONFIG,
 } from '@/lib/ia-curriculum';
@@ -159,22 +158,11 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
             </Button>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <Button
-                asChild
-                size="sm"
-                variant="outline"
-                className="w-full h-auto min-h-10 py-2 px-3 rounded-xl border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200 font-bold uppercase tracking-wider text-[10px] whitespace-normal text-center leading-snug"
-              >
-                <a
-                  href={IA_INSTRUCTIONS_PDF_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-1.5"
-                >
-                  <FileText className="h-3.5 w-3.5 shrink-0" />
-                  <span>Instrucciones PDF</span>
-                </a>
-              </Button>
+              <InstructionsModalButton
+                variant="compact"
+                label="Ver Instrucciones"
+                className="w-full"
+              />
 
               <Button
                 asChild

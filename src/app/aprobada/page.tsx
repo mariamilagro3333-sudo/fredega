@@ -35,22 +35,22 @@ export default function PurchaseApprovedPage() {
                 <h3>¿Qué sigue ahora?</h3>
             </div>
             <p className="text-muted-foreground">
-                En pocos minutos quedará habilitado el acceso total a los módulos del curso en tu cuenta.
+                Nuestro sistema sincroniza tu compra en Hotmart al instante para activar tu acceso de por vida a todos los módulos del curso.
             </p>
             <div className="bg-muted/50 p-4 rounded-lg space-y-3 text-sm">
                 <p className="font-semibold text-foreground">Por favor, ten en cuenta lo siguiente para que el proceso sea exitoso:</p>
                 <ul className="space-y-2">
                     <li className="flex gap-3">
                         <div className="h-5 w-5 rounded-full bg-primary/20 text-primary flex items-center justify-center flex-shrink-0 text-[10px] font-bold">1</div>
-                        <p><strong>Registro previo:</strong> Asegúrate de que ya te has registrado en nuestra plataforma.</p>
+                        <p><strong>Mismo correo en Hotmart:</strong> Si ya tenías cuenta con el correo que usaste en Hotmart, tu acceso de por vida ya quedó habilitado automáticamente.</p>
                     </li>
                     <li className="flex gap-3">
                         <div className="h-5 w-5 rounded-full bg-primary/20 text-primary flex items-center justify-center flex-shrink-0 text-[10px] font-bold">2</div>
-                        <p><strong>Consistencia de datos:</strong> Es fundamental que tu cuenta en nuestra web esté vinculada al mismo correo electrónico que utilizaste para realizar el pago en Hotmart.</p>
+                        <p><strong>Si aún no te habías registrado:</strong> Regístrate ahora en FredegaPro usando ese mismo correo electrónico de Hotmart y el sistema te activará el curso automáticamente al ingresar.</p>
                     </li>
                     <li className="flex gap-3">
                         <div className="h-5 w-5 rounded-full bg-primary/20 text-primary flex items-center justify-center flex-shrink-0 text-[10px] font-bold">3</div>
-                        <p><strong>Activación manual:</strong> Si pasan varios minutos y aún no ves el acceso activo, no te preocupes; significa que el proceso se está validando manualmente.</p>
+                        <p><strong>Soporte directo:</strong> Si usaste un correo distinto o pasaron varios minutos sin activarse, escríbenos por WhatsApp y lo vinculamos de inmediato.</p>
                     </li>
                 </ul>
             </div>
@@ -59,10 +59,10 @@ export default function PurchaseApprovedPage() {
           <section className="space-y-4">
             <div className="flex items-center gap-2 text-primary font-bold text-xl border-b pb-2">
                 <MessageCircle className="h-6 w-6" />
-                <h3>¿Necesitas acelerar el proceso?</h3>
+                <h3>¿Usaste otro correo o necesitas ayuda?</h3>
             </div>
             <p className="text-muted-foreground">
-                Si el sistema tarda más de lo esperado, escríbenos por WhatsApp para que habilitemos tu acceso de inmediato:
+                Si necesitas vincular otro correo electrónico, escríbenos por WhatsApp con tu comprobante para habilitar tu acceso de inmediato:
             </p>
             <div>
                 <Button asChild variant="outline" className="w-full justify-center">
@@ -76,7 +76,7 @@ export default function PurchaseApprovedPage() {
                 <Info className="h-4 w-4" />
                 <AlertTitle>Nota sobre horarios</AlertTitle>
                 <AlertDescription>
-                    Si realizaste tu pago durante la madrugada en Colombia, activaremos manualmente tu acceso al amanecer.
+                    El soporte manual por WhatsApp atiende en horario de Colombia. Con el mismo correo de Hotmart la activación es automática las 24 horas.
                 </AlertDescription>
             </Alert>
           </section>
@@ -86,10 +86,10 @@ export default function PurchaseApprovedPage() {
           <section className="space-y-4">
             <div className="flex items-center gap-2 text-amber-500 font-bold text-xl border-b pb-2">
                 <AlertCircle className="h-6 w-6" />
-                <h3>¿Usaste un correo diferente o no te has registrado?</h3>
+                <h3>¿Aún no has creado tu cuenta?</h3>
             </div>
             <p className="text-muted-foreground">
-                Si realizaste el pago con un correo electrónico distinto al de tu cuenta actual o si aún no te has registrado, por favor regístrate ahora mismo con los datos correctos. El administrador será notificado y procederá a realizar el cruce de información para habilitar tu acceso.
+                Regístrate ahora mismo con el mismo correo que ingresaste en Hotmart y al iniciar sesión quedarás habilitado automáticamente.
             </p>
             <div className="flex justify-center pt-2">
                 <Button asChild size="lg" className="bg-amber-500 hover:bg-amber-600 text-white">
@@ -110,9 +110,9 @@ export default function PurchaseApprovedPage() {
                 </Link>
             </Button>
             <Button asChild className="w-full sm:w-auto">
-                <Link href="/account">
+                <Link href="/ia">
                     <CheckCircle2 className="mr-2 h-4 w-4" />
-                    Ver Mi Cuenta
+                    Ir al Curso de IA
                 </Link>
             </Button>
         </CardFooter>

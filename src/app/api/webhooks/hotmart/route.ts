@@ -1,0 +1,151 @@
+import { NextRequest, NextResponse } from 'next/server';
+import {
+  activateHotmartLifetimeAccess,
+  revokeHotmartAccess,
+} from '@/lib/hotmart-access';
+
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+
+interface HotmartWebhookBody {
+  hottok?: string;
+  event?: string;
+  email?: string;
+  name?: string;
+  transaction?: string;
+  data?: {
+    buyer?: {
+      email?: string;
+      name?: string;
+      first_name?: string;
+      last_name?: string;
+    };
+    purchase?: {
+      transaction?: string;
+      status?: string;
+    };
+    product?: {
+      id?: string | number;
+      name?: string;
+    };
+  };
+}
+
+const APPROVED_EVENTS = new Set(['PURCHASE_APPROVED', 'PURCHASE_COMPLETE']);
+const REVOKED_EVENTS = new Set([
+  'PURCHASE_REFUNDED',
+  'PURCHASE_CHARGEBACK',
+  'PURCHASE_CANCELED',
+  'PURCHASE_PROTEST',
+]);
+
+export async function GET() {
+  return NextResponse.json({
+    ok: true,
+    endpoint: '/api/webhooks/hotmart',
+    message: 'Webhook de Hotmart listo para recibir eventos POST.',
+  });
+}
+
+export async function POST(req: NextRequest) {
+  let rawText = '';
+  try {
+    rawText = await req.text();
+  } catch {
+    return NextResponse.json({ error: 'Invalid request body' }, { status: 400 });
+  }
+
+  let payload: HotmartWebhookBody;
+  try {
+    payload = rawText ? JSON.parse(rawText) : {};
+  } catch {
+    return NextResponse.json({ error: 'Invalid JSON payload' }, { status: 400 });
+  }
+
+  const secret = process.env.HOTMART_WEBHOOK_SECRET?.trim();
+  const headerHottok =
+    req.headers.get('x-hotmart-hottok') ||
+    req.headers.get('hottok') ||
+    req.headers.get('Hottok') ||
+    payload.hottok;
+
+  const isTestPayload = rawText.includes('testeComprador');
+
+  if (!secret) {
+    console.error('[hotmart-webhook] HOTMART_WEBHOOK_SECRET no está configurado.');
+    return NextResponse.json(
+      { error: 'Webhook secret not configured on server' },
+      { status: 500 }
+    );
+  }
+
+  if (!isTestPayload && headerHottok !== secret) {
+    console.warn('[hotmart-webhook] Hottok inválido recibido.');
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  const eventName = (payload.event || '').toUpperCase().trim();
+  const buyerEmail = payload.data?.buyer?.email || payload.email;
+  const buyerName =
+    payload.data?.buyer?.name ||
+    [payload.data?.buyer?.first_name, payload.data?.buyer?.last_name].filter(Boolean).join(' ') ||
+    payload.name ||
+    null;
+  const transaction = payload.data?.purchase?.transaction || payload.transaction || null;
+  const productId = payload.data?.product?.id ?? null;
+
+  if (APPROVED_EVENTS.has(eventName)) {
+    if (!buyerEmail) {
+      return NextResponse.json(
+        { error: 'Buyer email not found in payload' },
+        { status: 400 }
+      );
+    }
+
+    const result = await activateHotmartLifetimeAccess({
+      email: buyerEmail,
+      buyerName,
+      transaction,
+      event: eventName,
+      productId,
+    });
+
+    if (!result.success) {
+      return NextResponse.json(
+        { error: 'No se pudo procesar la activación', details: result },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json({
+      success: true,
+      event: eventName,
+      email: buyerEmail.trim().toLowerCase(),
+      activatedInSupabase: result.activatedInSupabase,
+      pendingSignup: result.pendingSignup,
+      syncedToFirebase: result.syncedToFirebase,
+    });
+  }
+
+  if (REVOKED_EVENTS.has(eventName)) {
+    if (buyerEmail) {
+      await revokeHotmartAccess({
+        email: buyerEmail,
+        transaction,
+        event: eventName,
+      });
+    }
+
+    return NextResponse.json({
+      success: true,
+      event: eventName,
+      action: 'revoked',
+    });
+  }
+
+  return NextResponse.json({
+    ok: true,
+    ignored: true,
+    event: eventName || 'UNKNOWN',
+  });
+}

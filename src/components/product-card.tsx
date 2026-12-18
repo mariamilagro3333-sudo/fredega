@@ -42,7 +42,7 @@ const SoftwareBadgeText = ({ category }: { category: 'after-effects' | 'premiere
 };
 
 export function ProductCard({ product, onProductClick }: ProductCardProps) {
-  const { triggerFreeDownloadFunnel } = useInscribe();
+  const { triggerFreeDownloadFunnel, isLoggedIn } = useInscribe();
   const [isHovered, setIsHovered] = useState(false);
   const [showHybridDialog, setShowHybridDialog] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -170,12 +170,16 @@ export function ProductCard({ product, onProductClick }: ProductCardProps) {
                 isHovered ? 'opacity-100' : 'opacity-0'
               }`}
             >
-              <p className="text-white text-xs font-semibold leading-tight line-clamp-2 pr-10 uppercase">
+              <p
+                className={`text-white text-xs font-semibold leading-tight line-clamp-2 uppercase ${
+                  hasAnyDownload && isLoggedIn ? 'pr-10' : 'pr-1'
+                }`}
+              >
                 {product.title}
               </p>
             </div>
 
-            {hasAnyDownload && (
+            {hasAnyDownload && isLoggedIn && (
               <div className="absolute bottom-2.5 right-2.5 z-30 pointer-events-auto">
                 <Button
                   variant="secondary"

@@ -15,27 +15,23 @@ const MembershipEmailInputSchema = z.object({
 export type MembershipEmailInput = z.infer<typeof MembershipEmailInputSchema>;
 
 export async function sendMembershipEmail(input: MembershipEmailInput): Promise<{ success: boolean; messageId?: string; }> {
-    const subject = "¡Tu membresía FredegaPro está activa!";
+    const subject = "¡Tu acceso de por vida al Curso de IA FredegaPro está activo!";
     const body = `
-      <p>¡Hola! 🎉</p>
-      <p>¡Felicidades y bienvenido a la membresía de Fredega Producciones! Estamos muy emocionados de tenerte a bordo y listos para potenciar tu creatividad al máximo.</p>
+      <p>¡Hola!</p>
+      <p>¡Felicidades y bienvenido al <strong>Curso de IA con Google Antigravity, Flow y Kling</strong> en FredegaPro!</p>
       
-      <h2 style="font-size: 1.5rem; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">¡Ahora tienes acceso total a todos los beneficios PRO!</h2>
+      <h2 style="font-size: 1.4rem; font-weight: bold; margin-top: 20px; margin-bottom: 10px;">Tu acceso único de por vida ya está habilitado</h2>
 
-      <p>A partir de ahora, tienes acceso exclusivo a todos los beneficios de ser miembro. Puedes iniciar sesión en <b>fredegapro.com</b> y empezar a disfrutar de:</p>
+      <p>Ya puedes iniciar sesión en <b>fredegapro.com/ia</b> y descargar automáticamente todos los módulos publicados y las actualizaciones futuras:</p>
       <ul>
-        <li>🎁 Descarga miles de plantillas exclusivas y Súper Packs de Drive.</li>
-        <li>✨ ¡Actualizaciones constantes! Más de 100 nuevos recursos cada mes.</li>
-        <li>🤖 Curso exclusivo de IA incluido.</li>
-        <li>🎬 Acceso a la descarga de todos los cursos sin publicidad.</li>
-        <li>📦 Descarga de todo el contenido del catálogo (Fuera de Drive).</li>
-        <li>🚀 Acceso a las últimas versiones de los programas Adobe, Davinci y otros para Windows.</li>
-        <li>🔥 Grupos exclusivos para miembros por WhatsApp.</li>
-        <li>📲 Asesoría y soporte por WhatsApp.</li>
+        <li>Marketing y publicidad automatizada, edición, motion graphics, VFX y viralización sin prompts.</li>
+        <li>Análisis de redes sociales, diseño web y gestión de datos automatizada con Google Antigravity.</li>
+        <li>Descargas directas de los módulos disponibles hoy y actualizaciones continuas de por vida.</li>
+        <li>Acceso al Canal de WhatsApp de actualizaciones y soporte.</li>
       </ul>
-      <p>¡No esperes más para explorar y descargar todo lo que necesites! Estamos aquí para ayudarte a crear proyectos increíbles.</p>
-      <p><b>Importante:</b> Puedes ver la fecha de caducidad de tu membresía ingresando a la plataforma y visitando la sección <b>"Mi Cuenta"</b> en tu perfil.</p>
-      <p>¡A crear se ha dicho!<br>El equipo de Fredega Producciones</p>
+      <p>Recuerda que solo necesitas un ordenador o laptop (incluso de baja capacidad) y un teléfono o tablet para empezar.</p>
+      <p><b>Vigencia:</b> Tu acceso es <b>de por vida</b> (sin pagos mensuales ni vencimiento). Puedes verificarlo en la sección <b>"Mi Cuenta"</b> dentro de fredegapro.com.</p>
+      <p>¡A crear se ha dicho!<br>El equipo de FredegaPro</p>
     `;
 
     const emailPayload: EmailPayload = {

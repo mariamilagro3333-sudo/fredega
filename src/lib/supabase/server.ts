@@ -1,5 +1,6 @@
 
 import { createServerClient, type CookieOptions } from '@supabase/ssr'
+import { createClient as createSupabaseJsClient } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
 
 export function createClient(cookieStore: ReturnType<typeof cookies>) {
@@ -26,6 +27,23 @@ export function createClient(cookieStore: ReturnType<typeof cookies>) {
                         console.error('Supabase server cookie remove error:', error);
                     }
                 },
+            },
+        }
+    )
+}
+
+export function createServiceRoleClient() {
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+        throw new Error('Supabase URL or Service Role Key are not defined in environment variables.')
+    }
+
+    return createSupabaseJsClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL,
+        process.env.SUPABASE_SERVICE_ROLE_KEY,
+        {
+            auth: {
+                autoRefreshToken: false,
+                persistSession: false,
             },
         }
     )

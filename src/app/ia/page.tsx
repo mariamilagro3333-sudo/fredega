@@ -15,17 +15,16 @@ import {
   BookOpen,
   Mail,
   Sparkles,
-  FileText,
 } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { useInscribe } from '@/components/inscribe-context';
 import { IaDemosCarousel } from '@/components/ia-demos-carousel';
 import { IaNanoBananaAndAppHighlight } from '@/components/prompt-generator-cta';
+import { InstructionsInlineSection, InstructionsModalButton } from '@/components/instructions-dialog';
 import {
   IA_CURRICULUM_MODULES,
   IA_COURSE_REQUIREMENTS,
-  IA_INSTRUCTIONS_PDF_URL,
   IA_MODULE_1_DOWNLOAD_URL,
   IA_MODULE_2_DOWNLOAD_URL,
   IA_NO_PRO_EDITOR_NOTICE,
@@ -265,15 +264,11 @@ export default function IACoursePromoPage() {
           </div>
 
           <div className="flex items-center justify-center pt-1 text-xs text-gray-300">
-            <a
-              href={IA_INSTRUCTIONS_PDF_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-emerald-300 transition-colors"
-            >
-              <FileText className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-              <span>Descargar guía de instrucciones en PDF</span>
-            </a>
+            <InstructionsModalButton
+              variant="link"
+              label="Ver instrucciones paso a paso aquí"
+              className="text-emerald-300 hover:text-emerald-200"
+            />
           </div>
         </div>
       </section>
@@ -286,7 +281,7 @@ export default function IACoursePromoPage() {
         />
       </section>
 
-      {/* CAPACIDADES DE ANTIGRAVITY + REQUISITOS + TEMARIO */}
+      {/* CAPACIDADES DE ANTIGRAVITY + REQUISITOS + INSTRUCCIONES + TEMARIO */}
       <section className="container max-w-6xl mx-auto pb-16 px-4 md:px-6 space-y-16">
         <IaNanoBananaAndAppHighlight />
 
@@ -331,6 +326,9 @@ export default function IACoursePromoPage() {
             })}
           </div>
         </div>
+
+        {/* INSTRUCCIONES DIRECTAMENTE EN LA WEB */}
+        <InstructionsInlineSection />
 
         {/* TEMARIO COMPLETO */}
         <div id="temario" className="scroll-mt-24 space-y-8">
@@ -404,7 +402,7 @@ export default function IACoursePromoPage() {
             Da el salto a la automatización con Google Antigravity
           </h2>
           <p className="text-sm md:text-base text-gray-300 max-w-xl mx-auto">
-            Te registras, compras el acceso único y se habilitan automáticamente los botones para descargar los módulos.
+            Te registras, activas el acceso único y se habilitan automáticamente los botones para descargar los módulos.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-3 pt-1">
             <Button
@@ -415,17 +413,10 @@ export default function IACoursePromoPage() {
               <Crown className="mr-2 h-4 w-4 shrink-0" />
               <span>Ver Información de Acceso</span>
             </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="h-auto min-h-12 py-3 px-6 rounded-xl border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold uppercase tracking-widest text-xs whitespace-normal text-center"
-            >
-              <a href={IA_INSTRUCTIONS_PDF_URL} target="_blank" rel="noopener noreferrer">
-                <FileText className="mr-2 h-4 w-4 text-emerald-400 shrink-0" />
-                <span>Instrucciones PDF</span>
-              </a>
-            </Button>
+            <InstructionsModalButton
+              label="Ver Instrucciones"
+              className="h-auto min-h-12 py-3 px-6 rounded-xl border-white/20 bg-white/5 hover:bg-white/10 text-white"
+            />
           </div>
         </Card>
       </section>

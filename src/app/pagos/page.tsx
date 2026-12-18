@@ -4,10 +4,11 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Info, CreditCard, Smartphone, Globe, ScrollText, AlertTriangle, Mail, MessageCircle, Building, FileText } from 'lucide-react';
+import { Info, CreditCard, Smartphone, Globe, ScrollText, AlertTriangle, Mail, MessageCircle, Building } from 'lucide-react';
 import { PaymentMethods } from '@/components/payment-methods';
 import { ScrollAnchor } from '@/components/scroll-anchor';
-import { IA_INSTRUCTIONS_PDF_URL, MEMBERSHIP_PAYMENT_CONFIG } from '@/lib/ia-curriculum';
+import { MEMBERSHIP_PAYMENT_CONFIG } from '@/lib/ia-curriculum';
+import { InstructionsModalButton } from '@/components/instructions-dialog';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -37,24 +38,14 @@ export default function PaymentsPage() {
     <div className="container mx-auto py-12 px-4 md:px-6">
       <section className="text-center mb-12 max-w-3xl mx-auto">
         <h1 className="text-4xl md:text-5xl font-extrabold tracking-tighter">
-          Adquiere aquí tu membresía de por vida
+          Adquiere aquí tu acceso de por vida
         </h1>
         <p className="text-lg text-muted-foreground mt-4">
           Un solo pago único para toda la vida: <strong>{MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars}</strong> o{' '}
           <strong>{MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}</strong> en Colombia.
         </p>
-        <div className="mt-5">
-          <Button
-            asChild
-            variant="outline"
-            size="lg"
-            className="rounded-xl border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 font-bold"
-          >
-            <a href={IA_INSTRUCTIONS_PDF_URL} target="_blank" rel="noopener noreferrer">
-              <FileText className="mr-2 h-4 w-4" />
-              Descargar Instrucciones PDF para hacerse miembro
-            </a>
-          </Button>
+        <div className="mt-5 flex justify-center">
+          <InstructionsModalButton label="Ver Instrucciones Paso a Paso" />
         </div>
       </section>
 

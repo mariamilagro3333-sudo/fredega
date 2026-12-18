@@ -140,10 +140,10 @@ export function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent side="left" className="w-[300px] bg-[#020617] text-white border-r-white/10 p-0 flex flex-col">
-              <SheetHeader className="p-6 border-b border-white/10">
+              <SheetHeader className="px-5 py-4 border-b border-white/10">
                 <SheetClose asChild>
-                  <Link href="/" className="flex items-center justify-center gap-2.5">
-                    <Image src="/Logo completo blanco.png" alt="FredegaPro" width={54} height={54} unoptimized className="h-13 w-auto object-contain" />
+                  <Link href="/" className="flex items-center justify-center">
+                    <Image src="/Logo completo blanco.png" alt="FredegaPro" width={140} height={40} unoptimized className="h-10 w-auto max-w-[140px] object-contain" />
                   </Link>
                 </SheetClose>
                 <SheetTitle className="sr-only">Menú Principal</SheetTitle>

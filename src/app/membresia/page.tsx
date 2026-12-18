@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   CreditCard,
   Crown,
-  FileText,
   Globe,
   MessageCircle,
   Smartphone,
@@ -27,12 +26,10 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { IaCourseSpotlight } from '@/components/ia-course-spotlight';
+import { InstructionsInlineSection, InstructionsModalButton } from '@/components/instructions-dialog';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/context/auth-context';
-import {
-  IA_INSTRUCTIONS_PDF_URL,
-  MEMBERSHIP_PAYMENT_CONFIG,
-} from '@/lib/ia-curriculum';
+import { MEMBERSHIP_PAYMENT_CONFIG } from '@/lib/ia-curriculum';
 
 const accessBenefits = [
   'Acceso de por vida al Curso de IA con un solo pago único (sin mensualidades)',
@@ -119,17 +116,10 @@ export default function CourseAccessPage() {
               <Crown className="mr-2 h-4 w-4 shrink-0" />
               <span>{hasAccess ? 'Ver Medios de Pago' : 'Ir a Medios de Pago'}</span>
             </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="h-auto min-h-12 py-3.5 w-full sm:w-auto px-6 rounded-2xl border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold uppercase tracking-wider text-xs"
-            >
-              <a href={IA_INSTRUCTIONS_PDF_URL} target="_blank" rel="noopener noreferrer">
-                <FileText className="mr-2 h-4 w-4 text-emerald-400 shrink-0" />
-                <span>Instrucciones PDF</span>
-              </a>
-            </Button>
+            <InstructionsModalButton
+              label="Ver Instrucciones"
+              className="h-auto min-h-12 py-3.5 w-full sm:w-auto px-6 rounded-2xl border-white/20 bg-white/5 hover:bg-white/10 text-white"
+            />
           </div>
         </div>
       </section>
@@ -321,6 +311,9 @@ export default function CourseAccessPage() {
             ))}
           </div>
         </section>
+
+        {/* INSTRUCCIONES DIRECTAMENTE EN LA WEB */}
+        <InstructionsInlineSection />
 
         {/* PREGUNTAS FRECUENTES */}
         <section className="max-w-3xl mx-auto space-y-6">

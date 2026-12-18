@@ -295,6 +295,9 @@ function AccountDashboard() {
     return format(new Date(dateString), 'dd \'de\' MMMM \'de\' yyyy', { locale: es });
   };
 
+  const isLifetimeEnd =
+    !!membershipEndDate && new Date(membershipEndDate).getUTCFullYear() >= 2090;
+
   return (
     <div className="container mx-auto py-10 space-y-8">
         <Card>
@@ -345,7 +348,11 @@ function AccountDashboard() {
                         </div>
                          <div>
                           <p className="font-medium">Vigencia:</p>
-                          <p className="text-muted-foreground">{membershipEndDate ? formatDate(membershipEndDate) : 'Acceso de por vida'}</p>
+                          <p className="text-muted-foreground">
+                            {isLifetimeEnd || !membershipEndDate
+                              ? 'Acceso de por vida (Sin vencimiento)'
+                              : formatDate(membershipEndDate)}
+                          </p>
                         </div>
                     </div>
                   )}

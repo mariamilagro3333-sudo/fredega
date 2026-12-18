@@ -64,14 +64,14 @@ Deno.serve(async (req) => {
     }
 
     const startDate = new Date();
-    const endDate = add(startDate, { years: 1 });
+    const lifetimeEndDate = '2099-12-31T23:59:59.000Z';
 
     const { error: updateError } = await supabaseAdmin
       .from('usuarios')
       .update({ 
         role: 'miembro',
         membership_start_date: formatISO(startDate),
-        membership_end_date: formatISO(endDate),
+        membership_end_date: lifetimeEndDate,
       })
       .eq('id', user.id);
       

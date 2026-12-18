@@ -10,6 +10,7 @@ import type { User, Session } from '@supabase/supabase-js';
 import { sendWelcomeEmail } from '@/ai/flows/welcome-email-flow';
 import { sendMembershipEmail } from '@/ai/flows/membership-email-flow';
 import { sendNewUserAdminNotification } from '@/ai/flows/new-user-admin-notification-flow';
+import { syncHotmartAccessForCurrentUser } from '@/app/ia/actions';
 
 interface AuthContextType {
   user: User | null;
@@ -87,7 +88,19 @@ export function AuthProvider({ children, serverSession }: { children: ReactNode,
     const manageSession = async (session: Session | null) => {
         const currentUser = session?.user ?? null;
         setUser(currentUser);
-        const newRol = await fetchUserRole(currentUser?.id);
+        let newRol = await fetchUserRole(currentUser?.id);
+
+        if (currentUser && newRol !== 'miembro' && newRol !== 'admin') {
+            try {
+                const claimResult = await syncHotmartAccessForCurrentUser();
+                if (claimResult.claimed) {
+                    newRol = 'miembro';
+                }
+            } catch (e) {
+                console.error('Error claiming Hotmart access:', e);
+            }
+        }
+
         setRol(newRol);
 
         // Check for role upgrade to trigger membership email
@@ -177,25 +190,36 @@ export function AuthProvider({ children, serverSession }: { children: ReactNode,
       return;
     }
     
+    let claimedOnSignup = false;
     if (signupData.user) {
-        // Enviar correos después de un registro exitoso.
-        // AHORA SE ESPERAN (AWAIT) PARA ASEGURAR QUE SE ENVÍEN CORRECTAMENTE
         try {
-            await Promise.all([
+            const [claimResult] = await Promise.all([
+                syncHotmartAccessForCurrentUser(),
                 sendWelcomeEmail({ firstName, email }),
                 sendNewUserAdminNotification({ firstName, lastName, email })
             ]);
+            if (claimResult?.claimed) {
+                claimedOnSignup = true;
+                setRol('miembro');
+            }
         } catch (err) {
-            console.error("Error al enviar correos después del registro:", err);
+            console.error("Error post-registro:", err);
         }
     }
-    
-    toast({
-        title: '¡Cuenta Creada!',
-        description: 'Registro completado. Ahora elige tu membresía para acceder al curso y a todos los recursos.',
-    });
-    
-    router.push('/membresia');
+
+    if (claimedOnSignup) {
+        toast({
+            title: '¡Acceso al Curso de IA Activado!',
+            description: 'Detectamos tu pago en Hotmart y habilitamos automáticamente las descargas del curso.',
+        });
+        router.push('/ia');
+    } else {
+        toast({
+            title: '¡Cuenta Creada!',
+            description: 'Registro completado. Ahora puedes elegir tu medio de pago para activar el Curso de IA.',
+        });
+        router.push('/membresia');
+    }
   };
 
   const logout = async () => {
