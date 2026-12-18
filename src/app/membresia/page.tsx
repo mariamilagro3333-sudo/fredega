@@ -100,7 +100,7 @@ export default function MembershipPage() {
       {/* 1. CABECERA COMPACTA CON BOTÓN PRINCIPAL COMPRAR MEMBRESÍA */}
       <section className="relative w-full py-12 md:py-20 overflow-hidden flex items-center justify-center bg-black border-b border-white/10">
         <video
-          src="https://media.fredegapro.com/01/catalogo/PANORAMICO.mp4"
+          src="/01/catalogo/PANORAMICO.mp4"
           autoPlay
           muted
           loop

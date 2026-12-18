@@ -82,7 +82,7 @@ export function ProductDetailDialog({ product, isOpen, onOpenChange, onProductSe
         {/* BANNER SUPERIOR CON VIDEO PANORÁMICO */}
         <div className="relative w-full h-32 md:h-48 overflow-hidden flex items-center justify-center">
             <video 
-                src="https://media.fredegapro.com/01/catalogo/PANORAMICO.mp4" 
+                src="/01/catalogo/PANORAMICO.mp4" 
                 autoPlay muted loop playsInline 
                 className="absolute inset-0 w-full h-full object-cover opacity-30"
             />
@@ -233,7 +233,7 @@ export function ProductDetailDialog({ product, isOpen, onOpenChange, onProductSe
                 >
                     <div className="aspect-[21/9] relative rounded-xl overflow-hidden border-2 border-primary/40 bg-black shadow-lg">
                         <video 
-                            src="https://media.fredegapro.com/01/catalogo/PANORAMICO2.mp4" 
+                            src="/01/catalogo/PANORAMICO2.mp4" 
                             autoPlay muted loop playsInline 
                             className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-all"
                         />

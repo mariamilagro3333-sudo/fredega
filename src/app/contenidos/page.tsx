@@ -156,7 +156,7 @@ function ContenidosPageContent() {
             {(activeSuperPack || activeCategory === 'all') && (
                 <div id="descarga-seccion" className="scroll-mt-28 relative w-full rounded-[2.5rem] overflow-hidden border-2 border-primary/20 shadow-2xl animate-in zoom-in-95 duration-500">
                     <video 
-                        src="https://media.fredegapro.com/01/catalogo/PANORAMICO.mp4" 
+                        src="/01/catalogo/PANORAMICO.mp4" 
                         autoPlay muted loop playsInline 
                         className="absolute inset-0 w-full h-full object-cover opacity-40"
                     />
@@ -347,7 +347,7 @@ function ContenidosPageContent() {
                   onClick={() => router.push('/ia')}
                 >
                     <video 
-                        src="https://media.fredegapro.com/01/catalogo/PANORAMICO2.mp4" 
+                        src="/01/catalogo/PANORAMICO2.mp4" 
                         autoPlay muted loop playsInline 
                         className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity"
                     />

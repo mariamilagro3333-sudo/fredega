@@ -145,7 +145,7 @@ export default function ServicesPage() {
         <div className="grid md:grid-cols-2 gap-8 items-center">
             <div className="flex justify-center items-center">
               <Image
-                src="https://media.fredegapro.com/2025/09/Historia-De-Instagram-Agencia-De-Marketing-Profesional-Moderno-Violeta-1-scaled.png"
+                src="/2025/09/Historia-De-Instagram-Agencia-De-Marketing-Profesional-Moderno-Violeta-1-scaled.png"
                 alt="Freddy De La Hoz Garizábalo"
                 width={500}
                 height={500}

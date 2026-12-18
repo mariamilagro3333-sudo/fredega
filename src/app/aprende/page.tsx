@@ -68,7 +68,7 @@ export default function AprendePage() {
       {/* HERO SECCIÓN APRENDE IA */}
       <section className="relative w-full py-20 md:py-32 overflow-hidden flex items-center justify-center">
         <video 
-            src="https://media.fredegapro.com/01/catalogo/PANORAMICO2.mp4" 
+            src="/01/catalogo/PANORAMICO2.mp4" 
             autoPlay muted loop playsInline 
             className="absolute inset-0 w-full h-full object-cover opacity-40 scale-105"
         />

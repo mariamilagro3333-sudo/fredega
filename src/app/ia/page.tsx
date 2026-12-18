@@ -291,7 +291,7 @@ export default function IACoursePromoPage() {
       {/* HERO SECTION CINEMÁTICO */}
       <section className="relative w-full py-14 md:py-24 overflow-hidden flex items-center justify-center">
         <video
-          src="https://media.fredegapro.com/01/catalogo/PANORAMICO2.mp4"
+          src="/01/catalogo/PANORAMICO2.mp4"
           autoPlay
           muted
           loop
@@ -598,7 +598,7 @@ export default function IACoursePromoPage() {
           </div>
           <div className="relative aspect-video rounded-3xl overflow-hidden border-2 border-primary/20 shadow-2xl group">
             <video
-              src="https://media.fredegapro.com/01/catalogo/PANORAMICO2.mp4"
+              src="/01/catalogo/PANORAMICO2.mp4"
               autoPlay
               muted
               loop

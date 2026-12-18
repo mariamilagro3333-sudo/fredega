@@ -20,7 +20,7 @@ export function Hero() {
     <div className="relative w-full min-h-[82vh] py-14 md:py-20 overflow-hidden flex items-center justify-center bg-black">
       {/* VIDEO PANORÁMICO DE FONDO */}
       <video 
-        src="https://media.fredegapro.com/01/catalogo/PANORAMICO2.mp4" 
+        src="/01/catalogo/PANORAMICO2.mp4" 
         autoPlay muted loop playsInline 
         className="absolute inset-0 w-full h-full object-cover opacity-55 scale-105"
       />

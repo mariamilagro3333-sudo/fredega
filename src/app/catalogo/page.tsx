@@ -155,7 +155,7 @@ function CatalogContent() {
 
       <header className="container mx-auto px-4 pt-6 md:pt-12">
         <div className="flex justify-center mb-4 px-1">
-          <img src="https://media.fredegapro.com/01/catalogo/logoh.png" alt="Logo Fredega" className="h-14 object-contain" />
+          <img src="/01/catalogo/logoh.png" alt="Logo Fredega" className="h-14 object-contain" />
         </div>
 
         <div className="max-w-xl mx-auto mb-10 relative group">

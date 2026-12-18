@@ -60,7 +60,7 @@ export default function CatalogosPage() {
         <div className="flex justify-center mb-4 px-1">
           <div className="relative w-full max-w-[450px] md:max-w-[320px] aspect-[3/1]">
             <img
-              src="https://media.fredegapro.com/01/catalogo/logoh.png"
+              src="/01/catalogo/logoh.png"
               alt="Logo Fredega"
               className="w-full h-full object-contain"
             />
@@ -273,7 +273,7 @@ export default function CatalogosPage() {
             <div className="flex justify-center">
               <div className="relative w-40 h-14">
                 <img
-                    src="https://media.fredegapro.com/01/catalogo/logoh.png"
+                    src="/01/catalogo/logoh.png"
                     alt="Fredega Producciones"
                     className="w-full h-full object-contain opacity-80"
                 />

@@ -134,7 +134,7 @@ export function Footer() {
           </div>
           <div className="flex justify-center items-center">
             <Image 
-              src="https://media.fredegapro.com/2025/01/Freddy-1.png"
+              src="/2025/01/Freddy-1.png"
               alt="Fredega"
               width={400}
               height={400}

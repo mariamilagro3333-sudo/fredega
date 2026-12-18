@@ -262,7 +262,7 @@ function HomePageContent() {
                 onClick={() => router.push('/ia')}
             >
                 <video 
-                    src="https://media.fredegapro.com/01/catalogo/PANORAMICO2.mp4" 
+                    src="/01/catalogo/PANORAMICO2.mp4" 
                     autoPlay muted loop playsInline 
                     className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity"
                 />
@@ -303,7 +303,7 @@ function HomePageContent() {
                   onClick={() => isMember ? router.push('/descargapro') : router.push('/membresia')}
                 >
                     <video 
-                        src="https://media.fredegapro.com/01/catalogo/PANORAMICO.mp4" 
+                        src="/01/catalogo/PANORAMICO.mp4" 
                         autoPlay muted loop playsInline 
                         className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity"
                     />

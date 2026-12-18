@@ -1,7 +1,7 @@
 
 import type { CatalogProduct } from '@/types';
 
-const BASE_URL = "https://media.fredegapro.com/01/catalogo/";
+const BASE_URL = "/01/catalogo/";
 const getMediaUrl = (filename: string) => `${BASE_URL}${filename.replace(/ /g, '%20').replace(/\(/g, '%28').replace(/\)/g, '%29')}`;
 
 export const catalogo5: CatalogProduct[] = [

@@ -49,7 +49,7 @@ export default function CataredesPage() {
       <header className="container mx-auto px-4 pt-6 md:pt-12">
         <div className="flex justify-center mb-8 px-1">
           <img
-            src="https://media.fredegapro.com/01/catalogo/logoh.png"
+            src="/01/catalogo/logoh.png"
             alt="Logo Fredega"
             className="object-contain w-full max-w-[450px] md:max-w-[320px] transition-all"
           />

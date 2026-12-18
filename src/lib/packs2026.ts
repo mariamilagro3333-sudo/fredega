@@ -5,8 +5,8 @@ export const packs2026: Product[] = [
     id: 22002,
     title: 'Maestría en Edición e Inteligencia Artificial 2026 (Versión Celular)',
     slug: 'maestria-edicion-ia-2026',
-    coverImage: 'https://media.fredegapro.com/01/max.jpg',
-    videoUrl: 'https://media.fredegapro.com/01/catalogo/PANORAMICO2.mp4',
+    coverImage: '/01/max.jpg',
+    videoUrl: '/01/catalogo/PANORAMICO2.mp4',
     downloadUrl: '/ia',
     categories: ['after-effects', 'premiere', 'davinci-resolve', 'exclusivos-miembros', 'packs'],
     description: '¡YA DISPONIBLE PARA DESCARGAR! Domina la IA y la edición profesional 100% desde tu teléfono, tablet u ordenador. Optimizado para dispositivos de gama media con resultados reales en 4K.',
@@ -22,8 +22,8 @@ export const packs2026: Product[] = [
     id: 22001,
     title: 'Pack de 70 plantillas Mundial de Fútbol 2026',
     slug: 'pack-70-plantillas-mundial-futbol-2026',
-    coverImage: 'https://media.fredegapro.com/01/miniaturas/mundial.PNG',
-    videoUrl: 'https://media.fredegapro.com/01/videos/mundial.mp4',
+    coverImage: '/01/miniaturas/mundial.PNG',
+    videoUrl: '/01/videos/mundial.mp4',
     downloadLinks: [
       { 
         label: 'Paquete gratuito (07 plantillas)', 

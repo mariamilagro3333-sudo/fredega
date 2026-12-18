@@ -29,7 +29,7 @@ const HojadevidaPage = () => {
                 <div className="flex justify-center lg:justify-end">
                     <div className="relative w-40 h-40">
                          <Image
-                            src="https://media.fredegapro.com/01/Image_4.png"
+                            src="/01/Image_4.png"
                             alt="Fredy De La Hoz"
                             fill
                             className="rounded-full object-cover border-4 border-primary shadow-lg"

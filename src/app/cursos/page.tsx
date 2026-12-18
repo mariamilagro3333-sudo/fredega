@@ -371,7 +371,7 @@ function CoursesPageContent() {
         {/* VIDEO HEADER CINEMÁTICO */}
         <section className="relative w-full h-[50vh] md:h-[60vh] overflow-hidden flex items-center justify-center">
             <video 
-                src="https://media.fredegapro.com/01/catalogo/PANORAMICO.mp4" 
+                src="/01/catalogo/PANORAMICO.mp4" 
                 autoPlay muted loop playsInline 
                 className="absolute inset-0 w-full h-full object-cover opacity-60 scale-105"
             />

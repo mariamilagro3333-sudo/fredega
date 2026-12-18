@@ -99,7 +99,7 @@ function MarkeProContent() {
       <header className="bg-[#020617] border-b border-white/10 p-4">
         <div className="container mx-auto max-md space-y-4">
           <div className="flex justify-center">
-            <img src="https://media.fredegapro.com/01/catalogo/logoh.png" alt="Logo Fredega" className="h-10 object-contain" />
+            <img src="/01/catalogo/logoh.png" alt="Logo Fredega" className="h-10 object-contain" />
           </div>
           <div className="relative group">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-500 group-focus-within:text-primary transition-colors" />

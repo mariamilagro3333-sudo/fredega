@@ -8,7 +8,7 @@ export const IA_WHATSAPP_CHANNEL_URL =
   'https://whatsapp.com/channel/0029Vb9ptJvEAKWLbEBGNN10';
 
 export const IA_INSTRUCTIONS_PDF_URL =
-  'https://media.fredegapro.com/01/ia/instrucciones.pdf';
+  '/01/ia/instrucciones.pdf';
 
 export const IA_NO_PRO_EDITOR_NOTICE =
   'No necesitas un programa de edición profesional para realizar este curso';

@@ -86,7 +86,7 @@ function IaPromoBannerContent({ className }: { className?: string }) {
       )}
     >
       <video
-        src="https://media.fredegapro.com/01/catalogo/PANORAMICO2.mp4"
+        src="/01/catalogo/PANORAMICO2.mp4"
         autoPlay
         muted
         loop
