@@ -96,10 +96,10 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
               <Crown className="h-5 w-5" />
             </div>
             <DialogTitle className="text-base sm:text-xl font-black uppercase tracking-tight text-white leading-tight">
-              Accede al Curso de IA de por Vida
+              Compra el Acceso al Curso de IA
             </DialogTitle>
             <DialogDescription className="text-xs text-gray-300 leading-relaxed max-w-sm">
-              La membresía de pago único te da acceso ilimitado para siempre al Curso de IA con Antigravity, Google Flow y Kling (edición, reels, motion graphics, presentaciones y plan de marketing). Todos los recursos clásicos ya son gratis.
+              Te registras, compras el acceso único de por vida y automáticamente se habilitan los botones para descargar todos los módulos (Antigravity, Google Flow, Kling) y el Generador de Prompts. Todo lo demás en la web es gratis.
             </DialogDescription>
           </DialogHeader>
 
@@ -128,7 +128,7 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
               >
                 <Link href="/signup" className="flex items-center justify-center gap-2">
                   <UserPlus className="h-4 w-4 shrink-0" />
-                  <span>Crear Cuenta y Activar Acceso</span>
+                  <span>1. Registrarse y Comprar Acceso</span>
                 </Link>
               </Button>
             ) : (
@@ -140,7 +140,7 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
               >
                 <Link href="/membresia" className="flex items-center justify-center gap-2">
                   <Crown className="h-4 w-4 shrink-0" />
-                  <span>Comprar Membresía de por Vida</span>
+                  <span>Comprar Acceso al Curso</span>
                 </Link>
               </Button>
             )}
@@ -195,32 +195,47 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
 
       {/* Embudo post-descarga gratuita hacia el Curso de IA */}
       <Dialog open={isFunnelOpen} onOpenChange={setIsFunnelOpen}>
-        <DialogContent className="w-[calc(100vw-1.5rem)] max-w-md bg-[#020617] border border-primary/40 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl">
-          <DialogHeader className="space-y-2 text-left">
-            <Badge className="w-fit bg-emerald-500 text-black font-black uppercase text-[10px] tracking-widest px-2.5 py-0.5">
-              Descarga Gratuita Lista
+        <DialogContent className="w-[calc(100vw-1rem)] max-w-lg max-h-[88dvh] overflow-y-auto bg-[#020617] border border-primary/40 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl">
+          <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-white/10">
+            <img
+              src="/01/ia/antigravity-studio.jpg"
+              alt="Curso de IA con Google Antigravity"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-transparent to-transparent" />
+            <Badge className="absolute top-3 left-3 bg-emerald-500 text-black font-black uppercase text-[10px] tracking-widest px-2.5 py-0.5">
+              ✓ Descarga Gratuita Lista
             </Badge>
+          </div>
+
+          <DialogHeader className="space-y-1.5 text-left">
             <DialogTitle className="text-lg sm:text-xl font-black uppercase tracking-tight text-white leading-snug">
               {funnelResourceTitle
                 ? `Abrimos tu descarga: ${funnelResourceTitle}`
                 : 'Tu descarga gratuita se abrió en otra pestaña'}
             </DialogTitle>
             <DialogDescription className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-              ¿Quieres ir más allá de las plantillas y crear{' '}
+              ¿Quieres aprender a producir{' '}
               <strong className="text-white">
-                videos, reels virales, motion graphics, presentaciones y planes de marketing
+                edición de video, reels virales, motion graphics, presentaciones y planes de marketing
               </strong>{' '}
-              con IA desde Antigravity, Google Flow y Kling?
+              con IA desde Google Antigravity, Flow y Kling?
             </DialogDescription>
           </DialogHeader>
 
-          <div className="rounded-2xl border border-primary/30 bg-primary/10 p-4 space-y-1">
-            <p className="text-[11px] font-black uppercase tracking-wider text-primary">
-              Curso de IA · Acceso de por Vida
-            </p>
-            <p className="text-xs text-gray-200">
-              Un solo pago único de {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars} ({MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}). Sin mensualidades.
-            </p>
+          <div className="grid grid-cols-3 gap-2 text-[11px]">
+            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-2.5">
+              <p className="font-black text-primary uppercase">1. Registro</p>
+              <p className="text-gray-400">Creas tu cuenta</p>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-2.5">
+              <p className="font-black text-primary uppercase">2. Acceso</p>
+              <p className="text-gray-400">Pago único $18 USD</p>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-2.5">
+              <p className="font-black text-emerald-400 uppercase">3. Módulos</p>
+              <p className="text-gray-400">Descarga inmediata</p>
+            </div>
           </div>
 
           <div className="flex flex-col gap-2 pt-1">
@@ -232,7 +247,7 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
             >
               <Link href="/ia">
                 <Sparkles className="mr-2 h-4 w-4" />
-                Ver Demos y Curso de IA
+                Ver Demos y Temario del Curso IA
               </Link>
             </Button>
             <Button
@@ -242,10 +257,10 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
               onClick={() => setIsFunnelOpen(false)}
               className="w-full h-10 rounded-xl border-white/15 bg-white/5 hover:bg-white/10 text-white font-bold uppercase tracking-wider text-[11px]"
             >
-              <a href="/ia" target="_blank" rel="noopener noreferrer">
-                <ExternalLink className="mr-2 h-3.5 w-3.5" />
-                Abrir Curso IA en nueva pestaña
-              </a>
+              <Link href="/membresia">
+                <Crown className="mr-2 h-3.5 w-3.5 text-emerald-400" />
+                Comprar Acceso ({MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars} · {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop})
+              </Link>
             </Button>
           </div>
         </DialogContent>
@@ -318,16 +333,16 @@ export function MobileInscribeBar() {
           {isMember ? (
             <>
               <Download className="h-4 w-4" />
-              <span>Ir al Curso de IA</span>
+              <span>Descargar Módulos IA</span>
             </>
           ) : isLoggedIn ? (
             <>
               <Crown className="h-4 w-4" />
-              <span>Activar Acceso de por Vida</span>
+              <span>Comprar Acceso al Curso</span>
             </>
           ) : (
             <>
-              <span>Acceder al Curso de IA</span>
+              <span>Comprar Acceso ($18 USD)</span>
               <ArrowRight className="h-4 w-4" />
             </>
           )}

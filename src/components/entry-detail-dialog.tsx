@@ -1,30 +1,26 @@
 'use client';
 
-import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import type { Entry } from '@/types';
 import { VideoPlayer } from './video-player';
 import { Button } from './ui/button';
+import { Badge } from './ui/badge';
 import {
+  ArrowRight,
+  CheckCircle2,
+  Crown,
   Download,
-  Facebook,
-  Instagram,
-  Sparkles,
-  BookOpen,
-  Play,
-  Scaling,
+  ExternalLink,
   HardDrive,
+  Scaling,
   Settings2,
-  Zap,
-  ZapOff,
+  Sparkles,
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import Link from 'next/link';
-import { Card, CardContent } from './ui/card';
-import { useMemo } from 'react';
-import { useRouter } from 'next/navigation';
-import { getRecentContent } from '@/lib/all-content';
-import Image from 'next/image';
-import { IaCourseSpotlight } from './ia-course-spotlight';
+import { IA_CURRICULUM_MODULES, MEMBERSHIP_PAYMENT_CONFIG } from '@/lib/ia-curriculum';
 import { useInscribe } from './inscribe-context';
 
 interface EntryDetailDialogProps {
@@ -35,217 +31,231 @@ interface EntryDetailDialogProps {
 
 export function EntryDetailDialog({ entry, isOpen, onOpenChange }: EntryDetailDialogProps) {
   const { toast } = useToast();
-  const router = useRouter();
-  const { triggerFreeDownloadFunnel } = useInscribe();
+  const { handleInscribe, isMember } = useInscribe();
+  const [downloadActivated, setDownloadActivated] = useState(false);
 
-  const featuredContent = useMemo(() => {
-    return getRecentContent(4);
-  }, []);
+  useEffect(() => {
+    setDownloadActivated(false);
+  }, [entry?.id, isOpen]);
 
   if (!entry) return null;
 
-  const getEntryUrl = () => {
-    if (typeof window === 'undefined') return '';
-    return `${window.location.origin}/cursos?entry=${entry.slug}`;
-  };
-
   const handleCopyLink = async () => {
-    const url = getEntryUrl();
+    const url = `${window.location.origin}/cursos?entry=${entry.slug}`;
     try {
       await navigator.clipboard.writeText(url);
-      toast({
-        title: 'Enlace copiado',
-        description: 'El enlace ha sido copiado al portapapeles.',
-      });
+      toast({ title: 'Enlace copiado', description: 'Copiado al portapapeles.' });
     } catch {
-      toast({
-        variant: 'destructive',
-        title: 'Error al copiar',
-        description: 'No se pudo copiar el enlace.',
-      });
+      toast({ variant: 'destructive', title: 'Error al copiar' });
     }
   };
 
-  const socialFollowLinks = {
-    facebook: 'https://facebook.com/fredega',
-    instagram: 'https://instagram.com/fredegapro',
+  const handleFreeDownload = () => {
+    if (!entry.downloadUrl) return;
+    window.open(entry.downloadUrl, '_blank', 'noopener,noreferrer');
+    setDownloadActivated(true);
   };
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-5xl max-h-[90vh] p-0 overflow-y-auto bg-[#020617] text-white border-white/10 rounded-2xl">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-0">
-          <div className="col-span-1 md:col-span-2 p-6 md:p-8 border-r border-white/5 space-y-6">
-            <div className="aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-black shadow-2xl">
-              <VideoPlayer src={entry.videoUrl} thumbnail={entry.coverImage} />
-            </div>
+      <DialogContent className="w-[calc(100vw-1rem)] max-w-4xl max-h-[90dvh] p-0 overflow-y-auto bg-[#020617] text-white border-white/10 rounded-2xl sm:rounded-3xl">
+        <DialogTitle className="sr-only">{entry.title}</DialogTitle>
 
-            <div className="space-y-4">
-              <div>
-                <p className="text-xs text-emerald-400 font-black tracking-widest uppercase mb-1">
-                  Tutorial Gratuito
-                </p>
-                <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight font-headline">
+        <div className="p-5 sm:p-8 space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="aspect-video w-full overflow-hidden rounded-2xl border border-white/10 bg-black shadow-xl">
+                <VideoPlayer src={entry.videoUrl} thumbnail={entry.coverImage} />
+              </div>
+
+              <div className="space-y-2">
+                <Badge className="bg-emerald-500 text-black font-black uppercase text-[10px] tracking-widest px-2.5 py-0.5">
+                  Tutorial 100% Gratis
+                </Badge>
+                <h2 className="text-xl sm:text-2xl font-black uppercase tracking-tight leading-snug text-white">
                   {entry.title}
                 </h2>
-                {entry.author && (
-                  <p className="text-sm text-gray-400 mt-1">
-                    Por <span className="text-primary font-bold">{entry.author}</span>
+                {entry.description && (
+                  <p className="text-xs sm:text-sm text-gray-300 leading-relaxed line-clamp-3">
+                    {entry.description}
                   </p>
                 )}
               </div>
 
-              {(entry.description || entry.resolution || entry.fileSize || entry.compatibility) && (
-                <div className="space-y-4">
-                  {entry.description && (
-                    <div className="text-sm md:text-base leading-relaxed text-gray-300 whitespace-pre-wrap">
-                      {entry.description}
-                    </div>
-                  )}
+              <div className="flex flex-wrap items-center gap-4 text-[11px] text-gray-400">
+                {entry.compatibility && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <Settings2 className="h-3.5 w-3.5 text-primary" /> {entry.compatibility}
+                  </span>
+                )}
+                {entry.resolution && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <Scaling className="h-3.5 w-3.5 text-primary" /> {entry.resolution}
+                  </span>
+                )}
+                {entry.fileSize && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <HardDrive className="h-3.5 w-3.5 text-primary" /> {entry.fileSize}
+                  </span>
+                )}
+              </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 border-y border-white/10">
-                    {entry.compatibility && (
-                      <div className="flex flex-col gap-1">
-                        <div className="flex items-center gap-1.5 text-gray-500">
-                          <Settings2 className="h-4 w-4" />
-                          <span className="text-[10px] font-bold uppercase">Programa</span>
-                        </div>
-                        <p className="text-xs font-bold">{entry.compatibility}</p>
-                      </div>
-                    )}
-                    {entry.resolution && (
-                      <div className="flex flex-col gap-1">
-                        <div className="flex items-center gap-1.5 text-gray-500">
-                          <Scaling className="h-4 w-4" />
-                          <span className="text-[10px] font-bold uppercase">Calidad</span>
-                        </div>
-                        <p className="text-xs font-bold">{entry.resolution}</p>
-                      </div>
-                    )}
-                    {entry.fileSize && (
-                      <div className="flex flex-col gap-1">
-                        <div className="flex items-center gap-1.5 text-gray-500">
-                          <HardDrive className="h-4 w-4" />
-                          <span className="text-[10px] font-bold uppercase">Peso</span>
-                        </div>
-                        <p className="text-xs font-bold">{entry.fileSize}</p>
-                      </div>
-                    )}
-                    {entry.requiresPlugins !== undefined && (
-                      <div className="flex flex-col gap-1">
-                        <div className="flex items-center gap-1.5 text-gray-500">
-                          {entry.requiresPlugins ? (
-                            <Zap className="h-4 w-4 text-primary" />
-                          ) : (
-                            <ZapOff className="h-4 w-4" />
-                          )}
-                          <span className="text-[10px] font-bold uppercase">Recursos</span>
-                        </div>
-                        <p className="text-xs font-bold">
-                          {entry.requiresPlugins ? 'Usa Plugins' : 'Standard'}
-                        </p>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
-
-              <div className="flex flex-col sm:flex-row gap-3">
+              <div className="flex flex-col gap-2.5 pt-1">
                 {entry.downloadUrl && (
                   <Button
                     size="lg"
-                    onClick={() => triggerFreeDownloadFunnel(entry.downloadUrl, entry.title)}
-                    className="bg-emerald-600 hover:bg-emerald-700 text-white flex-1 h-12 rounded-xl font-black uppercase tracking-wider text-xs"
+                    onClick={handleFreeDownload}
+                    className="w-full h-12 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-wider text-xs"
                   >
                     <Download className="mr-2 h-4 w-4" />
                     Descargar Material Gratis
                   </Button>
                 )}
+                <div className="flex items-center justify-between pt-1">
+                  <Button
+                    onClick={handleCopyLink}
+                    variant="ghost"
+                    size="sm"
+                    className="text-[11px] font-bold text-gray-400 hover:text-white px-2"
+                  >
+                    <Sparkles className="mr-1.5 h-3.5 w-3.5" /> Copiar enlace
+                  </Button>
+                  <a
+                    href="https://instagram.com/fredegapro"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[11px] font-bold text-gray-400 hover:text-primary transition-colors"
+                  >
+                    @fredegapro →
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* COLUMNA PREDOMINANTE DEL CURSO DE IA */}
+            <div className="lg:col-span-5 rounded-2xl border border-primary/40 bg-gradient-to-b from-primary/15 via-[#071126] to-[#040915] p-5 space-y-4">
+              <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-white/10">
+                <Image
+                  src="/01/ia/antigravity-reels.jpg"
+                  alt="Curso de IA con Google Antigravity"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 350px"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-transparent to-transparent" />
+                <Badge className="absolute top-2.5 left-2.5 bg-primary text-white font-black uppercase text-[9px] tracking-widest">
+                  Curso Principal IA
+                </Badge>
+              </div>
+
+              <div className="space-y-1.5">
+                <h3 className="text-base font-black uppercase tracking-tight text-white leading-snug">
+                  Domina Google Antigravity, Flow y Kling
+                </h3>
+                <p className="text-xs text-gray-300 leading-relaxed">
+                  Edición de video, reels virales, motion graphics, presentaciones y plan de marketing y publicidad.
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-white/10 bg-black/40 p-3 space-y-1 text-xs">
+                <p className="font-bold text-emerald-400">
+                  Acceso Único de por Vida · {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars}
+                </p>
+                <p className="text-[11px] text-gray-400">
+                  ({MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}) · Sin mensualidades
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <Button
+                  asChild
+                  onClick={() => onOpenChange(false)}
+                  className="w-full h-11 rounded-xl bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-wider text-xs"
+                >
+                  <Link href="/ia">
+                    Ver Demos y Curso de IA
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => {
+                    onOpenChange(false);
+                    handleInscribe();
+                  }}
+                  className="w-full h-10 rounded-xl border-white/15 bg-white/5 hover:bg-white/10 text-white font-bold uppercase tracking-wider text-[11px]"
+                >
+                  <Crown className="mr-1.5 h-3.5 w-3.5 text-primary" />
+                  {isMember ? 'Descargar Módulos' : 'Comprar Acceso al Curso'}
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          {downloadActivated && (
+            <div className="rounded-3xl border-2 border-emerald-400/50 bg-gradient-to-br from-emerald-500/10 via-primary/10 to-[#050b18] p-5 sm:p-7 space-y-5 animate-in fade-in slide-in-from-bottom-4 duration-300">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+                <div className="space-y-1">
+                  <Badge className="bg-emerald-500 text-black font-black uppercase text-[10px] tracking-widest">
+                    ✓ Descarga gratuita abierta
+                  </Badge>
+                  <h3 className="text-lg sm:text-2xl font-black uppercase tracking-tight text-white">
+                    Información Completa del Curso de IA en Antigravity
+                  </h3>
+                </div>
+                <Button
+                  asChild
+                  size="sm"
+                  variant="outline"
+                  onClick={() => onOpenChange(false)}
+                  className="border-white/20 bg-white/5 hover:bg-white/10 text-white text-xs font-bold shrink-0"
+                >
+                  <a href="/ia" target="_blank" rel="noopener noreferrer">
+                    <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
+                    Abrir en pestaña nueva
+                  </a>
+                </Button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {IA_CURRICULUM_MODULES.slice(0, 6).map((mod) => (
+                  <div
+                    key={mod.id}
+                    className="flex items-start gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-xs text-gray-200"
+                  >
+                    <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <span className="font-semibold leading-snug">{mod.title}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-3">
                 <Button
                   asChild
                   size="lg"
-                  variant="outline"
-                  className="flex-1 h-12 rounded-xl border-white/15 bg-white/5 hover:bg-white/10 font-bold uppercase tracking-wider text-xs"
+                  onClick={() => onOpenChange(false)}
+                  className="flex-1 h-11 rounded-xl bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-wider text-xs"
                 >
-                  <a href={socialFollowLinks.instagram} target="_blank" rel="noopener noreferrer">
-                    <Instagram className="mr-2 h-4 w-4" />
-                    Seguir en Instagram
-                  </a>
+                  <Link href="/ia">
+                    <Sparkles className="mr-2 h-4 w-4" />
+                    Ver Curso y Demos
+                  </Link>
                 </Button>
-              </div>
-
-              <IaCourseSpotlight variant="compact" onNavigate={() => onOpenChange(false)} />
-
-              <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-white/5">
-                <Button onClick={handleCopyLink} variant="ghost" size="sm" className="rounded-full text-xs">
-                  <Sparkles className="mr-1.5 h-3.5 w-3.5" /> Copiar Enlace
-                </Button>
-                <Button asChild variant="ghost" size="sm" className="rounded-full text-xs">
-                  <a href={socialFollowLinks.facebook} target="_blank" rel="noopener noreferrer">
-                    <Facebook className="mr-1.5 h-3.5 w-3.5" /> Facebook
-                  </a>
+                <Button
+                  asChild
+                  size="lg"
+                  onClick={() => onOpenChange(false)}
+                  className="flex-1 h-11 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-wider text-xs"
+                >
+                  <Link href="/membresia">
+                    <Crown className="mr-2 h-4 w-4" />
+                    Comprar Acceso ({MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars})
+                  </Link>
                 </Button>
               </div>
             </div>
-          </div>
-
-          <div className="hidden md:block md:col-span-1 bg-white/[0.02] p-6 space-y-6">
-            <IaCourseSpotlight variant="sidebar" onNavigate={() => onOpenChange(false)} />
-
-            <div>
-              <h3 className="font-bold text-xs uppercase tracking-widest text-primary mb-3">
-                Más Recursos Gratis
-              </h3>
-              <div className="grid grid-cols-2 gap-3">
-                {featuredContent.map((item) => (
-                  <button
-                    key={item.id}
-                    onClick={() => {
-                      onOpenChange(false);
-                      router.push(`/contenidos?product=${item.slug}`);
-                    }}
-                    className="group text-left"
-                  >
-                    <div className="aspect-video w-full overflow-hidden rounded-lg border border-white/10 bg-black relative">
-                      <Image
-                        src={item.coverImage}
-                        alt={item.title}
-                        fill
-                        className="object-cover opacity-80 group-hover:opacity-100 transition-opacity"
-                      />
-                      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/30">
-                        <Play className="h-5 w-5 text-white fill-white" />
-                      </div>
-                    </div>
-                    <p className="mt-1.5 text-[10px] font-bold line-clamp-2 leading-tight text-gray-400 group-hover:text-white">
-                      {item.title}
-                    </p>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <Card className="bg-white/[0.03] border-white/10 shadow-none">
-              <CardContent className="p-4 space-y-3">
-                <div className="flex items-center gap-2">
-                  <BookOpen className="h-4 w-4 text-primary" />
-                  <h3 className="text-xs font-bold uppercase tracking-wider">Cursos Gratis</h3>
-                </div>
-                <ul className="space-y-1.5">
-                  {['Premiere Pro', 'After Effects', 'Illustrator', 'Curso de IA'].map((course) => (
-                    <li key={course} className="text-xs text-gray-400 hover:text-primary transition-colors">
-                      <Link
-                        href={course === 'Curso de IA' ? '/ia' : '/cursos'}
-                        onClick={() => onOpenChange(false)}
-                      >
-                        • {course}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-          </div>
+          )}
         </div>
       </DialogContent>
     </Dialog>

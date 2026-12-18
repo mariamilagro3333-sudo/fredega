@@ -44,7 +44,6 @@ const ModuleStatusBadge: React.FC<ModuleStatusBadgeProps> = ({ status }) => {
 
 const contactLinks = {
     whatsapp: 'https://api.whatsapp.com/send?phone=573195456391&text=Hola,%20quisiera%20una%20cotización%20real%20para%20un%20curso%20personalizado.',
-    email: 'mailto:contacto@fredegapro.com?subject=Cotización%20de%20Curso%20Personalizado',
 }
 
 const modules = [
@@ -173,12 +172,6 @@ export default function DemoCoursePage() {
                         <Link href={contactLinks.whatsapp} target="_blank" rel="noopener noreferrer">
                             <MessageCircle className="mr-2 h-4 w-4" />
                             <span>Por WhatsApp</span>
-                        </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                        <Link href={contactLinks.email} target="_blank" rel="noopener noreferrer">
-                            <Mail className="mr-2 h-4 w-4" />
-                            <span>Por Correo</span>
                         </Link>
                     </DropdownMenuItem>
                 </DropdownMenuContent>

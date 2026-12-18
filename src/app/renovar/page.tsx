@@ -142,7 +142,7 @@ export default function RenewPage() {
                 <div className="text-sm space-y-4">
                   <p>Realiza una transferencia única para activar tu acceso de por vida:</p>
                   <div className="bg-muted p-3 rounded-md font-semibold">
-                    Membresía de por vida (pago único): {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}
+                    Acceso al Curso de por vida (pago único): {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}
                   </div>
                   <p>Envía el dinero al número Nequi:</p>
                   <p className="font-bold text-lg text-center bg-muted p-2 rounded-md">
@@ -151,35 +151,17 @@ export default function RenewPage() {
                   <p>
                     A nombre de: <strong>{MEMBERSHIP_PAYMENT_CONFIG.transfer.holder}</strong>
                   </p>
-                  <p>Una vez realizada la transferencia, envíanos el comprobante por WhatsApp o correo para activar tu acceso de por vida.</p>
+                  <p>Una vez realizada la transferencia, envíanos el comprobante por WhatsApp para activar tu acceso de por vida.</p>
                   <div className="pt-4 text-center">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button className="w-full bg-blue-800 text-white hover:bg-blue-700">
-                          Contáctenos aquí
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent>
-                        <DropdownMenuItem asChild>
-                          <a
-                            href={MEMBERSHIP_PAYMENT_CONFIG.contact.whatsapp}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <MessageCircle className="mr-2" /> Vía WhatsApp
-                          </a>
-                        </DropdownMenuItem>
-                        <DropdownMenuItem asChild>
-                          <a
-                            href={MEMBERSHIP_PAYMENT_CONFIG.contact.email}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <Mail className="mr-2" /> Vía Correo
-                          </a>
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                    <Button asChild className="w-full bg-emerald-600 text-white hover:bg-emerald-700">
+                      <a
+                        href={MEMBERSHIP_PAYMENT_CONFIG.contact.whatsapp}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <MessageCircle className="mr-2" /> Enviar por WhatsApp
+                      </a>
+                    </Button>
                   </div>
                 </div>
                 <AlertDialogFooter>
@@ -201,7 +183,7 @@ export default function RenewPage() {
                 <div className="text-sm space-y-4">
                   <p>Realiza una transferencia única para activar tu acceso de por vida:</p>
                   <div className="bg-muted p-3 rounded-md font-semibold">
-                    Membresía de por vida (pago único): {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}
+                    Acceso al Curso de por vida (pago único): {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}
                   </div>
                   <p>Envía el dinero al número Daviplata:</p>
                   <p className="font-bold text-lg text-center bg-muted p-2 rounded-md">
@@ -210,35 +192,17 @@ export default function RenewPage() {
                   <p>
                     A nombre de: <strong>{MEMBERSHIP_PAYMENT_CONFIG.transfer.holder}</strong>
                   </p>
-                  <p>Una vez realizada la transferencia, envíanos el comprobante por WhatsApp o correo para activar tu acceso de por vida.</p>
+                  <p>Una vez realizada la transferencia, envíanos el comprobante por WhatsApp para activar tu acceso de por vida.</p>
                   <div className="pt-4 text-center">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button className="w-full bg-blue-800 text-white hover:bg-blue-700">
-                          Contáctenos aquí
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent>
-                        <DropdownMenuItem asChild>
-                          <a
-                            href={MEMBERSHIP_PAYMENT_CONFIG.contact.whatsapp}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <MessageCircle className="mr-2" /> Vía WhatsApp
-                          </a>
-                        </DropdownMenuItem>
-                        <DropdownMenuItem asChild>
-                          <a
-                            href={MEMBERSHIP_PAYMENT_CONFIG.contact.email}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <Mail className="mr-2" /> Vía Correo
-                          </a>
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                    <Button asChild className="w-full bg-emerald-600 text-white hover:bg-emerald-700">
+                      <a
+                        href={MEMBERSHIP_PAYMENT_CONFIG.contact.whatsapp}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <MessageCircle className="mr-2" /> Enviar por WhatsApp
+                      </a>
+                    </Button>
                   </div>
                 </div>
                 <AlertDialogFooter>
@@ -260,7 +224,7 @@ export default function RenewPage() {
                 <div className="text-sm space-y-4">
                   <p>Realiza una transferencia única para activar tu acceso de por vida:</p>
                   <div className="bg-muted p-3 rounded-md font-semibold">
-                    Membresía de por vida (pago único): {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}
+                    Acceso al Curso de por vida (pago único): {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}
                   </div>
                   <p>Envía el dinero al número de celular:</p>
                   <p className="font-bold text-lg text-center bg-muted p-2 rounded-md">
@@ -269,35 +233,17 @@ export default function RenewPage() {
                   <p>
                     A nombre de: <strong>{MEMBERSHIP_PAYMENT_CONFIG.transfer.holder}</strong>
                   </p>
-                  <p>Una vez realizada la transferencia, contáctanos con el comprobante para activar tu acceso de por vida.</p>
+                  <p>Una vez realizada la transferencia, contáctanos por WhatsApp con el comprobante para activar tu acceso de por vida.</p>
                   <div className="pt-4 text-center">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button className="w-full bg-blue-800 text-white hover:bg-blue-700">
-                          Contáctenos aquí
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent>
-                        <DropdownMenuItem asChild>
-                          <a
-                            href={MEMBERSHIP_PAYMENT_CONFIG.contact.whatsapp}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <MessageCircle className="mr-2" /> Vía WhatsApp
-                          </a>
-                        </DropdownMenuItem>
-                        <DropdownMenuItem asChild>
-                          <a
-                            href={MEMBERSHIP_PAYMENT_CONFIG.contact.email}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <Mail className="mr-2" /> Vía Correo
-                          </a>
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                    <Button asChild className="w-full bg-emerald-600 text-white hover:bg-emerald-700">
+                      <a
+                        href={MEMBERSHIP_PAYMENT_CONFIG.contact.whatsapp}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <MessageCircle className="mr-2" /> Enviar por WhatsApp
+                      </a>
+                    </Button>
                   </div>
                 </div>
                 <AlertDialogFooter>
@@ -320,7 +266,7 @@ export default function RenewPage() {
                   <div className="text-sm space-y-3 max-h-[60vh] overflow-y-auto pr-4">
                     <p>Monto único a enviar para acceso de por vida:</p>
                     <div className="bg-muted p-3 rounded-md font-semibold">
-                      Membresía de por vida (pago único): Enviar {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars}
+                      Acceso al Curso de por vida (pago único): Enviar {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars}
                     </div>
                     <p>
                       <strong>Datos del destinatario:</strong>
@@ -339,36 +285,18 @@ export default function RenewPage() {
                         <strong>Ciudad:</strong> {MEMBERSHIP_PAYMENT_CONFIG.westernUnion.city}
                       </li>
                     </ul>
-                    <p>Comunícate con nosotros por WhatsApp o correo y envíanos el código MTCN para activar tu membresía de por vida.</p>
+                    <p>Comunícate por WhatsApp y envíanos el código MTCN para activar tu acceso de por vida.</p>
                   </div>
                   <div className="pt-4 text-center">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button className="w-full bg-blue-800 text-white hover:bg-blue-700">
-                          Contáctenos aquí
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent>
-                        <DropdownMenuItem asChild>
-                          <a
-                            href={MEMBERSHIP_PAYMENT_CONFIG.contact.whatsapp}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <MessageCircle className="mr-2" /> Vía WhatsApp
-                          </a>
-                        </DropdownMenuItem>
-                        <DropdownMenuItem asChild>
-                          <a
-                            href={MEMBERSHIP_PAYMENT_CONFIG.contact.email}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <Mail className="mr-2" /> Vía Correo
-                          </a>
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                    <Button asChild className="w-full bg-emerald-600 text-white hover:bg-emerald-700">
+                      <a
+                        href={MEMBERSHIP_PAYMENT_CONFIG.contact.whatsapp}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <MessageCircle className="mr-2" /> Enviar por WhatsApp
+                      </a>
+                    </Button>
                   </div>
                 </div>
                 <AlertDialogFooter>
@@ -390,7 +318,7 @@ export default function RenewPage() {
           <CardHeader>
             <div className="flex items-center gap-4">
               <ScrollText className="h-8 w-8 text-primary" />
-              <CardTitle>Reglas de la membresía</CardTitle>
+              <CardTitle>Condiciones de acceso al curso</CardTitle>
             </div>
           </CardHeader>
           <CardContent>

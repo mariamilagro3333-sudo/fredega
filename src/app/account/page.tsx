@@ -303,7 +303,7 @@ function AccountDashboard() {
                     <div>
                         <CardTitle>Mi Cuenta</CardTitle>
                         <CardDescription>
-                            Gestiona la información de tu perfil y tu membresía.
+                            Gestiona la información de tu perfil y tu acceso al Curso de IA.
                         </CardDescription>
                     </div>
                     {isAdmin && (
@@ -328,12 +328,12 @@ function AccountDashboard() {
                <div className="space-y-4 p-4 border rounded-lg">
                   <div className='flex justify-between items-start'>
                       <div>
-                          <Label className='text-base'>Membresía</Label>
+                          <Label className='text-base'>Acceso al Curso de IA</Label>
                           <p className={`text-sm font-semibold ${isMembershipActive ? 'text-green-500' : 'text-red-500'}`}>{membershipStatus}</p>
                       </div>
                        <Button variant={isMembershipActive ? 'outline' : 'default'} asChild>
-                          <Link href="/membresia">
-                            {isMembershipActive ? 'Ver Membresía PRO' : 'Obtener membresía'}
+                          <Link href={isMembershipActive ? '/ia' : '/membresia'}>
+                            {isMembershipActive ? 'Descargar Módulos' : 'Comprar Acceso al Curso'}
                           </Link>
                       </Button>
                   </div>
@@ -355,7 +355,7 @@ function AccountDashboard() {
                     <Info className="h-4 w-4" />
                     <AlertTitle>Aviso Importante</AlertTitle>
                     <AlertDescription>
-                        Si usted acabó de activar la membresía, puede que los detalles de caducidad aparezcan en 3 días hábiles.
+                        En cuanto tu compra sea confirmada, se habilitarán automáticamente las descargas del Curso de IA en tu cuenta.
                     </AlertDescription>
                 </Alert>
 

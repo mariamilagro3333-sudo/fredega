@@ -49,11 +49,14 @@ export default function IACoursePromoPage() {
         >
           <div className="text-center space-y-2.5 max-w-3xl mx-auto">
             <Badge className="bg-emerald-500 text-black font-black uppercase tracking-widest text-[10px] md:text-xs px-4 py-1">
-              ACCESO DE POR VIDA · CURSO DE IA
+              ACCESO HABILITADO · CURSO DE IA
             </Badge>
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tighter leading-tight font-headline">
               DESCARGA LOS <span className="text-primary">MÓDULOS Y LECCIONES</span>
             </h1>
+            <p className="text-xs sm:text-sm text-gray-300">
+              Tu acceso al curso ya está activo. Tienes habilitados automáticamente los botones de descarga.
+            </p>
           </div>
 
           {/* CANAL DE WHATSAPP + DESCARGA RÁPIDA */}

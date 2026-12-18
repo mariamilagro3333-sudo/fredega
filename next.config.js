@@ -264,6 +264,11 @@ module.exports = (phase) => ({
         permanent: true,
       },
       {
+        source: '/acceso',
+        destination: '/membresia',
+        permanent: true,
+      },
+      {
         source: '/membership',
         destination: '/membresia',
         permanent: true,

@@ -83,10 +83,10 @@ export function PromptGeneratorButton({
               <Lock className="h-6 w-6" />
             </div>
             <DialogTitle className="text-base sm:text-xl font-black uppercase tracking-tight text-white leading-tight">
-              Se necesita iniciar sesión o comprar la membresía para usar esta herramienta
+              Inicia sesión o compra el acceso al curso para usar esta herramienta
             </DialogTitle>
             <DialogDescription className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-              El <strong className="text-white">Generador de Prompts Completo de FredegaPro</strong> viene incluido gratis con tu Membresía PRO de por vida para usar con Antigravity, Google Flow y Kling.
+              El <strong className="text-white">Generador de Prompts Completo de FredegaPro</strong> viene incluido gratis al adquirir el acceso al Curso de IA con Antigravity, Google Flow y Kling.
             </DialogDescription>
           </DialogHeader>
 
@@ -127,7 +127,7 @@ export function PromptGeneratorButton({
                 >
                   <Link href="/membresia">
                     <Crown className="mr-2 h-4 w-4" />
-                    Comprar Membresía
+                    Comprar Acceso al Curso
                   </Link>
                 </Button>
                 <Button
@@ -153,7 +153,7 @@ export function PromptGeneratorButton({
                 >
                   <Link href="/membresia">
                     <Crown className="mr-2 h-4 w-4" />
-                    Comprar Membresía
+                    Comprar Acceso al Curso
                   </Link>
                 </Button>
                 <Button
@@ -253,10 +253,10 @@ export function IaNanoBananaAndAppHighlight({ compact = false }: { compact?: boo
 
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1 border-t border-white/10">
         <p className="text-xs text-gray-300 text-center sm:text-left">
-          Herramienta completa en línea lista para usar desde celular, tablet o computador con tu Membresía PRO.
+          Herramienta completa en línea lista para usar desde computador, tablet o celular con tu Acceso al Curso de IA.
         </p>
         <PromptGeneratorButton
-          label="Descargar Generador de Prompts Fredega"
+          label="Abrir Generador de Prompts FredegaPro"
           className="w-full sm:w-auto text-xs px-6"
         />
       </div>

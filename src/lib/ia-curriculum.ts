@@ -37,9 +37,7 @@ export const MEMBERSHIP_PAYMENT_CONFIG = {
   },
   contact: {
     whatsapp:
-      'https://api.whatsapp.com/send?phone=573195456391&text=Hola,%20quisiera%20activar%20mi%20membres%C3%ADa.%20Adjunto%20mi%20comprobante%20de%20pago.',
-    email:
-      'mailto:contacto@fredegapro.com?subject=Activaci%C3%B3n%20de%20Membres%C3%ADa%20-%20Comprobante&body=Hola,%20adjunto%20mi%20comprobante%20de%20pago%20para%20activar%20mi%20membres%C3%ADa.',
+      'https://api.whatsapp.com/send?phone=573195456391&text=Hola,%20quisiera%20activar%20mi%20acceso%20al%20Curso%20de%20IA.%20Adjunto%20mi%20comprobante%20de%20pago.',
   },
 };
 
@@ -99,38 +97,28 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
   {
     id: 'modulo-01',
     numberLabel: 'MÓDULO 01',
-    title: 'Módulo 01: Mi primer montaje',
+    title: 'Módulo 01: Instalación de Antigravity y herramientas IA',
     isAvailableNow: true,
     downloadUrl: IA_MODULE_1_DOWNLOAD_URL,
     lessons: [
       {
         id: 'm1-l1',
-        title: '1. Introducción: Lo que se necesita para comenzar.',
+        title: '1. Instalación paso a paso de Google Antigravity y configuración inicial.',
         downloadUrl: IA_MODULE_1_DOWNLOAD_URL,
       },
       {
         id: 'm1-l2',
-        title: '2. Mi primer montaje: Cambiar y desenfocar el fondo de un video (edición V2V).',
+        title: '2. Conexión y preparación de todas las herramientas IA (Google Flow, Kling y cuenta Google).',
         downloadUrl: IA_MODULE_1_DOWNLOAD_URL,
       },
       {
         id: 'm1-l3',
-        title: '3. Mi primera edición: Crear un proyecto y realizar la edición básica en el editor de video.',
+        title: '3. Primer flujo de trabajo práctico y optimización de audio/voz con IA.',
         downloadUrl: IA_MODULE_1_DOWNLOAD_URL,
       },
       {
         id: 'm1-l4',
-        title: '4. Mejorar voz: Usar la IA para optimizar cualquier audio y lograr que se escuche profesional.',
-        downloadUrl: IA_MODULE_1_DOWNLOAD_URL,
-      },
-      {
-        id: 'm1-l5',
-        title: '5. Subtítulos animados: Usar la IA para generar subtítulos dinámicos en tendencia.',
-        downloadUrl: IA_MODULE_1_DOWNLOAD_URL,
-      },
-      {
-        id: 'm1-bonus',
-        title: 'Bonus: Tips para lograr una buena grabación.',
+        title: '4. Subtítulos dinámicos en tendencia y primeros clips generados.',
         downloadUrl: IA_MODULE_1_DOWNLOAD_URL,
       },
     ],
@@ -138,18 +126,18 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
   {
     id: 'modulo-02',
     numberLabel: 'MÓDULO 02',
-    title: 'Módulo 02: El Agente IA y generar de texto a video',
+    title: 'Módulo 02: Edición básica y flujo con el Agente IA',
     isAvailableNow: true,
     downloadUrl: IA_MODULE_2_DOWNLOAD_URL,
     lessons: [
       {
-        id: 'm2-l6',
-        title: '6. Estructura para usar el agente IA.',
+        id: 'm2-l5',
+        title: '5. Edición básica ágil: cortes, ritmo, música y exportación sin complicaciones.',
         downloadUrl: IA_MODULE_2_DOWNLOAD_URL,
       },
       {
-        id: 'm2-l7',
-        title: '7. De texto a video e imágenes de referencia.',
+        id: 'm2-l6',
+        title: '6. Estructura para usar el Agente IA y de texto a video con imágenes de referencia.',
         downloadUrl: IA_MODULE_2_DOWNLOAD_URL,
       },
     ],

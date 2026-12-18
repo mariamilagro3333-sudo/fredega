@@ -196,7 +196,6 @@ const villancicos = [
 
 const getContactLinks = (carolTitle: string) => ({
     whatsapp: `https://api.whatsapp.com/send?phone=573195456391&text=Hola,%20quisiera%20cotizar%20el%20villancico:%20${encodeURIComponent(carolTitle)}`,
-    email: `mailto:contacto@fredegapro.com?subject=Cotización%20de%20Villancico:%20${encodeURIComponent(carolTitle)}`,
 });
 
 const AudioPlayer = ({ title, url }: { title: string, url: string | null }) => {
@@ -248,12 +247,6 @@ export default function VillancicosPage() {
                       <Link href={getContactLinks(carol.title).whatsapp} target="_blank" rel="noopener noreferrer">
                         <MessageCircle className="mr-2 h-4 w-4" />
                         <span>Por WhatsApp</span>
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link href={getContactLinks(carol.title).email} target="_blank" rel="noopener noreferrer">
-                        <Mail className="mr-2 h-4 w-4" />
-                        <span>Por Correo</span>
                       </Link>
                     </DropdownMenuItem>
                   </DropdownMenuContent>

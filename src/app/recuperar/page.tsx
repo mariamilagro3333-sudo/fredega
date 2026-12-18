@@ -124,11 +124,6 @@ export default function RecuperarPage() {
                                 <MessageCircle className="mr-2 h-4 w-4"/> Contactar por WhatsApp
                             </a>
                         </Button>
-                         <Button asChild size="sm" variant="outline">
-                            <a href="mailto:contacto@fredegapro.com?subject=Ayuda%20para%20recuperar%20contraseña" target="_blank" rel="noopener noreferrer">
-                                <Mail className="mr-2 h-4 w-4"/> Contactar por Correo
-                            </a>
-                        </Button>
                    </div>
                 </AlertDescription>
             </Alert>

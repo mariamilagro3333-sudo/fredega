@@ -9,8 +9,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 export default function PurchaseApprovedPage() {
   const contactLinks = {
-    whatsapp: 'https://api.whatsapp.com/send?phone=573195456391&text=Hola,%20mi%20compra%20en%20Hotmart%20ha%20sido%20aprobada.%20Solicito%20prioridad%20en%20la%20activación.',
-    email: 'mailto:contacto@fredegapro.com?subject=Activación de Membresía - Compra Aprobada',
+    whatsapp: 'https://api.whatsapp.com/send?phone=573195456391&text=Hola,%20mi%20compra%20en%20Hotmart%20ha%20sido%20aprobada.%20Solicito%20prioridad%20en%20la%20activaci%C3%B3n.',
   };
 
   return (
@@ -21,13 +20,13 @@ export default function PurchaseApprovedPage() {
             <Sparkles className="absolute bottom-4 right-4 h-6 w-6 text-green-500 animate-pulse" />
             <CheckCircle2 className="h-20 w-20 text-green-500 drop-shadow-[0_0_15px_rgba(34,197,94,0.5)]" />
             <CardTitle className="text-3xl md:text-4xl font-extrabold text-center mt-4 px-4 font-headline">
-                ¡Felicidades, ya eres miembro de nuestra plataforma! 🚀
+                ¡Felicidades, ya tienes acceso al Curso de IA! 🚀
             </CardTitle>
         </div>
 
         <CardContent className="p-6 md:p-10 space-y-8">
           <p className="text-lg text-center font-medium">
-            Estamos muy emocionados de tenerte con nosotros en <strong>Fredega Producciones</strong>. Tu compra ha sido aprobada y ahora solo falta el paso final de activación.
+            Tu compra ha sido aprobada. Al ingresar a tu cuenta en <strong>FredegaPro</strong> se habilitarán automáticamente los botones para descargar los módulos del curso.
           </p>
 
           <section className="space-y-4">
@@ -36,7 +35,7 @@ export default function PurchaseApprovedPage() {
                 <h3>¿Qué sigue ahora?</h3>
             </div>
             <p className="text-muted-foreground">
-                En pocos minutos recibirás automáticamente un correo electrónico confirmando la activación total de tu membresía.
+                En pocos minutos quedará habilitado el acceso total a los módulos del curso en tu cuenta.
             </p>
             <div className="bg-muted/50 p-4 rounded-lg space-y-3 text-sm">
                 <p className="font-semibold text-foreground">Por favor, ten en cuenta lo siguiente para que el proceso sea exitoso:</p>
@@ -51,7 +50,7 @@ export default function PurchaseApprovedPage() {
                     </li>
                     <li className="flex gap-3">
                         <div className="h-5 w-5 rounded-full bg-primary/20 text-primary flex items-center justify-center flex-shrink-0 text-[10px] font-bold">3</div>
-                        <p><strong>Activación manual:</strong> Si pasan varios minutos y aún no ves tu membresía activa, no te preocupes; significa que el proceso se está realizando manualmente para asegurar que todo esté en orden.</p>
+                        <p><strong>Activación manual:</strong> Si pasan varios minutos y aún no ves el acceso activo, no te preocupes; significa que el proceso se está validando manualmente.</p>
                     </li>
                 </ul>
             </div>
@@ -63,19 +62,13 @@ export default function PurchaseApprovedPage() {
                 <h3>¿Necesitas acelerar el proceso?</h3>
             </div>
             <p className="text-muted-foreground">
-                Si el sistema tarda más de lo esperado, puedes comunicarte con nosotros directamente a través de nuestros medios oficiales para que el administrador priorice tu activación:
+                Si el sistema tarda más de lo esperado, escríbenos por WhatsApp para que habilitemos tu acceso de inmediato:
             </p>
-            <div className="grid sm:grid-cols-2 gap-4">
-                <Button asChild variant="outline" className="w-full justify-start">
+            <div>
+                <Button asChild variant="outline" className="w-full justify-center">
                     <a href={contactLinks.whatsapp} target="_blank" rel="noopener noreferrer">
                         <MessageCircle className="mr-2 h-4 w-4 text-green-500" />
                         WhatsApp: +57 319 545 6391
-                    </a>
-                </Button>
-                <Button asChild variant="outline" className="w-full justify-start">
-                    <a href={contactLinks.email} target="_blank" rel="noopener noreferrer">
-                        <Mail className="mr-2 h-4 w-4 text-primary" />
-                        contacto@fredegapro.com
                     </a>
                 </Button>
             </div>
@@ -83,7 +76,7 @@ export default function PurchaseApprovedPage() {
                 <Info className="h-4 w-4" />
                 <AlertTitle>Nota sobre horarios</AlertTitle>
                 <AlertDescription>
-                    Si realizaste tu pago durante la madrugada o altas horas de la noche en Colombia, el administrador activará manualmente tu membresía al amanecer.
+                    Si realizaste tu pago durante la madrugada en Colombia, activaremos manualmente tu acceso al amanecer.
                 </AlertDescription>
             </Alert>
           </section>

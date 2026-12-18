@@ -205,7 +205,7 @@ export function Header() {
 
                 <SheetClose asChild>
                   <Link href="/membresia" className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/5">
-                    <Crown className="h-4 w-4 text-primary" /> Membresía de por Vida
+                    <Crown className="h-4 w-4 text-primary" /> Acceso al Curso
                   </Link>
                 </SheetClose>
 
@@ -324,7 +324,7 @@ export function Header() {
                 isActive('/membresia') ? 'text-white bg-white/10' : 'text-gray-300 hover:text-white hover:bg-white/5'
               )}
             >
-              Membresía
+              Acceso al Curso
             </Link>
           </nav>
 
@@ -359,7 +359,7 @@ export function Header() {
                   <DropdownMenuItem asChild className="cursor-pointer hover:bg-white/5 py-2.5 text-primary">
                     <Link href={isMember ? '/ia' : '/membresia'} className="flex w-full items-center">
                       <Crown className="mr-2.5 h-4 w-4" />
-                      <span className="text-xs font-bold">{isMember ? 'Ir al Curso de IA' : 'Activar Membresía'}</span>
+                      <span className="text-xs font-bold">{isMember ? 'Descargar Módulos IA' : 'Comprar Acceso al Curso'}</span>
                     </Link>
                   </DropdownMenuItem>
                   {isAdmin && (

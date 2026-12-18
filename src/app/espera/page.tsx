@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Hourglass, Mail, Home } from 'lucide-react';
+import { Hourglass, MessageCircle, Home } from 'lucide-react';
 import Link from 'next/link';
 
 export default function WaitingPage() {
@@ -21,16 +21,17 @@ export default function WaitingPage() {
         </CardHeader>
         <CardContent className="space-y-6">
           <p>
-            Una vez se haya completado correctamente, Hotmart te enviará un correo de confirmación. Inmediatamente después, nosotros también te daremos la bienvenida a la membresía y tendrás acceso a todo el contenido exclusivo.
-          </p>
-          <p className="font-semibold text-foreground">
-            Gracias por tu paciencia y por tu intención de unirte a nuestra membresía y ser parte de nuestra familia.
+            Una vez se haya completado correctamente, se habilitará automáticamente tu acceso al Curso de IA para descargar los módulos.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Button asChild variant="outline">
-              <a href="mailto:contacto@fredegapro.com" target="_blank" rel="noopener noreferrer">
-                <Mail className="mr-2 h-4 w-4" />
-                Contactar a Soporte
+              <a
+                href="https://api.whatsapp.com/send?phone=573195456391&text=Hola,%20mi%20pago%20est%C3%A1%20en%20proceso%20y%20necesito%20ayuda."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle className="mr-2 h-4 w-4 text-emerald-500" />
+                Soporte por WhatsApp
               </a>
             </Button>
             <Button asChild>

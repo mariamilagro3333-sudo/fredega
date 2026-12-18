@@ -196,7 +196,7 @@ export default function ServicesPage() {
                 </p>
                 <div className="flex flex-wrap gap-3 pt-1 text-xs text-emerald-300 font-semibold">
                   <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="h-4 w-4" /> Membresía PRO de por vida incluida
+                    <CheckCircle2 className="h-4 w-4" /> Acceso al Curso de IA incluido de por vida
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <Workflow className="h-4 w-4" /> Sesiones prácticas sobre tu proyecto real
@@ -212,18 +212,7 @@ export default function ServicesPage() {
                 >
                   <a href={whatsappAdvisoryUrl} target="_blank" rel="noopener noreferrer">
                     <MessageCircle className="mr-2 h-4 w-4" />
-                    Agendar Asesoría
-                  </a>
-                </Button>
-                <Button
-                  asChild
-                  size="sm"
-                  variant="outline"
-                  className="h-10 px-6 rounded-xl border-white/15 bg-white/5 hover:bg-white/10 text-white font-bold uppercase tracking-wider text-[11px]"
-                >
-                  <a href="mailto:contacto@fredegapro.com?subject=Asesor%C3%ADa%20Antigravity">
-                    <Mail className="mr-2 h-3.5 w-3.5" />
-                    Escribir por Correo
+                    Agendar por WhatsApp
                   </a>
                 </Button>
               </div>
