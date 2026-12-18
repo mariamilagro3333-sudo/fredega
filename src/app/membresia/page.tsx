@@ -26,6 +26,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { IaCourseSpotlight } from '@/components/ia-course-spotlight';
+import { IaToolsRequirementsSection } from '@/components/ia-tools-requirements';
 import { InstructionsInlineSection, InstructionsModalButton } from '@/components/instructions-dialog';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/context/auth-context';
@@ -34,10 +35,10 @@ import { MEMBERSHIP_PAYMENT_CONFIG } from '@/lib/ia-curriculum';
 const accessBenefits = [
   'Acceso de por vida al Curso de IA con un solo pago único (sin mensualidades)',
   'Actualizaciones ilimitadas para siempre con un solo pago, ya que la IA se actualiza mucho',
+  'Todas las instrucciones se hacen por Antigravity (gratis): sin saber de IA, edición ni generar prompts',
+  'Con tu cuenta de Google tienes acceso ilimitado a Nano Banana y muchos créditos en Google Flow',
   'Se habilitan automáticamente las descargas de los módulos en tu cuenta',
-  'Google Antigravity automatizado: marketing, publicidad, edición, motion graphics, VFX y viralización',
-  'Análisis de redes sociales, diseño web y gestión de datos sin prompts ni experiencia previa',
-  'Funciona con un ordenador o laptop (incluso de baja capacidad) y un teléfono o tablet',
+  'Solo necesitas cuenta de Google, tu ordenador, móvil (opcional) y demás herramientas en modo gratuito',
   'Acceso al Canal de WhatsApp para avisos de cada nueva actualización',
 ];
 
@@ -47,12 +48,16 @@ const faqs = [
     a: 'Es muy simple: 1) Te registras en la plataforma, 2) Compras el acceso único de por vida ($18 USD / $50.000 COP), y 3) Automáticamente se habilitan en tu cuenta los botones para descargar todos los módulos y sus actualizaciones ilimitadas.',
   },
   {
-    q: '¿Tendré que volver a pagar cuando se actualice la IA?',
-    a: 'No. Como la IA evoluciona y se actualiza muy seguido, con un solo pago tienes actualizaciones ilimitadas de por vida incluidas sin costo adicional.',
+    q: '¿Qué herramientas necesito y cuáles son gratuitas u opcionales?',
+    a: 'Necesitas una cuenta de Google (con acceso ilimitado a Nano Banana y muchos créditos en Google Flow), tu ordenador, un móvil (opcional) y el programa Antigravity (gratuito). Google AI Pro (opcional, 5 TB Drive, promo 1er mes $39.500 COP en Colombia / ~$10 USD) y Claude AI (opcional, desde $17 USD/mes anual o plan gratuito) no son obligatorios. Todas las demás herramientas se usan en modo gratuito.',
   },
   {
-    q: '¿Qué necesito para hacer el curso?',
-    a: 'Solo un ordenador o laptop (no importa que sea de baja capacidad) y un teléfono o tablet. Todo está pensado para trabajar de forma automatizada, sin prompts complicados y aunque no tengas experiencia previa.',
+    q: '¿Debo saber inteligencia artificial, edición o crear prompts?',
+    a: 'No. Todas las instrucciones se hacen por Antigravity, así que no hay que saber nada de inteligencia artificial, nada de edición y nada de generar prompts.',
+  },
+  {
+    q: '¿Tendré que volver a pagar cuando se actualice la IA?',
+    a: 'No. Como la IA evoluciona y se actualiza muy seguido, con un solo pago tienes actualizaciones ilimitadas de por vida incluidas sin costo adicional.',
   },
   {
     q: '¿Se paga mensual o es un pago único?',
@@ -316,6 +321,9 @@ export default function CourseAccessPage() {
             ))}
           </div>
         </section>
+
+        {/* HERRAMIENTAS NECESARIAS Y OPCIONALES */}
+        <IaToolsRequirementsSection />
 
         {/* INSTRUCCIONES DIRECTAMENTE EN LA WEB */}
         <InstructionsInlineSection />

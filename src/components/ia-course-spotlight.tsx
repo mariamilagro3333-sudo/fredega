@@ -40,7 +40,7 @@ export function IaCourseSpotlight({
           Domina <span className="text-primary">Antigravity, Google Flow y Kling</span>
         </h3>
         <p className="text-xs text-gray-300 leading-relaxed">
-          Marketing, publicidad, edición, motion graphics, efectos visuales, diseño web y gestión de datos. Todo automatizado, sin prompts y sin experiencia previa. Un solo pago incluye <strong className="text-emerald-300">actualizaciones ilimitadas</strong>, ya que la IA se actualiza mucho.
+          Todas las instrucciones se hacen por Antigravity (gratuito): no hay que saber de IA, edición ni generar prompts. Con Google tienes acceso ilimitado a Nano Banana y muchos créditos en Google Flow. Un solo pago incluye <strong className="text-emerald-300">actualizaciones ilimitadas</strong>.
         </p>
         <div className="flex flex-col gap-2 pt-1">
           <Button
@@ -94,7 +94,7 @@ export function IaCourseSpotlight({
             Marketing, publicidad, edición, VFX, diseño web y datos con IA automatizada
           </h4>
           <p className="text-xs text-gray-300">
-            Todo automatizado, sin prompts y sin experiencia previa. Usa tu ordenador o laptop (incluso de baja capacidad) y tu teléfono o tablet. Con un solo pago tendrás <strong className="text-emerald-300">actualizaciones ilimitadas de por vida</strong>, ya que la IA se actualiza mucho.
+            Necesitas cuenta de Google (Nano Banana ilimitado + muchos créditos en Google Flow), ordenador, móvil opcional y Antigravity gratuito; las demás herramientas se usan en modo gratuito. Todo por Antigravity sin saber de IA, edición ni prompts, y con <strong className="text-emerald-300">actualizaciones ilimitadas de por vida</strong>.
           </p>
         </div>
 

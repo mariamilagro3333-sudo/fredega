@@ -13,18 +13,16 @@ import {
   MessageCircle,
   Calendar,
   BookOpen,
-  Mail,
-  Sparkles,
 } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { useInscribe } from '@/components/inscribe-context';
 import { IaDemosCarousel } from '@/components/ia-demos-carousel';
 import { IaNanoBananaAndAppHighlight } from '@/components/prompt-generator-cta';
+import { IaToolsRequirementsSection } from '@/components/ia-tools-requirements';
 import { InstructionsInlineSection, InstructionsModalButton } from '@/components/instructions-dialog';
 import {
   IA_CURRICULUM_MODULES,
-  IA_COURSE_REQUIREMENTS,
   IA_MODULE_1_DOWNLOAD_URL,
   IA_MODULE_2_DOWNLOAD_URL,
   IA_NO_PRO_EDITOR_NOTICE,
@@ -221,7 +219,7 @@ export default function IACoursePromoPage() {
             >
               <Laptop className="mr-1.5 h-3.5 w-3.5" />
               <Smartphone className="mr-1.5 h-3.5 w-3.5" />
-              PC Baja Capacidad y Móvil
+              Ordenador · Móvil Opcional
             </Badge>
           </div>
 
@@ -285,47 +283,8 @@ export default function IACoursePromoPage() {
       <section className="container max-w-6xl mx-auto pb-16 px-4 md:px-6 space-y-16">
         <IaNanoBananaAndAppHighlight />
 
-        {/* REQUISITOS */}
-        <div className="space-y-6">
-          <div className="text-center space-y-2">
-            <p className="text-xs font-black uppercase tracking-[0.22em] text-primary">
-              ¿Qué necesitas para el curso?
-            </p>
-            <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-white">
-              Requisitos simples, sin equipo costoso
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {IA_COURSE_REQUIREMENTS.map((req) => {
-              const Icon =
-                req.id === 'device'
-                  ? Laptop
-                  : req.id === 'google'
-                  ? Mail
-                  : req.id === 'software'
-                  ? Smartphone
-                  : Sparkles;
-              return (
-                <div
-                  key={req.id}
-                  className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-5"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="h-9 w-9 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary shrink-0">
-                      <Icon className="h-4 w-4" />
-                    </div>
-                    <span className="text-[10px] font-black uppercase tracking-widest text-primary">
-                      {req.label}
-                    </span>
-                  </div>
-                  <h3 className="text-sm font-black text-white leading-snug">{req.title}</h3>
-                  <p className="text-xs text-gray-400 leading-relaxed">{req.detail}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        {/* HERRAMIENTAS NECESARIAS Y OPCIONALES */}
+        <IaToolsRequirementsSection />
 
         {/* INSTRUCCIONES DIRECTAMENTE EN LA WEB */}
         <InstructionsInlineSection />

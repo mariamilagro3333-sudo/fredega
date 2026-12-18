@@ -12,14 +12,13 @@ import {
   Download,
   Film,
   Layers,
-  Laptop,
   PlayCircle,
-  Smartphone,
   Sparkles,
   Unlock,
 } from 'lucide-react';
 import { Hero } from '@/components/hero';
 import { IaDemosCarousel } from '@/components/ia-demos-carousel';
+import { IaToolsRequirementsSection } from '@/components/ia-tools-requirements';
 import { useRegional } from '@/components/regional-context';
 import { useInscribe } from '@/components/inscribe-context';
 import { Button } from '@/components/ui/button';
@@ -234,41 +233,8 @@ function HomePageContent() {
             ))}
           </div>
 
-          {/* ¿QUÉ SE NECESITA PARA EL CURSO? */}
-          <div className="rounded-3xl border border-white/10 bg-[#070d1d] p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-            <div className="md:col-span-5 space-y-1.5">
-              <p className="text-[11px] font-black uppercase tracking-widest text-emerald-400">
-                ¿Qué necesitas para el curso?
-              </p>
-              <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">
-                Cero experiencia previa y equipo básico
-              </h3>
-            </div>
-            <div className="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-                <Laptop className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                <div className="space-y-0.5">
-                  <p className="text-xs sm:text-sm font-bold text-white">
-                    Ordenador o laptop
-                  </p>
-                  <p className="text-xs text-gray-400">
-                    No importa que sea de baja capacidad.
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-                <Smartphone className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                <div className="space-y-0.5">
-                  <p className="text-xs sm:text-sm font-bold text-white">
-                    Teléfono o tablet
-                  </p>
-                  <p className="text-xs text-gray-400">
-                    Para grabar, revisar o gestionar desde cualquier lugar.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+          {/* ¿QUÉ HERRAMIENTAS NECESITAS PARA EL CURSO? */}
+          <IaToolsRequirementsSection />
         </div>
       </section>
 

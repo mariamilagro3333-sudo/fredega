@@ -28,14 +28,14 @@ export const IA_ACCESS_INSTRUCTIONS = [
   },
   {
     step: '04',
-    title: 'Qué necesitas para empezar',
+    title: 'Herramientas simples y todo guiado por Antigravity',
     detail:
-      'Solo un ordenador o laptop (no importa que sea de baja capacidad) y un teléfono o tablet. Todo funciona automatizado con Google Antigravity, sin prompts y sin experiencia previa.',
+      'Solo necesitas una cuenta de Google, tu ordenador, un móvil (opcional) y Antigravity (gratuito). Google AI Pro y Claude AI son opcionales; las demás herramientas se usan en modo gratuito. Todas las instrucciones se hacen por Antigravity: no necesitas saber de IA, edición ni generar prompts.',
   },
 ] as const;
 
 export const IA_NO_PRO_EDITOR_NOTICE =
-  'Todo automatizado con Google Antigravity: sin prompts complicados, sin pensar mucho y aunque no tengas experiencia previa';
+  'Todas las instrucciones se hacen por Antigravity: no hay que saber nada de inteligencia artificial, nada de edición y nada de generar prompts';
 
 export const ANTIGRAVITY_CAPABILITIES = [
   {
@@ -98,31 +98,198 @@ export interface IaCourseRequirement {
   detail: string;
 }
 
+export interface IaToolRequirement {
+  order: string;
+  id: 'google-account' | 'computer' | 'mobile' | 'antigravity' | 'google-ai-pro' | 'claude-ai' | 'other-tools';
+  name: string;
+  requirementType: 'Necesario' | 'Gratuito' | 'Opcional' | 'Modo gratuito';
+  summary: string;
+  highlights: string[];
+}
+
+export interface IaCountryToolPricing {
+  code: 'CO' | 'US' | 'MX' | 'ES' | 'PE' | 'CL' | 'AR';
+  country: string;
+  currency: string;
+  googleAiProFirstMonth: string;
+  googleAiProRegular: string;
+  claudeAiCheapest: string;
+  claudeAiMonthly: string;
+}
+
+export const IA_COUNTRY_TOOL_PRICING: IaCountryToolPricing[] = [
+  {
+    code: 'CO',
+    country: 'Colombia',
+    currency: 'COP',
+    googleAiProFirstMonth: '$39.500 COP (1 mes promo 50%)',
+    googleAiProRegular: '$79.000 COP / mes',
+    claudeAiCheapest: '~$65.000 – $83.000 COP / mes (plan anual ~17% dto.)',
+    claudeAiMonthly: '~$79.000 – $99.900 COP / mes (equiv. $20 USD)',
+  },
+  {
+    code: 'US',
+    country: 'Dólares (USD / Internacional)',
+    currency: 'USD',
+    googleAiProFirstMonth: '~$10.00 USD (1 mes promo 50%)',
+    googleAiProRegular: '$19.99 USD / mes',
+    claudeAiCheapest: '$17.00 USD / mes (plan anual $200 USD/año · ~17% dto.)',
+    claudeAiMonthly: '$20.00 USD / mes (sin compromiso)',
+  },
+  {
+    code: 'MX',
+    country: 'México',
+    currency: 'MXN',
+    googleAiProFirstMonth: '~$197.50 MXN (1 mes promo 50%)',
+    googleAiProRegular: '$395 MXN / mes',
+    claudeAiCheapest: '~$305 – $365 MXN / mes (plan anual ~17% dto.)',
+    claudeAiMonthly: '~$360 – $430 MXN / mes (equiv. $20 USD + IVA)',
+  },
+  {
+    code: 'ES',
+    country: 'España',
+    currency: 'EUR',
+    googleAiProFirstMonth: '10,99 € (1 mes promo 50%)',
+    googleAiProRegular: '21,99 € / mes',
+    claudeAiCheapest: '~18,30 € / mes (plan anual ~17% dto.)',
+    claudeAiMonthly: '~22,00 € / mes (IVA incluido)',
+  },
+  {
+    code: 'PE',
+    country: 'Perú',
+    currency: 'PEN',
+    googleAiProFirstMonth: '~S/ 37,00 PEN (1 mes promo 50%)',
+    googleAiProRegular: 'S/ 73,99 PEN / mes',
+    claudeAiCheapest: '~S/ 74,60 PEN / mes (plan anual ~17% dto.)',
+    claudeAiMonthly: '~S/ 89,90 PEN / mes',
+  },
+  {
+    code: 'CL',
+    country: 'Chile',
+    currency: 'CLP',
+    googleAiProFirstMonth: '~$10.850 CLP (1 mes promo 50%)',
+    googleAiProRegular: '$21.700 CLP / mes',
+    claudeAiCheapest: '~$15.800 – $18.200 CLP / mes (plan anual ~17% dto.)',
+    claudeAiMonthly: '~$19.000 – $22.000 CLP / mes',
+  },
+  {
+    code: 'AR',
+    country: 'Argentina',
+    currency: 'ARS',
+    googleAiProFirstMonth: '~$14.943 ARS + imp. (1 mes promo 50%)',
+    googleAiProRegular: '~$29.885 ARS + imp. / mes',
+    claudeAiCheapest: '~$24.800 ARS + imp. / mes (plan anual ~17% dto.)',
+    claudeAiMonthly: '~$29.900 – $31.000 ARS + imp. / mes',
+  },
+];
+
+export const IA_REQUIRED_TOOLS: IaToolRequirement[] = [
+  {
+    order: '01',
+    id: 'google-account',
+    name: 'Una cuenta de Google',
+    requirementType: 'Necesario',
+    summary:
+      'Es la base para acceder al curso y a las herramientas principales. Con tu cuenta de Google tendrás acceso ilimitado a Nano Banana y muchos créditos en Google Flow.',
+    highlights: [
+      'Acceso ilimitado a Nano Banana',
+      'Muchos créditos disponibles en Google Flow',
+    ],
+  },
+  {
+    order: '02',
+    id: 'computer',
+    name: 'Tu ordenador o laptop',
+    requirementType: 'Necesario',
+    summary:
+      'Funciona en cualquier computador o portátil, incluso de baja capacidad, ya que los procesos pesados corren en la nube.',
+    highlights: ['No necesitas tarjeta gráfica ni PC costoso'],
+  },
+  {
+    order: '03',
+    id: 'mobile',
+    name: 'Un móvil / celular',
+    requirementType: 'Opcional',
+    summary:
+      'No es obligatorio: sirve como apoyo si quieres grabar tomas rápidas, revisar tus videos o publicar en redes sociales.',
+    highlights: ['Totalmente opcional para avanzar en el curso'],
+  },
+  {
+    order: '04',
+    id: 'antigravity',
+    name: 'Programa Google Antigravity',
+    requirementType: 'Gratuito',
+    summary:
+      'Es gratuito. Todas las instrucciones del curso se hacen directamente por Antigravity, así que no hay que saber nada de inteligencia artificial, nada de edición y nada de generar prompts.',
+    highlights: [
+      '100% gratuito para instalar y usar',
+      'Sin saber de IA, sin edición manual y sin crear prompts',
+    ],
+  },
+  {
+    order: '05',
+    id: 'google-ai-pro',
+    name: 'Cuenta Google AI Pro',
+    requirementType: 'Opcional',
+    summary:
+      'Opcional para quienes quieran más créditos y capacidad. Incluye 5 TB de almacenamiento en Google Drive, acceso ilimitado a Nano Banana, muchos créditos en Google Flow y todos los beneficios de Google AI Pro.',
+    highlights: [
+      '1 mes con promo del primer mes (50% dto.): $39.500 COP en Colombia · ~$10 USD internacional',
+      '5 TB de espacio en Google Drive + todos los beneficios de Google AI Pro',
+      'Más créditos en Google Flow y acceso ilimitado a Nano Banana',
+    ],
+  },
+  {
+    order: '06',
+    id: 'claude-ai',
+    name: 'Cuenta de Claude AI (Claude Pro)',
+    requirementType: 'Opcional',
+    summary:
+      'Opcional (no es obligatorio). Puedes usarlo gratis o contratar Claude Pro al precio más barato oficial actual según tu país.',
+    highlights: [
+      'Plan gratuito disponible para empezar sin pagar',
+      'Valor más barato actual (con descuento anual ~17%): $17 USD/mes ($200 USD/año) · Mensual sin compromiso: $20 USD/mes',
+    ],
+  },
+  {
+    order: '07',
+    id: 'other-tools',
+    name: 'Todas las demás herramientas',
+    requirementType: 'Modo gratuito',
+    summary:
+      'Cualquier otra herramienta o plataforma complementaria utilizada durante las clases se usará 100% en modo gratuito.',
+    highlights: ['No necesitas pagar suscripciones adicionales en otras apps'],
+  },
+];
+
 export const IA_COURSE_REQUIREMENTS: IaCourseRequirement[] = [
   {
+    id: 'google',
+    label: '01 · Obligatorio',
+    title: 'Cuenta de Google (Nano Banana ilimitado + Google Flow)',
+    detail:
+      'Con Google tendrás acceso ilimitado a Nano Banana y muchos créditos en Google Flow, además de acceder a las descargas.',
+  },
+  {
     id: 'device',
-    label: 'Computador o Laptop',
-    title: 'Un ordenador o laptop (no importa que sea de baja capacidad)',
-    detail: 'Trabajamos en la nube y con Google Antigravity, así que no necesitas un equipo costoso ni tarjeta gráfica.',
+    label: '02 · Obligatorio',
+    title: 'Tu ordenador + Móvil (opcional)',
+    detail:
+      'Solo necesitas tu ordenador o laptop (no importa si es de baja capacidad). El móvil es completamente opcional.',
   },
   {
     id: 'software',
-    label: 'Teléfono o Tablet',
-    title: 'Un teléfono o tablet',
+    label: '03 · Gratuito',
+    title: 'Antigravity (gratis) + demás herramientas gratuitas',
     detail:
-      'Úsalo para grabar tomas rápidas, revisar tus reels, publicar en redes o avanzar desde cualquier lugar.',
-  },
-  {
-    id: 'google',
-    label: 'Cuenta de Google',
-    title: 'Tu cuenta de Google',
-    detail: 'Con ella accedes a Google Antigravity, Google Flow, Kling y las descargas de los módulos.',
+      'Antigravity es gratuito y las demás herramientas se usan en modo gratuito. Google AI Pro (5 TB Drive) y Claude AI son opcionales.',
   },
   {
     id: 'attitude',
-    label: 'Sin Experiencia',
-    title: 'No necesitas experiencia ni saber hacer prompts',
-    detail: 'Todo el flujo es guiado y automatizado: sin prompts complejos y sin pensar de más.',
+    label: '04 · Todo por Antigravity',
+    title: 'Cero experiencia en IA, edición o prompts',
+    detail:
+      'Todas las instrucciones se harán por Antigravity, así que no hay que saber nada de IA, nada de edición y nada de generar prompts.',
   },
 ];
 

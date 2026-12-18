@@ -80,8 +80,8 @@ export function Hero() {
               </Button>
             </div>
 
-            <p className="text-xs text-gray-300 font-medium">
-              Solo necesitas un ordenador o laptop (incluso de baja capacidad) y un teléfono o tablet. Un solo pago te incluye <strong className="text-emerald-300">actualizaciones ilimitadas de por vida</strong>, ya que la IA se actualiza mucho. Todo lo demás en la web es gratis.
+            <p className="text-xs text-gray-300 font-medium leading-relaxed">
+              Necesitas cuenta de Google (acceso ilimitado a <strong className="text-white">Nano Banana</strong> y muchos créditos en <strong className="text-white">Google Flow</strong>), tu ordenador, móvil opcional y <strong className="text-emerald-300">Antigravity (gratuito)</strong>. Todas las instrucciones se hacen por Antigravity: no hay que saber de IA, edición ni generar prompts. Un solo pago incluye <strong className="text-emerald-300">actualizaciones ilimitadas de por vida</strong>.
             </p>
           </div>
 

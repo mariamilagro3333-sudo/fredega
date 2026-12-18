@@ -94,7 +94,7 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
               Acceso al Curso de IA con Antigravity
             </DialogTitle>
             <DialogDescription className="text-xs text-gray-300 leading-relaxed max-w-sm">
-              Te registras, activas tu acceso único de por vida y automáticamente se habilitan los botones para descargar todos los módulos (marketing, publicidad, video, motion graphics, diseño web y datos con Google Antigravity, Flow y Kling). Todo lo demás en la web es gratis.
+              Te registras, activas tu acceso único de por vida (con actualizaciones ilimitadas) y descargas todos los módulos. Solo necesitas cuenta de Google (Nano Banana ilimitado y muchos créditos en Google Flow), ordenador, móvil opcional y Antigravity (gratuito): todas las instrucciones se hacen por Antigravity sin saber de IA, edición ni prompts.
             </DialogDescription>
           </DialogHeader>
 
