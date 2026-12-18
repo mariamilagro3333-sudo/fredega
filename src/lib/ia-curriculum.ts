@@ -62,7 +62,10 @@ export const ANTIGRAVITY_CAPABILITIES = [
 
 export const MEMBERSHIP_PAYMENT_CONFIG = {
   hotmart: {
-    lifetime: 'https://pay.hotmart.com/N104679990R?off=x9rxw3oy',
+    lifetime: 'https://pay.hotmart.com/W109049765C?off=1sinhidz',
+    productId: '9321615',
+    productCode: 'W109049765C',
+    offerCode: '1sinhidz',
   },
   prices: {
     lifetime: {

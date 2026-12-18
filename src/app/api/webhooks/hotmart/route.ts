@@ -3,11 +3,15 @@ import {
   activateHotmartLifetimeAccess,
   revokeHotmartAccess,
 } from '@/lib/hotmart-access';
+import { MEMBERSHIP_PAYMENT_CONFIG } from '@/lib/ia-curriculum';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 interface HotmartWebhookBody {
+  id?: string;
+  creation_date?: number;
+  version?: string;
   hottok?: string;
   event?: string;
   email?: string;
@@ -23,9 +27,14 @@ interface HotmartWebhookBody {
     purchase?: {
       transaction?: string;
       status?: string;
+      offer?: {
+        code?: string;
+      };
     };
     product?: {
       id?: string | number;
+      ucode?: string;
+      code?: string;
       name?: string;
     };
   };
@@ -39,11 +48,34 @@ const REVOKED_EVENTS = new Set([
   'PURCHASE_PROTEST',
 ]);
 
+function isSupportedProductOrOffer(params: {
+  productId?: string | number | null;
+  productCode?: string | null;
+  offerCode?: string | null;
+  isTestPayload: boolean;
+}): boolean {
+  if (params.isTestPayload) return true;
+
+  const hasIdentifier =
+    params.productId != null || !!params.productCode || !!params.offerCode;
+  if (!hasIdentifier) return true;
+
+  return (
+    String(params.productId ?? '') === MEMBERSHIP_PAYMENT_CONFIG.hotmart.productId ||
+    String(params.productCode ?? '').toUpperCase() === MEMBERSHIP_PAYMENT_CONFIG.hotmart.productCode ||
+    String(params.offerCode ?? '').toLowerCase() === MEMBERSHIP_PAYMENT_CONFIG.hotmart.offerCode
+  );
+}
+
 export async function GET() {
   return NextResponse.json({
     ok: true,
     endpoint: '/api/webhooks/hotmart',
-    message: 'Webhook de Hotmart listo para recibir eventos POST.',
+    supportedVersion: '2.0.0',
+    productId: MEMBERSHIP_PAYMENT_CONFIG.hotmart.productId,
+    productCode: MEMBERSHIP_PAYMENT_CONFIG.hotmart.productCode,
+    offerCode: MEMBERSHIP_PAYMENT_CONFIG.hotmart.offerCode,
+    message: 'Webhook de Hotmart v2.0.0 listo para recibir eventos POST.',
   });
 }
 
@@ -63,11 +95,13 @@ export async function POST(req: NextRequest) {
   }
 
   const secret = process.env.HOTMART_WEBHOOK_SECRET?.trim();
-  const headerHottok =
+  const headerHottok = (
     req.headers.get('x-hotmart-hottok') ||
     req.headers.get('hottok') ||
     req.headers.get('Hottok') ||
-    payload.hottok;
+    payload.hottok ||
+    ''
+  ).trim();
 
   const isTestPayload = rawText.includes('testeComprador');
 
@@ -93,6 +127,27 @@ export async function POST(req: NextRequest) {
     null;
   const transaction = payload.data?.purchase?.transaction || payload.transaction || null;
   const productId = payload.data?.product?.id ?? null;
+  const productCode = payload.data?.product?.ucode || payload.data?.product?.code || null;
+  const offerCode = payload.data?.purchase?.offer?.code || null;
+  const webhookVersion = payload.version || null;
+
+  if (
+    !isSupportedProductOrOffer({
+      productId,
+      productCode,
+      offerCode,
+      isTestPayload,
+    })
+  ) {
+    return NextResponse.json({
+      ok: true,
+      ignored: true,
+      reason: 'Unrelated product or offer',
+      event: eventName || 'UNKNOWN',
+      productId,
+      offerCode,
+    });
+  }
 
   if (APPROVED_EVENTS.has(eventName)) {
     if (!buyerEmail) {
@@ -108,6 +163,9 @@ export async function POST(req: NextRequest) {
       transaction,
       event: eventName,
       productId,
+      productCode,
+      offerCode,
+      webhookVersion,
     });
 
     if (!result.success) {
@@ -121,6 +179,8 @@ export async function POST(req: NextRequest) {
       success: true,
       event: eventName,
       email: buyerEmail.trim().toLowerCase(),
+      productId,
+      offerCode,
       activatedInSupabase: result.activatedInSupabase,
       pendingSignup: result.pendingSignup,
       syncedToFirebase: result.syncedToFirebase,

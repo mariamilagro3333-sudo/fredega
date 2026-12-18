@@ -16,6 +16,9 @@ export interface HotmartActivationInput {
   transaction?: string | null;
   event?: string | null;
   productId?: string | number | null;
+  productCode?: string | null;
+  offerCode?: string | null;
+  webhookVersion?: string | null;
 }
 
 export async function activateHotmartLifetimeAccess(input: HotmartActivationInput): Promise<{
@@ -105,6 +108,9 @@ export async function activateHotmartLifetimeAccess(input: HotmartActivationInpu
             membershipEndDate: LIFETIME_MEMBERSHIP_END_DATE,
             lastTransaction: transactionId,
             productId: input.productId ?? null,
+            productCode: input.productCode ?? null,
+            offerCode: input.offerCode ?? null,
+            webhookVersion: input.webhookVersion ?? null,
             event: input.event || 'PURCHASE_APPROVED',
             claimedInSupabase: activatedInSupabase,
             supabaseUserId: userId || null,
@@ -122,6 +128,9 @@ export async function activateHotmartLifetimeAccess(input: HotmartActivationInpu
             buyerName: input.buyerName || null,
             transaction: transactionId,
             productId: input.productId ?? null,
+            productCode: input.productCode ?? null,
+            offerCode: input.offerCode ?? null,
+            webhookVersion: input.webhookVersion ?? null,
             status: 'approved',
             event: input.event || 'PURCHASE_APPROVED',
             lifetime: true,

@@ -54,7 +54,7 @@ export default function PaymentsPage() {
           <Info className="h-5 w-5 text-emerald-400" />
           <AlertTitle className="font-bold">Pago Único para Toda la Vida</AlertTitle>
           <AlertDescription>
-            Nuestra Membresía PRO ya <strong>no es un pago recurrente</strong> ni mensual. Pagas una sola vez{' '}
+            El acceso al Curso de IA es un <strong>pago único para toda la vida</strong> (sin cobros recurrentes ni mensuales). Pagas una sola vez{' '}
             <strong>{MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}</strong> (en Colombia) o{' '}
             <strong>{MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars}</strong> (internacional) y conservas el acceso para siempre.
           </AlertDescription>
