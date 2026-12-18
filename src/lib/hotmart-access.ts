@@ -53,7 +53,7 @@ export async function activateHotmartLifetimeAccess(input: HotmartActivationInpu
     const supabaseAdmin = createServiceRoleClient();
     const { data: existingUser, error: findError } = await supabaseAdmin
       .from('usuarios')
-      .select('id, email, role')
+      .select('id, email, role, membership_start_date')
       .ilike('email', email)
       .maybeSingle();
 
@@ -63,13 +63,17 @@ export async function activateHotmartLifetimeAccess(input: HotmartActivationInpu
       userId = existingUser.id;
       const shouldSendWelcome = existingUser.role !== 'miembro' && existingUser.role !== 'admin';
       const nextRole = existingUser.role === 'admin' ? 'admin' : 'miembro';
+      const startDate =
+        existingUser.role === 'miembro' && existingUser.membership_start_date
+          ? existingUser.membership_start_date
+          : nowISO;
 
       const { error: updateError } = await supabaseAdmin
         .from('usuarios')
         .update({
           role: nextRole,
-          membership_start_date: nowISO,
-          membership_end_date: LIFETIME_MEMBERSHIP_END_DATE,
+          membership_start_date: startDate,
+          membership_end_date: null,
         })
         .eq('id', existingUser.id);
 
@@ -105,7 +109,7 @@ export async function activateHotmartLifetimeAccess(input: HotmartActivationInpu
             paymentChannel: 'hotmart',
             lifetime: true,
             membershipStartDate: nowISO,
-            membershipEndDate: LIFETIME_MEMBERSHIP_END_DATE,
+            membershipEndDate: null,
             lastTransaction: transactionId,
             productId: input.productId ?? null,
             productCode: input.productCode ?? null,
@@ -258,7 +262,7 @@ export async function claimPendingHotmartAccess(
       .update({
         role: 'miembro',
         membership_start_date: data.membershipStartDate || nowISO,
-        membership_end_date: LIFETIME_MEMBERSHIP_END_DATE,
+        membership_end_date: null,
       })
       .eq('id', userId);
 

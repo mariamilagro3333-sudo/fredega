@@ -81,7 +81,7 @@ export function Hero() {
             </div>
 
             <p className="text-xs text-gray-300 font-medium">
-              Solo necesitas un ordenador o laptop (incluso de baja capacidad) y un teléfono o tablet. Todo lo demás en la web es gratis.
+              Solo necesitas un ordenador o laptop (incluso de baja capacidad) y un teléfono o tablet. Un solo pago te incluye <strong className="text-emerald-300">actualizaciones ilimitadas de por vida</strong>, ya que la IA se actualiza mucho. Todo lo demás en la web es gratis.
             </p>
           </div>
 

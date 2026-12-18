@@ -48,11 +48,11 @@ export default function RenewPage() {
       <section className="mb-6 max-w-3xl mx-auto">
         <Alert className="border-emerald-500/40 bg-emerald-500/10">
           <Info className="h-5 w-5 text-emerald-400" />
-          <AlertTitle className="font-bold">Ahora es Pago Único para Toda la Vida</AlertTitle>
+          <AlertTitle className="font-bold">Pago Único · Actualizaciones Ilimitadas de por Vida</AlertTitle>
           <AlertDescription>
             Ya no necesitas renovar periódicamente ni pagar mensualidades. Con un único pago de{' '}
             <strong>{MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}</strong> en Colombia o{' '}
-            <strong>{MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars}</strong> internacional, tu membresía queda activa de por vida.
+            <strong>{MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars}</strong> internacional, tu acceso queda activo de por vida e incluye <strong>actualizaciones ilimitadas</strong>, ya que la IA se actualiza constantemente.
           </AlertDescription>
         </Alert>
       </section>

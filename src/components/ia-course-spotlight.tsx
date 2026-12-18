@@ -40,7 +40,7 @@ export function IaCourseSpotlight({
           Domina <span className="text-primary">Antigravity, Google Flow y Kling</span>
         </h3>
         <p className="text-xs text-gray-300 leading-relaxed">
-          Marketing, publicidad, edición, motion graphics, efectos visuales, diseño web y gestión de datos. Todo automatizado, sin prompts y sin experiencia previa.
+          Marketing, publicidad, edición, motion graphics, efectos visuales, diseño web y gestión de datos. Todo automatizado, sin prompts y sin experiencia previa. Un solo pago incluye <strong className="text-emerald-300">actualizaciones ilimitadas</strong>, ya que la IA se actualiza mucho.
         </p>
         <div className="flex flex-col gap-2 pt-1">
           <Button
@@ -94,7 +94,7 @@ export function IaCourseSpotlight({
             Marketing, publicidad, edición, VFX, diseño web y datos con IA automatizada
           </h4>
           <p className="text-xs text-gray-300">
-            Todo automatizado, sin prompts y sin experiencia previa. Usa tu ordenador o laptop (incluso de baja capacidad) y tu teléfono o tablet.
+            Todo automatizado, sin prompts y sin experiencia previa. Usa tu ordenador o laptop (incluso de baja capacidad) y tu teléfono o tablet. Con un solo pago tendrás <strong className="text-emerald-300">actualizaciones ilimitadas de por vida</strong>, ya que la IA se actualiza mucho.
           </p>
         </div>
 

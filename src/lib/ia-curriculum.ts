@@ -18,13 +18,13 @@ export const IA_ACCESS_INSTRUCTIONS = [
     step: '02',
     title: 'Elige tu medio de pago (Hotmart automático o Transferencia/Giro)',
     detail:
-      'Si pagas por Hotmart (tarjeta, PayPal o internacional) usando el mismo correo de tu cuenta, tu acceso de por vida se activa automáticamente. Si pagas por Nequi, Daviplata, Bre-B o Western Union, envíanos tu comprobante por WhatsApp para activación manual.',
+      'Si pagas por Hotmart (tarjeta, PayPal o internacional) usando el mismo correo de tu cuenta, tu acceso de por vida se activa automáticamente. Si pagas por Nequi, Daviplata, Bre-B o Western Union, envíanos tu comprobante por WhatsApp para activación manual. Con un solo pago tendrás actualizaciones ilimitadas para siempre.',
   },
   {
     step: '03',
-    title: 'Descarga los módulos en tu cuenta',
+    title: 'Descarga los módulos y actualizaciones ilimitadas',
     detail:
-      'Una vez activo el acceso único, entra al Curso de IA y verás habilitados automáticamente todos los botones de descarga de módulos y el Canal de WhatsApp de actualizaciones.',
+      'Una vez activo el acceso único, entra al Curso de IA y verás habilitados automáticamente todos los botones de descarga de módulos y el Canal de WhatsApp con actualizaciones ilimitadas de por vida, ya que la IA se actualiza constantemente.',
   },
   {
     step: '04',
@@ -71,7 +71,7 @@ export const MEMBERSHIP_PAYMENT_CONFIG = {
     lifetime: {
       dollars: '$18 dólares americanos',
       cop: '$50.000 pesos colombianos',
-      label: 'Pago único para toda la vida',
+      label: 'Un pago · Actualizaciones ilimitadas de por vida',
     },
   },
   transfer: {

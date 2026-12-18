@@ -251,20 +251,18 @@ function AccountDashboard() {
   }, []);
   
   const [membershipStartDate, setMembershipStartDate] = useState<string | null>(null);
-  const [membershipEndDate, setMembershipEndDate] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchProfile = async () => {
       if (user && supabase) {
         try {
-          const { data, error } = await supabase.from('usuarios').select('membership_start_date, membership_end_date').eq('id', user.id).single();
+          const { data, error } = await supabase.from('usuarios').select('membership_start_date').eq('id', user.id).single();
           if (error) {
             console.error('Error fetching user profile:', error);
             return;
           }
           if (data) {
             setMembershipStartDate(data.membership_start_date);
-            setMembershipEndDate(data.membership_end_date);
           }
         } catch (err) {
           console.error('Exception fetching user profile:', err);
@@ -294,9 +292,6 @@ function AccountDashboard() {
     if (!dateString) return 'No establecida';
     return format(new Date(dateString), 'dd \'de\' MMMM \'de\' yyyy', { locale: es });
   };
-
-  const isLifetimeEnd =
-    !!membershipEndDate && new Date(membershipEndDate).getUTCFullYear() >= 2090;
 
   return (
     <div className="container mx-auto py-10 space-y-8">
@@ -343,16 +338,12 @@ function AccountDashboard() {
                   {isMembershipActive && (
                     <div className="mt-4 pt-4 border-t space-y-4 text-sm">
                         <div>
-                          <p className="font-medium">Fecha de Inicio:</p>
+                          <p className="font-medium">Miembro desde:</p>
                           <p className="text-muted-foreground">{formatDate(membershipStartDate)}</p>
                         </div>
-                         <div>
-                          <p className="font-medium">Vigencia:</p>
-                          <p className="text-muted-foreground">
-                            {isLifetimeEnd || !membershipEndDate
-                              ? 'Acceso de por vida (Sin vencimiento)'
-                              : formatDate(membershipEndDate)}
-                          </p>
+                        <div>
+                          <p className="font-medium">Estado:</p>
+                          <p className="text-emerald-500 font-semibold">Acceso ilimitado de por vida (no caduca)</p>
                         </div>
                     </div>
                   )}

@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Mail, Send, Mic, Sparkles, Loader2, Users, UserCheck, Gem, User, Check, X, Megaphone, Palette, Eye, PlayCircle, Info, UserX, Clock } from 'lucide-react';
+import { Mail, Send, Mic, Sparkles, Loader2, Users, UserCheck, Gem, User, Check, X, Megaphone, Palette, Eye, PlayCircle, Info, UserX } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { getRecentUsers, generateEnhancedSubject as callEnhanceSubject, generateEnhancedBody as callEnhanceBody, getEmailRecipients, sendBulkEmail, getNotification, updateNotification } from './actions';
 import type { SiteNotification, UserProfile } from '@/types';
@@ -553,10 +553,6 @@ function EmailSenderContent() {
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="members" id="r_members" />
                 <Label htmlFor="r_members" className="flex items-center gap-2"><Gem className="h-4 w-4" /> Miembros Activos</Label>
-              </div>
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="expired_members" id="r_expired_members" />
-                <Label htmlFor="r_expired_members" className="flex items-center gap-2 text-amber-500"><Clock className="h-4 w-4" /> Vencidos (Rol Miembro)</Label>
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="expired_role" id="r_expired_role" />

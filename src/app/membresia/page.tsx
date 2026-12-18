@@ -33,17 +33,22 @@ import { MEMBERSHIP_PAYMENT_CONFIG } from '@/lib/ia-curriculum';
 
 const accessBenefits = [
   'Acceso de por vida al Curso de IA con un solo pago único (sin mensualidades)',
+  'Actualizaciones ilimitadas para siempre con un solo pago, ya que la IA se actualiza mucho',
   'Se habilitan automáticamente las descargas de los módulos en tu cuenta',
   'Google Antigravity automatizado: marketing, publicidad, edición, motion graphics, VFX y viralización',
   'Análisis de redes sociales, diseño web y gestión de datos sin prompts ni experiencia previa',
   'Funciona con un ordenador o laptop (incluso de baja capacidad) y un teléfono o tablet',
-  'Actualizaciones continuas del curso y acceso al Canal de WhatsApp',
+  'Acceso al Canal de WhatsApp para avisos de cada nueva actualización',
 ];
 
 const faqs = [
   {
     q: '¿Cómo funciona el acceso al curso?',
-    a: 'Es muy simple: 1) Te registras en la plataforma, 2) Compras el acceso único de por vida ($18 USD / $50.000 COP), y 3) Automáticamente se habilitan en tu cuenta los botones para descargar todos los módulos del curso.',
+    a: 'Es muy simple: 1) Te registras en la plataforma, 2) Compras el acceso único de por vida ($18 USD / $50.000 COP), y 3) Automáticamente se habilitan en tu cuenta los botones para descargar todos los módulos y sus actualizaciones ilimitadas.',
+  },
+  {
+    q: '¿Tendré que volver a pagar cuando se actualice la IA?',
+    a: 'No. Como la IA evoluciona y se actualiza muy seguido, con un solo pago tienes actualizaciones ilimitadas de por vida incluidas sin costo adicional.',
   },
   {
     q: '¿Qué necesito para hacer el curso?',
@@ -103,7 +108,7 @@ export default function CourseAccessPage() {
             ACCESO AL <span className="text-primary">CURSO DE IA</span>
           </h1>
           <p className="text-sm sm:text-base md:text-lg text-gray-300 font-normal max-w-xl mx-auto leading-relaxed">
-            Te registras, realizas un único pago y automáticamente se habilitan los botones para descargar todos los módulos de Google Antigravity, Flow y Kling.
+            Te registras, realizas un único pago y automáticamente se habilitan los botones para descargar todos los módulos de Google Antigravity, Flow y Kling, con <strong className="text-emerald-300">actualizaciones ilimitadas de por vida</strong> porque la IA se actualiza mucho.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
@@ -147,7 +152,7 @@ export default function CourseAccessPage() {
                 </p>
               </div>
               <p className="text-xs sm:text-sm text-gray-300 pt-1">
-                Sin pagos mensuales. Pagas una sola vez y habilitas para siempre las descargas del curso y actualizaciones.
+                Sin pagos mensuales. Con un solo pago tienes acceso de por vida y actualizaciones ilimitadas, ya que la IA se actualiza constantemente.
               </p>
             </CardHeader>
             <CardFooter className="p-5 sm:p-6">

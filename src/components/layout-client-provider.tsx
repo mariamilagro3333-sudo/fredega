@@ -22,27 +22,6 @@ const ISOLATED_PAGES = [
   '/appgen'
 ];
 
-const HIDDEN_MOBILE_CTA_PAGES = [
-  '/login',
-  '/signup',
-  '/recuperar',
-  '/account',
-  '/admin',
-  '/admin/correos',
-  '/membresia',
-  '/pagos',
-  '/renovar',
-  '/cumbia',
-  '/auth/action',
-  '/aprobada',
-  '/espera',
-  '/exclusividad',
-  '/nocup',
-  '/numero',
-  '/mesa',
-  '/appgen'
-];
-
 function MainContent({ children }: { children: React.ReactNode }) {
     const { loading, user } = useAuth();
     const pathname = usePathname();
@@ -72,20 +51,19 @@ export function LayoutClientProvider({
 }>) {
   const pathname = usePathname();
   const isIsolatedPage = ISOLATED_PAGES.includes(pathname);
-  const showMobileInscribeBar = !isIsolatedPage && !HIDDEN_MOBILE_CTA_PAGES.includes(pathname);
 
   return (
       <AuthProvider serverSession={serverSession}>
           <RegionalProvider>
               <InscribeProvider>
-                  <div className={`flex min-h-screen flex-col ${showMobileInscribeBar ? 'pb-20 md:pb-0' : ''}`}>
+                  <div className="flex min-h-screen flex-col pb-20 md:pb-0">
                     {!isIsolatedPage && <Header />}
                     <MainContent>
                         {children}
                     </MainContent>
                     {!isIsolatedPage && <Footer />}
                   </div>
-                  {showMobileInscribeBar && <MobileInscribeBar />}
+                  <MobileInscribeBar />
                   <Toaster />
               </InscribeProvider>
           </RegionalProvider>

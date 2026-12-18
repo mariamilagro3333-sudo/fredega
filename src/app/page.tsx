@@ -36,12 +36,12 @@ const accessSteps = [
   {
     step: '02',
     title: 'Compras el acceso único',
-    description: 'Revisas la información de acceso y activas el curso una sola vez, sin mensualidades.',
+    description: 'Pagas una sola vez y obtienes actualizaciones ilimitadas de por vida, sin mensualidades.',
   },
   {
     step: '03',
     title: 'Se habilitan los módulos',
-    description: 'Automáticamente descargas todas las clases y actualizaciones del curso.',
+    description: 'Descargas todas las clases y cada nueva actualización, ya que la IA se actualiza mucho.',
   },
 ];
 
@@ -287,11 +287,14 @@ function HomePageContent() {
               Regístrate, adquiere tu acceso y descarga los módulos
             </h2>
             <p className="text-sm text-gray-300 leading-relaxed">
-              Con un solo pago único de por vida habilitas automáticamente las descargas del curso completo y todas sus actualizaciones futuras.
+              Con un solo pago único tendrás <strong className="text-emerald-300">actualizaciones ilimitadas de por vida</strong>, ya que la IA se actualiza mucho y vamos añadiendo las nuevas herramientas automáticamente.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-gray-300">
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="h-4 w-4 text-emerald-400" /> Un pago = actualizaciones ilimitadas
+            </span>
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 className="h-4 w-4 text-emerald-400" /> Sin mensualidades
             </span>

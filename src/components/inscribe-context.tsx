@@ -1,13 +1,11 @@
 'use client';
 
-import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
+import React, { createContext, useContext, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import {
-  ArrowRight,
   Crown,
   Download,
-  ExternalLink,
   LogIn,
   Sparkles,
   UserPlus,
@@ -30,8 +28,6 @@ import {
 } from '@/lib/ia-curriculum';
 
 export const WHATSAPP_CHANNEL_URL = IA_WHATSAPP_CHANNEL_URL;
-
-const FLOATING_HIDDEN_ROUTES = ['/membresia', '/pagos', '/renovar', '/appgen'];
 
 interface InscribeContextValue {
   handleInscribe: () => void;
@@ -113,7 +109,7 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
               {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}
             </p>
             <p className="text-[11px] font-medium text-gray-300 pt-0.5">
-              Sin pagos mensuales · Acceso vitalicio al curso y actualizaciones
+              Sin pagos mensuales · Un pago = actualizaciones ilimitadas de por vida (la IA se actualiza mucho)
             </p>
           </div>
 
@@ -218,7 +214,7 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
             </div>
             <div className="rounded-xl border border-white/10 bg-white/[0.03] p-2.5">
               <p className="font-black text-primary uppercase">2. Acceso</p>
-              <p className="text-gray-400">Pago único vitalicio</p>
+              <p className="text-gray-400">Actualizaciones ilimitadas</p>
             </div>
             <div className="rounded-xl border border-white/10 bg-white/[0.03] p-2.5">
               <p className="font-black text-emerald-400 uppercase">3. Módulos</p>
@@ -262,51 +258,39 @@ export function useInscribe() {
 }
 
 export function MobileInscribeBar() {
-  const { handleInscribe, isMember, isLoggedIn } = useInscribe();
+  const { handleInscribe, isMember } = useInscribe();
   const pathname = usePathname();
   const router = useRouter();
-  const [pastHero, setPastHero] = useState(false);
-
-  useEffect(() => {
-    const isHeroPage = pathname === '/' || pathname === '/ia';
-    if (!isHeroPage) {
-      setPastHero(true);
-      return;
-    }
-
-    const onScroll = () => {
-      setPastHero(window.scrollY > 420);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [pathname]);
-
-  if (FLOATING_HIDDEN_ROUTES.includes(pathname)) {
-    return null;
-  }
-  if (isMember && pathname === '/ia') {
-    return null;
-  }
-  if (!pastHero && (pathname === '/' || pathname === '/ia')) {
-    return null;
-  }
 
   const handleFloatingClick = () => {
     if (isMember) {
+      if (pathname === '/ia') {
+        const el = document.getElementById('temario');
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
       router.push('/ia');
       return;
     }
-    if (isLoggedIn) {
-      router.push('/membresia');
-      return;
+
+    if (pathname === '/membresia') {
+      const el = document.getElementById('medios-de-pago');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
     }
+
     handleInscribe();
   };
 
   return (
     <>
-      {/* Barra fija inferior en móviles (solo tras bajar del Hero) */}
+      {/* Barra fija inferior en móviles */}
       <div className="fixed bottom-0 inset-x-0 z-50 md:hidden bg-[#020617]/95 backdrop-blur-xl border-t border-primary/30 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-10px_30px_rgba(0,0,0,0.65)]">
         <Button
           onClick={handleFloatingClick}
@@ -320,18 +304,39 @@ export function MobileInscribeBar() {
         >
           {isMember ? (
             <>
-              <Download className="h-4 w-4" />
-              <span>Descargar Módulos IA</span>
-            </>
-          ) : isLoggedIn ? (
-            <>
-              <Crown className="h-4 w-4" />
-              <span>Información de Acceso</span>
+              <Download className="h-4 w-4 shrink-0" />
+              <span>DESCARGAR</span>
             </>
           ) : (
             <>
-              <span>Información de Acceso</span>
-              <ArrowRight className="h-4 w-4" />
+              <Crown className="h-4 w-4 shrink-0" />
+              <span>INSCRIBIRSE</span>
+            </>
+          )}
+        </Button>
+      </div>
+
+      {/* Botón flotante en tablet y PC */}
+      <div className="hidden md:flex fixed bottom-6 right-6 z-50">
+        <Button
+          onClick={handleFloatingClick}
+          size="lg"
+          className={cn(
+            'h-12 px-6 rounded-full font-black uppercase tracking-widest text-xs text-white shadow-2xl hover:scale-105 transition-all flex items-center gap-2 border border-white/15',
+            isMember
+              ? 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/35'
+              : 'bg-primary hover:bg-primary/90 shadow-primary/40'
+          )}
+        >
+          {isMember ? (
+            <>
+              <Download className="h-4 w-4 shrink-0" />
+              <span>DESCARGAR</span>
+            </>
+          ) : (
+            <>
+              <Crown className="h-4 w-4 shrink-0" />
+              <span>INSCRIBIRSE</span>
             </>
           )}
         </Button>

@@ -52,11 +52,11 @@ export default function PaymentsPage() {
       <section className="mb-6 max-w-3xl mx-auto">
         <Alert className="border-emerald-500/40 bg-emerald-500/10">
           <Info className="h-5 w-5 text-emerald-400" />
-          <AlertTitle className="font-bold">Pago Único para Toda la Vida</AlertTitle>
+          <AlertTitle className="font-bold">Pago Único · Actualizaciones Ilimitadas de por Vida</AlertTitle>
           <AlertDescription>
             El acceso al Curso de IA es un <strong>pago único para toda la vida</strong> (sin cobros recurrentes ni mensuales). Pagas una sola vez{' '}
             <strong>{MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}</strong> (en Colombia) o{' '}
-            <strong>{MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars}</strong> (internacional) y conservas el acceso para siempre.
+            <strong>{MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars}</strong> (internacional) y conservas acceso con <strong>actualizaciones ilimitadas para siempre</strong>, ya que la IA se actualiza constantemente.
           </AlertDescription>
         </Alert>
       </section>

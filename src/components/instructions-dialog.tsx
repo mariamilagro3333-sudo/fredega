@@ -78,7 +78,7 @@ export function InstructionsModalButton({
               Instrucciones para Acceder al Curso de IA
             </DialogTitle>
             <DialogDescription className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-              Sigue estos 4 pasos rápidos para activar tu acceso único de por vida y habilitar tus descargas en FredegaPro.
+              Sigue estos 4 pasos rápidos para activar tu acceso único de por vida con actualizaciones ilimitadas (ya que la IA se actualiza mucho) y habilitar tus descargas en FredegaPro.
             </DialogDescription>
           </DialogHeader>
 

@@ -238,7 +238,7 @@ export default function IACoursePromoPage() {
           </p>
 
           <p className="text-xs sm:text-sm text-emerald-300 font-semibold max-w-xl mx-auto">
-            {IA_NO_PRO_EDITOR_NOTICE}
+            {IA_NO_PRO_EDITOR_NOTICE}. Un solo pago te da actualizaciones ilimitadas de por vida, ya que la IA se actualiza mucho.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
@@ -340,7 +340,7 @@ export default function IACoursePromoPage() {
               Módulos y <span className="text-primary">Lecciones</span>
             </h2>
             <p className="text-gray-400 text-sm md:text-base max-w-2xl mx-auto">
-              Al registrarte y adquirir el acceso único, habilitas automáticamente la descarga de los módulos publicados y de cada actualización continua en Antigravity.
+              Al registrarte y adquirir el acceso único, habilitas automáticamente la descarga de los módulos publicados y actualizaciones ilimitadas de por vida, ya que la IA se actualiza mucho.
             </p>
           </div>
 
@@ -396,13 +396,13 @@ export default function IACoursePromoPage() {
         {/* CTA FINAL LIMPIO (SIN PRECIO UPFRONT) */}
         <Card className="bg-gradient-to-br from-primary/15 to-[#070d1d] border border-primary/35 p-7 md:p-12 rounded-3xl text-center space-y-5">
           <Badge className="bg-emerald-500 text-black font-black uppercase tracking-widest text-[10px]">
-            ACCESO ÚNICO AL CURSO · DE POR VIDA
+            UN PAGO · ACTUALIZACIONES ILIMITADAS DE POR VIDA
           </Badge>
           <h2 className="text-2xl md:text-4xl font-black uppercase text-white tracking-tighter max-w-2xl mx-auto">
             Da el salto a la automatización con Google Antigravity
           </h2>
           <p className="text-sm md:text-base text-gray-300 max-w-xl mx-auto">
-            Te registras, activas el acceso único y se habilitan automáticamente los botones para descargar los módulos.
+            Te registras, realizas un solo pago y obtienes acceso de por vida con actualizaciones ilimitadas (porque la IA se actualiza constantemente).
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-3 pt-1">
             <Button

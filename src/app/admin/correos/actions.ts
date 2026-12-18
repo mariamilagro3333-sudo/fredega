@@ -55,23 +55,15 @@ export async function getEmailRecipients(group: EmailRecipientGroup): Promise<{ 
     return [];
   }
 
-  // Filtrado manual robusto
+  // Filtrado manual robusto (los miembros activos nunca caducan)
   let filteredData = data || [];
-  const now = new Date();
 
   if (group === 'guests') {
     filteredData = filteredData.filter(u => u.role === 'subscriber');
   } else if (group === 'members') {
-    // Miembros activos: Rol miembro/admin Y (fecha fin >= hoy O fecha fin es nula)
-    filteredData = filteredData.filter(u => 
-        (u.role === 'miembro' || u.role === 'admin') && 
-        (!u.membership_end_date || new Date(u.membership_end_date) >= now)
-    );
+    filteredData = filteredData.filter(u => u.role === 'miembro' || u.role === 'admin');
   } else if (group === 'expired_members') {
-    // Miembros que ya vencieron por FECHA pero aún tienen el ROL 'miembro'
-    filteredData = filteredData.filter(u => 
-        u.role === 'miembro' && u.membership_end_date && new Date(u.membership_end_date) < now
-    );
+    filteredData = [];
   } else if (group === 'expired_role') {
     // Usuarios que ya tienen el rol 'expirado' asignado
     filteredData = filteredData.filter(u => u.role === 'expirado');
@@ -121,7 +113,7 @@ export async function sendBulkEmail(
   let failureCount = 0;
   const failedEmails: string[] = [];
 
-  const unsubscribeLink = `<p style="text-align:center; font-size:12px; color:#999; margin-top:20px;">Si no quieres recibir más correos, puedes <a href="mailto:contacto@fredegapro.com?subject=Solicitud%20de%20baja%20de%20suscripción" style="color:#999; text-decoration:underline;">darte de baja aquí</a>.</p>`;
+  const unsubscribeLink = `<p style="text-align:center; font-size:12px; color:#999; margin-top:20px;">Si no quieres recibir más correos, puedes <a href="mailto:fredegaproducciones@gmail.com?subject=Solicitud%20de%20baja%20de%20suscripción" style="color:#999; text-decoration:underline;">darte de baja aquí</a>.</p>`;
   const bodyWithUnsubscribe = `${body}<br><br>${unsubscribeLink}`;
 
   for (const email of uniqueRecipients) {

@@ -13,7 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import { Spinner } from '@/components/ui/spinner';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from './ui/button';
-import { MoreHorizontal, Search, CalendarIcon, Copy, Trash2, KeyRound, Mail, UserPlus, UserX, ChevronDown, Filter, AlertCircle, Clock, Users, UserMinus } from 'lucide-react';
+import { MoreHorizontal, Search, CalendarIcon, Copy, Trash2, KeyRound, Mail, ChevronDown, Filter, Users, UserMinus } from 'lucide-react';
 import { getAllUsers, updateUserRole, updateUserMembershipDate, generateAndSendRecoveryPassword, deleteUserAccountByAdmin, sendManualMembershipEmail, bulkDeleteUsers, bulkUpdateUserRole } from '@/app/admin/actions';
 import type { UserProfile } from '@/types';
 import {
@@ -51,7 +51,7 @@ type EditingState = {
   dateType: 'membership_start_date' | 'membership_end_date';
 } | null;
 
-type FilterType = 'all' | 'expired' | 'inactive_subscribers';
+type FilterType = 'all' | 'members' | 'inactive_subscribers';
 
 export function UsersTable() {
   const [users, setUsers] = useState<UserProfile[]>([]);
@@ -99,12 +99,8 @@ export function UsersTable() {
         );
     }
     
-    if (filterType === 'expired') {
-        const now = new Date();
-        result = result.filter(user => {
-            if (!user.membership_end_date) return false;
-            return new Date(user.membership_end_date) < now && user.role === 'miembro';
-        });
+    if (filterType === 'members') {
+        result = result.filter(user => user.role === 'miembro' || user.role === 'admin');
     }
 
     if (filterType === 'inactive_subscribers') {
@@ -117,9 +113,8 @@ export function UsersTable() {
     return result;
   }, [users, searchTerm, filterType]);
 
-  const expiredCount = useMemo(() => {
-    const now = new Date();
-    return users.filter(u => u.membership_end_date && new Date(u.membership_end_date) < now && u.role === 'miembro').length;
+  const membersCount = useMemo(() => {
+    return users.filter(u => u.role === 'miembro' || u.role === 'admin').length;
   }, [users]);
 
   const inactiveSubCount = useMemo(() => {
@@ -370,14 +365,14 @@ export function UsersTable() {
                     <DropdownMenuTrigger asChild>
                         <Button variant={filterType !== 'all' ? 'secondary' : 'outline'} className="gap-2">
                             <Filter className="h-4 w-4" />
-                            {filterType === 'expired' ? 'Filtrando: Miembros Vencidos' : filterType === 'inactive_subscribers' ? 'Filtrando: Sub +15 días' : 'Filtrar'}
+                            {filterType === 'members' ? 'Filtrando: Miembros Activos' : filterType === 'inactive_subscribers' ? 'Filtrando: Sub +15 días' : 'Filtrar'}
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                         <DropdownMenuRadioGroup value={filterType} onValueChange={(v) => setFilterType(v as FilterType)}>
                             <DropdownMenuRadioItem value="all">Ver Todos</DropdownMenuRadioItem>
-                            <DropdownMenuRadioItem value="expired" className="text-amber-500 font-bold">
-                                Miembros Vencidos ({expiredCount})
+                            <DropdownMenuRadioItem value="members" className="text-emerald-500 font-bold">
+                                Miembros Activos ({membersCount})
                             </DropdownMenuRadioItem>
                             <DropdownMenuRadioItem value="inactive_subscribers" className="text-red-500 font-bold">
                                 Subscribers +15 días ({inactiveSubCount})
@@ -391,8 +386,8 @@ export function UsersTable() {
                 <Badge variant="outline" className="gap-1 px-3 py-1">
                     <Users className="h-3 w-3" /> {users.length} Total
                 </Badge>
-                <Badge variant="outline" className="gap-1 px-3 py-1 text-amber-500 border-amber-500/30">
-                    <AlertCircle className="h-3 w-3" /> {expiredCount} Vencidos
+                <Badge variant="outline" className="gap-1 px-3 py-1 text-emerald-500 border-emerald-500/30">
+                    <Users className="h-3 w-3" /> {membersCount} Miembros
                 </Badge>
                 <Badge variant="outline" className="gap-1 px-3 py-1 text-red-500 border-red-500/30">
                     <UserMinus className="h-3 w-3" /> {inactiveSubCount} Inactivos
@@ -462,22 +457,21 @@ export function UsersTable() {
                     </TableHead>
                     <TableHead className="font-bold">Usuario / Email</TableHead>
                     <TableHead className="font-bold">Rol</TableHead>
-                    <TableHead className="font-bold">Vencimiento</TableHead>
+                    <TableHead className="font-bold">Miembro desde</TableHead>
                     <TableHead className="text-right pr-4 font-bold">Gestión</TableHead>
                 </TableRow>
                 </TableHeader>
                 <TableBody>
                 {filteredUsers.length > 0 ? (
                     filteredUsers.map((user) => {
-                        const isExpired = user.membership_end_date && new Date(user.membership_end_date) < new Date() && user.role === 'miembro';
                         const isInactiveSub = user.role === 'subscriber' && differenceInDays(new Date(), new Date(user.created_at)) > 15;
+                        const memberSinceDate = user.membership_start_date || ((user.role === 'miembro' || user.role === 'admin') ? user.created_at : null);
                         
                         return (
                         <TableRow 
                             key={user.id} 
                             className={cn(
                                 "transition-colors",
-                                isExpired && "bg-amber-500/5 hover:bg-amber-500/10 border-l-4 border-l-amber-500",
                                 isInactiveSub && "bg-red-500/5 hover:bg-red-500/10 border-l-4 border-l-red-500",
                                 selectedUserIds.includes(user.id) && "bg-primary/5"
                             )}
@@ -492,11 +486,6 @@ export function UsersTable() {
                                 <div className="flex flex-col">
                                     <span className="font-medium flex items-center gap-2">
                                         {user.email}
-                                        {isExpired && (
-                                            <Badge variant="outline" className="text-[9px] h-4 px-1.5 uppercase font-black border-amber-500 text-amber-500 bg-amber-500/10 gap-1">
-                                                <Clock className="h-2 w-2" /> Vencido
-                                            </Badge>
-                                        )}
                                         {isInactiveSub && (
                                             <Badge variant="outline" className="text-[9px] h-4 px-1.5 uppercase font-black border-red-500 text-red-500 bg-red-500/10 gap-1">
                                                 <UserMinus className="h-2 w-2" /> Inactivo +15d
@@ -515,25 +504,18 @@ export function UsersTable() {
                             </TableCell>
                             <TableCell>
                                 <Popover
-                                    open={editing?.userId === user.id && editing?.dateType === 'membership_end_date'}
+                                    open={editing?.userId === user.id && editing?.dateType === 'membership_start_date'}
                                     onOpenChange={(isOpen) => !isOpen && setEditing(null)}
                                 >
                                     <PopoverTrigger asChild>
                                         <Button
                                             variant="ghost"
                                             size="sm"
-                                            className={cn(
-                                                "h-8 px-2 text-xs gap-2 font-medium hover:bg-muted",
-                                                isExpired ? "text-amber-500 font-bold" : "text-muted-foreground"
-                                            )}
-                                            onClick={() => handleDateEdit(user.id, 'membership_end_date', user.membership_end_date)}
+                                            className="h-8 px-2 text-xs gap-2 font-medium hover:bg-muted text-muted-foreground"
+                                            onClick={() => handleDateEdit(user.id, 'membership_start_date', memberSinceDate)}
                                         >
                                             <CalendarIcon className="h-3 w-3" />
-                                            {user.membership_end_date
-                                              ? new Date(user.membership_end_date).getUTCFullYear() >= 2090
-                                                ? 'De por vida'
-                                                : formatDate(user.membership_end_date)
-                                              : 'Sin fecha'}
+                                            {memberSinceDate ? formatDate(memberSinceDate) : 'Sin fecha'}
                                         </Button>
                                     </PopoverTrigger>
                                     <PopoverContent className="w-auto p-0" align="start">
