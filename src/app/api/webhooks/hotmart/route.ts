@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import {
   activateHotmartLifetimeAccess,
@@ -48,6 +49,12 @@ const REVOKED_EVENTS = new Set([
   'PURCHASE_PROTEST',
 ]);
 
+function constantTimeEqual(a: string, b: string): boolean {
+  const hashA = crypto.createHash('sha256').update(a).digest();
+  const hashB = crypto.createHash('sha256').update(b).digest();
+  return crypto.timingSafeEqual(hashA, hashB);
+}
+
 function isSupportedProductOrOffer(params: {
   productId?: string | number | null;
   productCode?: string | null;
@@ -56,14 +63,25 @@ function isSupportedProductOrOffer(params: {
 }): boolean {
   if (params.isTestPayload) return true;
 
+  const normalizedProductId =
+    params.productId !== undefined && params.productId !== null
+      ? String(params.productId).trim()
+      : '';
+  const normalizedProductCode = String(params.productCode ?? '')
+    .trim()
+    .toUpperCase();
+  const normalizedOfferCode = String(params.offerCode ?? '')
+    .trim()
+    .toLowerCase();
+
   const hasIdentifier =
-    params.productId != null || !!params.productCode || !!params.offerCode;
-  if (!hasIdentifier) return true;
+    !!normalizedProductId || !!normalizedProductCode || !!normalizedOfferCode;
+  if (!hasIdentifier) return false;
 
   return (
-    String(params.productId ?? '') === MEMBERSHIP_PAYMENT_CONFIG.hotmart.productId ||
-    String(params.productCode ?? '').toUpperCase() === MEMBERSHIP_PAYMENT_CONFIG.hotmart.productCode ||
-    String(params.offerCode ?? '').toLowerCase() === MEMBERSHIP_PAYMENT_CONFIG.hotmart.offerCode
+    normalizedProductId === MEMBERSHIP_PAYMENT_CONFIG.hotmart.productId ||
+    normalizedProductCode === MEMBERSHIP_PAYMENT_CONFIG.hotmart.productCode ||
+    normalizedOfferCode === MEMBERSHIP_PAYMENT_CONFIG.hotmart.offerCode
   );
 }
 
@@ -113,8 +131,8 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  if (!isTestPayload && headerHottok !== secret) {
-    console.warn('[hotmart-webhook] Hottok inválido recibido.');
+  if (!headerHottok || !constantTimeEqual(headerHottok, secret)) {
+    console.warn('[hotmart-webhook] Hottok inválido o ausente.');
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
@@ -188,17 +206,23 @@ export async function POST(req: NextRequest) {
   }
 
   if (REVOKED_EVENTS.has(eventName)) {
-    if (buyerEmail) {
-      await revokeHotmartAccess({
-        email: buyerEmail,
-        transaction,
-        event: eventName,
-      });
+    if (!buyerEmail) {
+      return NextResponse.json(
+        { error: 'Buyer email not found in payload' },
+        { status: 400 }
+      );
     }
+
+    await revokeHotmartAccess({
+      email: buyerEmail,
+      transaction,
+      event: eventName,
+    });
 
     return NextResponse.json({
       success: true,
       event: eventName,
+      email: buyerEmail.trim().toLowerCase(),
       action: 'revoked',
     });
   }
