@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo, Suspense } from 'react';
@@ -8,9 +7,8 @@ import { categories } from '@/lib/categories';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
-import { Search, Download, Gem, HardDrive, Star, RefreshCw, Calendar, Lock, Play, Crown, CheckCircle2, Rocket, ArrowRight, Info, BrainCircuit, Laptop, X } from 'lucide-react';
+import { Search, Download, HardDrive, Calendar, Info, Laptop, Sparkles } from 'lucide-react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
-import { useAuth } from '@/context/auth-context';
 import { Spinner } from '@/components/ui/spinner';
 import { cn } from '@/lib/utils';
 import {
@@ -19,10 +17,9 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
-import { IaPromoBanner } from '@/components/ia-promo-banner';
 import { IaCourseSpotlight } from '@/components/ia-course-spotlight';
 import { allProducts, getSmartShuffledProducts } from '@/lib/all-content';
 import { format } from 'date-fns';
@@ -30,7 +27,6 @@ import { es } from 'date-fns/locale';
 import { SuperPackPortal, superPacksData } from '@/components/super-pack-portal';
 import {
   AlertDialog,
-  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -38,30 +34,30 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
+} from '@/components/ui/alert-dialog';
+import { useInscribe } from '@/components/inscribe-context';
 
 const INITIAL_VISIBLE = 24;
 
 const programsList = [
-    { name: "After Effects 2026", url: "https://drive.google.com/file/d/1ampFR7hu6Zho-GlQHFnqk4oRPeZbswxv/view?usp=drive_link", isNew: true },
-    { name: "Adobe Premiere Pro 2026", url: "https://drive.google.com/file/d/1RUsAGvdnOKhOj96ov0oZPjTi1D94Qq9Z/view?usp=drive_link", isNew: true },
-    { name: "Davinci Resolve Studio 20.3.2", url: "https://drive.google.com/file/d/153C00LmJvWYeqTTgSPeFxIi36sM_dau8/view?usp=drive_link", isNew: true },
-    { name: "Filmora 14", url: "https://drive.google.com/file/d/1x7oHJwkgTWZGYHPtf5lRCN5z4sQQODjS/view?usp=drive_link", isNew: true },
-    { name: "Adobe Photoshop 2026", url: "https://drive.google.com/file/d/1gURrjRyyhNZakF5i2KIqJOS7Z_sW9hFJ/view?usp=drive_link", isNew: true },
-    { name: "Adobe Audition 2026", url: "https://www.mediafire.com/file/k0o7kba0ocby8dz/AdAu26.zip/file", isNew: true },
-    { name: "Illustrator", url: "https://drive.google.com/file/d/132LGJJmnkKNHU9J-ZD-yW5B6aPMCk1qG/view" },
-    { name: "Media Encoder 2026", url: "https://drive.google.com/file/d/1495cSbV1aLlCaZkEtTiWVySdokSzNFZQ/view?usp=drive_link", isNew: true },
-    { name: "Davinci Studio 20", url: "https://drive.google.com/file/d/1yipCPbKWs6w9QAZESc-NikJKxCa8sfdx/view?usp=drive_link" },
-    { name: "Blender 3D", url: "https://www.blender.org/download/" },
+  { name: 'After Effects 2026', url: 'https://drive.google.com/file/d/1ampFR7hu6Zho-GlQHFnqk4oRPeZbswxv/view?usp=drive_link', isNew: true },
+  { name: 'Adobe Premiere Pro 2026', url: 'https://drive.google.com/file/d/1RUsAGvdnOKhOj96ov0oZPjTi1D94Qq9Z/view?usp=drive_link', isNew: true },
+  { name: 'Davinci Resolve Studio 20.3.2', url: 'https://drive.google.com/file/d/153C00LmJvWYeqTTgSPeFxIi36sM_dau8/view?usp=drive_link', isNew: true },
+  { name: 'Filmora 14', url: 'https://drive.google.com/file/d/1x7oHJwkgTWZGYHPtf5lRCN5z4sQQODjS/view?usp=drive_link', isNew: true },
+  { name: 'Adobe Photoshop 2026', url: 'https://drive.google.com/file/d/1gURrjRyyhNZakF5i2KIqJOS7Z_sW9hFJ/view?usp=drive_link', isNew: true },
+  { name: 'Adobe Audition 2026', url: 'https://www.mediafire.com/file/k0o7kba0ocby8dz/AdAu26.zip/file', isNew: true },
+  { name: 'Illustrator', url: 'https://drive.google.com/file/d/132LGJJmnkKNHU9J-ZD-yW5B6aPMCk1qG/view' },
+  { name: 'Media Encoder 2026', url: 'https://drive.google.com/file/d/1495cSbV1aLlCaZkEtTiWVySdokSzNFZQ/view?usp=drive_link', isNew: true },
+  { name: 'Davinci Studio 20', url: 'https://drive.google.com/file/d/1yipCPbKWs6w9QAZESc-NikJKxCa8sfdx/view?usp=drive_link' },
+  { name: 'Blender 3D', url: 'https://www.blender.org/download/' },
 ];
 
 function ContenidosPageContent() {
-  const { rol, user } = useAuth();
-  const isMember = rol === 'admin' || rol === 'miembro';
+  const { triggerFreeDownloadFunnel } = useInscribe();
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
-  
+
   const [searchTerm, setSearchTerm] = useState(searchParams.get('q') || '');
   const [activeCategory, setActiveCategory] = useState(searchParams.get('category') || 'all');
   const [sortOrder, setSortOrder] = useState<'recent' | 'featured' | 'random'>('featured');
@@ -79,21 +75,23 @@ function ContenidosPageContent() {
   useEffect(() => {
     const productSlug = searchParams.get('product');
     if (productSlug) {
-      const product = allProducts.find(p => p.slug === productSlug);
+      const product = allProducts.find((p) => p.slug === productSlug);
       if (product) setSelectedProduct(product);
     }
   }, [searchParams]);
 
   const activeSuperPack = useMemo(() => {
-      return superPacksData.find(p => p.id === activeCategory);
+    return superPacksData.find((p) => p.id === activeCategory);
   }, [activeCategory]);
 
   const filteredAndSortedProducts = useMemo(() => {
-    const baseList = sortOrder === 'recent' ? allProducts.sort((a, b) => b.id - a.id) : shuffledProducts;
+    const baseList =
+      sortOrder === 'recent' ? [...allProducts].sort((a, b) => b.id - a.id) : shuffledProducts;
 
-    let result = baseList.filter(product => {
+    let result = baseList.filter((product) => {
       const matchesSearch = product.title.toLowerCase().includes(searchTerm.toLowerCase());
-      const matchesCategory = activeCategory === 'all' || (product.categories as string[]).includes(activeCategory);
+      const matchesCategory =
+        activeCategory === 'all' || (product.categories as string[]).includes(activeCategory);
       const isNotAiCourse = product.slug !== 'maestria-edicion-ia-2026';
       return matchesSearch && matchesCategory && isNotAiCourse;
     });
@@ -122,271 +120,281 @@ function ContenidosPageContent() {
     router.push(`${pathname}?${params.toString()}`, { scroll: false });
 
     setTimeout(() => {
-        const element = document.getElementById('descarga-seccion');
-        if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
-        }
+      const element = document.getElementById('descarga-seccion');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
     }, 100);
   };
 
-  const handleProgramDownload = (url: string | null) => {
-    if (!isMember) {
-        setShowProgramsDialog(false);
-        return;
-    }
-    if (url) window.open(url, '_blank', 'noopener,noreferrer');
+  const handleProgramDownload = (url: string, name: string) => {
+    setShowProgramsDialog(false);
+    triggerFreeDownloadFunnel(url, name);
   };
+
+  const visibleCategories = categories.filter((cat) => cat.slug !== 'exclusivos-miembros');
 
   return (
     <div className="min-h-screen bg-[#020617] text-white flex flex-col">
-      <div className="container mx-auto py-8 md:py-10 px-4 md:px-6 flex-grow space-y-12">
-        {/* CENTRO PRINCIPAL: CURSO DE INTELIGENCIA ARTIFICIAL */}
+      <div className="container max-w-7xl mx-auto py-8 md:py-12 px-4 md:px-6 flex-grow space-y-12">
+        {/* BANNER COMPACTO EMBUDO AL CURSO DE IA */}
         <section aria-label="Curso principal de Inteligencia Artificial">
-          <IaCourseSpotlight variant="hero-strip" />
-        </section>
-        
-        {/* SUPER PACK SECTION AT TOP */}
-        <section id="portal-recursos" className="w-full space-y-8 scroll-mt-28">
-            <SuperPackPortal 
-                activeCategory={activeCategory} 
-                onCategorySelect={handleCategoryChange}
-                showTitle={true}
-            />
-
-            {(activeSuperPack || activeCategory === 'all') && (
-                <div id="descarga-seccion" className="scroll-mt-28 relative w-full rounded-[2.5rem] overflow-hidden border-2 border-primary/20 shadow-2xl animate-in zoom-in-95 duration-500">
-                    <video 
-                        src="/01/catalogo/PANORAMICO.mp4" 
-                        autoPlay muted loop playsInline 
-                        className="absolute inset-0 w-full h-full object-cover opacity-40"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-[#020617]/40 to-transparent" />
-                    
-                    <div className="relative p-8 md:p-16 flex flex-col items-center text-center space-y-6">
-                        <div className="flex flex-col items-center gap-2 mb-2">
-                             {isMember && (
-                                <Badge className="bg-emerald-600 text-white font-black px-6 py-1 text-[11px] tracking-widest uppercase animate-in slide-in-from-top-4 duration-700">
-                                    ¡HOLA MIEMBRO, BIENVENIDO!
-                                </Badge>
-                             )}
-                            <Badge className="bg-primary text-primary-foreground font-black px-6 py-1 text-xs tracking-widest uppercase shadow-[0_0_15px_rgba(30,144,255,0.3)]">
-                                {activeCategory === 'all' ? "ACCESO MASIVO" : "CONTENIDO PREMIUM"}
-                            </Badge>
-                        </div>
-                        <h3 className="text-2xl md:text-4xl lg:text-5xl font-black uppercase tracking-tighter leading-tight max-w-4xl">
-                            {activeCategory === 'all' ? "MILES DE RECURSOS EN DRIVE" : `SUPER PACK DE ${activeSuperPack?.name}`}
-                        </h3>
-                        <p className="text-base md:text-lg text-gray-200 font-medium max-w-2xl">
-                            {activeCategory === 'all' 
-                                ? "Descarga toda nuestra biblioteca masiva organizada en carpetas de Google Drive para Premiere, After Effects y DaVinci."
-                                : "Este es un contenido premium que contiene miles de recursos profesionales para esta categoría."}
-                        </p>
-
-                        {isMember ? (
-                            <Button asChild size="lg" className="h-16 px-12 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest text-sm shadow-xl hover:scale-105 transition-transform">
-                                <Link href={activeCategory === 'all' ? "#portal-recursos" : (activeSuperPack?.url || "#")} target={activeCategory === 'all' ? undefined : "_blank"}>
-                                    <Download className="mr-3 h-6 w-6" /> {activeCategory === 'all' ? "DESCARGAR TODO EL CONTENIDO" : "DESCARGAR CON GOOGLE DRIVE"}
-                                </Link>
-                            </Button>
-                        ) : (
-                            <div className="flex flex-col items-center gap-6">
-                                <Button asChild size="lg" className="h-16 px-12 rounded-2xl bg-accent hover:bg-accent/90 text-accent-foreground font-black uppercase tracking-widest text-sm shadow-xl hover:scale-105 transition-transform">
-                                    <Link href="/membresia">
-                                        <Crown className="mr-3 h-6 w-6" /> HAZTE MIEMBRO PARA DESCARGAR CON GOOGLE DRIVE
-                                    </Link>
-                                </Button>
-                                {activeCategory !== 'all' && (
-                                    <div className="flex items-center gap-3 p-4 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 max-w-2xl">
-                                        <Info className="h-5 w-5 text-primary shrink-0" />
-                                        <p className="text-sm md:text-base font-bold text-gray-300 uppercase tracking-tight leading-snug">
-                                            Tranquilo, si no eres miembro puedes descargar nuestro contenido gratuito que hacen parte de la categoría gratis abajo.
-                                        </p>
-                                    </div>
-                                )}
-                            </div>
-                        )}
-                    </div>
-                </div>
-            )}
+          <IaCourseSpotlight variant="compact" />
         </section>
 
-        {/* PROGRAM DOWNLOADS BANNER (HORIZONTAL) */}
-        <section id="programas-seccion" className="scroll-mt-24">
-            <Card className="p-8 rounded-[2.5rem] border-2 border-white/5 bg-white/5 backdrop-blur-sm flex flex-col md:flex-row items-center justify-between gap-8 group hover:border-primary/30 transition-all duration-500">
-                <div className="flex items-center gap-6">
-                    <div className="p-5 rounded-3xl bg-primary/20 text-primary shadow-inner group-hover:scale-110 transition-transform duration-500">
-                        <Laptop className="h-10 w-10" />
-                    </div>
-                    <div className="space-y-1">
-                        <Badge className="bg-primary/20 text-primary font-black uppercase text-[10px] tracking-widest px-3">ESTÁNDAR 2026</Badge>
-                        <h2 className="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-tighter">Descargar Programas de Edición</h2>
-                        <p className="text-gray-400 font-medium text-sm">Obtén los instaladores de After Effects, Premiere, DaVinci y más.</p>
-                    </div>
-                </div>
+        {/* SUPER PACK PORTAL 100% GRATIS */}
+        <section id="portal-recursos" className="w-full space-y-8 scroll-mt-24">
+          <SuperPackPortal
+            activeCategory={activeCategory}
+            onCategorySelect={handleCategoryChange}
+            showTitle={true}
+          />
 
-                <AlertDialog open={showProgramsDialog} onOpenChange={setShowProgramsDialog}>
-                    <AlertDialogTrigger asChild>
-                        <Button size="lg" className="h-16 px-12 rounded-2xl bg-white text-black hover:bg-gray-200 font-black uppercase tracking-widest text-sm shadow-xl transition-all">
-                            {isMember ? "Abrir Descargas" : "Ver Programas"}
-                        </Button>
-                    </AlertDialogTrigger>
-                    <AlertDialogContent className="bg-[#020617] border-white/10 rounded-3xl p-8 max-w-2xl shadow-2xl">
-                        <AlertDialogHeader>
-                            <AlertDialogTitle className="text-2xl font-black uppercase flex items-center gap-3 text-white">
-                                <HardDrive className="text-primary h-8 w-8" />
-                                Lista de Programas 2026
-                            </AlertDialogTitle>
-                            <AlertDialogDescription className="text-gray-400 font-medium text-base pt-2 leading-relaxed">
-                                {isMember 
-                                    ? "Haz clic en el programa que deseas descargar. Se abrirá un enlace directo a Google Drive (principalmente para Windows)."
-                                    : "Este es un beneficio exclusivo para nuestra comunidad VIP. Únete ahora para obtener los instaladores actualizados."
-                                }
-                            </AlertDialogDescription>
-                        </AlertDialogHeader>
+          {(activeSuperPack || activeCategory === 'all') && (
+            <div
+              id="descarga-seccion"
+              className="scroll-mt-24 relative w-full rounded-3xl overflow-hidden border border-emerald-500/30 bg-[#070d1d] p-8 md:p-12 flex flex-col items-center text-center space-y-5 shadow-2xl"
+            >
+              <Badge className="bg-emerald-500 text-black font-black px-4 py-1 text-[10px] tracking-widest uppercase">
+                Acceso Libre · Descarga Gratuita
+              </Badge>
+              <h2 className="text-2xl md:text-4xl font-black uppercase tracking-tighter leading-tight max-w-3xl">
+                {activeCategory === 'all'
+                  ? 'Carpetas en Google Drive Gratis'
+                  : `Super Pack Gratis: ${activeSuperPack?.name}`}
+              </h2>
+              <p className="text-sm md:text-base text-gray-300 max-w-2xl">
+                {activeCategory === 'all'
+                  ? 'Selecciona cualquier categoría arriba para abrir su carpeta gratuita en Google Drive con miles de plantillas y recursos.'
+                  : 'Este paquete completo de Google Drive ya está liberado gratuitamente para toda la comunidad.'}
+              </p>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 py-6 max-h-[50vh] overflow-y-auto pr-2 custom-scrollbar">
-                            {programsList.map((program) => (
-                                <Button
-                                    key={program.name}
-                                    variant="outline"
-                                    className={cn(
-                                        "h-14 rounded-xl justify-between border-white/5 bg-white/5 hover:bg-primary/10 hover:border-primary/30 transition-all font-bold uppercase text-[10px] group",
-                                        !isMember && "opacity-60 grayscale"
-                                    )}
-                                    onClick={() => handleProgramDownload(program.url)}
-                                >
-                                    <span className="flex items-center gap-2 truncate">
-                                        {program.name}
-                                        {program.isNew && <Badge className="bg-primary text-[8px] h-4 px-1.5 font-black uppercase">NEW</Badge>}
-                                    </span>
-                                    {isMember ? (
-                                        <Download className="h-4 w-4 text-primary group-hover:scale-110 transition-transform" />
-                                    ) : (
-                                        <Lock className="h-4 w-4 text-gray-500" />
-                                    )}
-                                </Button>
-                            ))}
-                        </div>
-
-                        <AlertDialogFooter className="flex-col sm:flex-row gap-3 pt-6 border-t border-white/5">
-                            <AlertDialogCancel className="w-full sm:w-auto uppercase font-bold text-xs h-12 rounded-xl mt-0">
-                                Cerrar
-                            </AlertDialogCancel>
-                            {!isMember && (
-                                <Button asChild className="w-full sm:flex-1 h-12 rounded-xl bg-primary hover:bg-primary/90 font-black uppercase text-xs tracking-widest">
-                                    <Link href="/membresia">Hacerme Miembro PRO</Link>
-                                </Button>
-                            )}
-                        </AlertDialogFooter>
-                    </AlertDialogContent>
-                </AlertDialog>
-            </Card>
-        </section>
-
-        <div className="flex flex-col lg:flex-row gap-10">
-          <aside className="w-full lg:w-72 flex-shrink-0 space-y-10">
-            <div className="space-y-6">
-              <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-primary/90 px-2 border-l-2 border-primary pl-4">Filtros de Catálogo</h3>
-              <div className="flex flex-col gap-2">
-                <button 
-                  onClick={() => handleCategoryChange('all')}
-                  className={cn("text-left px-5 py-3 rounded-xl text-base transition-all font-normal uppercase tracking-tight", activeCategory === 'all' ? "bg-primary text-white shadow-lg" : "hover:bg-white/5 text-gray-400 hover:text-white")}
+              {activeCategory === 'all' ? (
+                <Button
+                  asChild
+                  size="lg"
+                  className="h-12 px-8 rounded-xl bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-wider text-xs"
                 >
-                  Todas las categorías
-                </button>
-                {categories.map(cat => (
-                  <button 
-                    key={cat.slug}
-                    onClick={() => handleCategoryChange(cat.slug)}
-                    className={cn(
-                      "text-left px-5 py-3 rounded-xl text-base transition-all font-normal uppercase tracking-tight truncate", 
-                      activeCategory === cat.slug ? "bg-primary text-white shadow-lg" : "hover:bg-white/5 text-gray-400 hover:text-white"
-                    )}
-                  >
-                    {cat.name}
-                  </button>
-                ))}
+                  <Link href="/ia">
+                    <Sparkles className="mr-2 h-4 w-4" />
+                    ¿Prefieres crear con IA? Ver Curso
+                  </Link>
+                </Button>
+              ) : (
+                <Button
+                  size="lg"
+                  onClick={() =>
+                    triggerFreeDownloadFunnel(
+                      activeSuperPack?.url,
+                      `Super Pack ${activeSuperPack?.name}`
+                    )
+                  }
+                  className="h-12 px-8 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-wider text-xs shadow-xl"
+                >
+                  <Download className="mr-2 h-4 w-4" />
+                  Descargar Gratis en Google Drive
+                </Button>
+              )}
+            </div>
+          )}
+        </section>
+
+        {/* PROGRAMAS DE EDICIÓN GRATIS */}
+        <section id="programas-seccion" className="scroll-mt-24">
+          <Card className="p-6 sm:p-8 rounded-3xl border border-white/10 bg-white/[0.03] flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="flex items-center gap-5">
+              <div className="p-4 rounded-2xl bg-emerald-500/15 text-emerald-400">
+                <Laptop className="h-8 w-8" />
               </div>
+              <div className="space-y-1">
+                <Badge className="bg-emerald-500/20 text-emerald-300 font-black uppercase text-[10px] tracking-widest px-2.5">
+                  Descarga Gratuita
+                </Badge>
+                <h2 className="text-lg md:text-2xl font-black uppercase tracking-tight">
+                  Programas de Edición Clásicos
+                </h2>
+                <p className="text-gray-400 text-xs sm:text-sm">
+                  After Effects, Premiere, DaVinci, Filmora y más disponibles gratis.
+                </p>
+              </div>
+            </div>
+
+            <AlertDialog open={showProgramsDialog} onOpenChange={setShowProgramsDialog}>
+              <AlertDialogTrigger asChild>
+                <Button
+                  size="lg"
+                  className="h-12 px-8 rounded-xl bg-white text-black hover:bg-gray-200 font-black uppercase tracking-wider text-xs w-full md:w-auto"
+                >
+                  Ver Programas Gratis
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent className="bg-[#020617] border-white/10 rounded-3xl p-6 sm:p-8 max-w-2xl shadow-2xl text-white">
+                <AlertDialogHeader>
+                  <AlertDialogTitle className="text-xl sm:text-2xl font-black uppercase flex items-center gap-3 text-white">
+                    <HardDrive className="text-emerald-400 h-7 w-7" />
+                    Programas Disponibles Gratis
+                  </AlertDialogTitle>
+                  <AlertDialogDescription className="text-gray-400 text-sm pt-1">
+                    Haz clic en el programa que necesites para abrir su enlace de descarga gratuita.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 py-4 max-h-[50vh] overflow-y-auto pr-1">
+                  {programsList.map((program) => (
+                    <Button
+                      key={program.name}
+                      variant="outline"
+                      className="h-12 rounded-xl justify-between border-white/10 bg-white/5 hover:bg-emerald-500/15 hover:border-emerald-400/40 font-bold uppercase text-[10px]"
+                      onClick={() => handleProgramDownload(program.url, program.name)}
+                    >
+                      <span className="flex items-center gap-2 truncate">
+                        {program.name}
+                        {program.isNew && (
+                          <Badge className="bg-emerald-500 text-black text-[8px] h-4 px-1.5 font-black uppercase">
+                            GRATIS
+                          </Badge>
+                        )}
+                      </span>
+                      <Download className="h-4 w-4 text-emerald-400 shrink-0" />
+                    </Button>
+                  ))}
+                </div>
+
+                <AlertDialogFooter className="flex-col sm:flex-row gap-3 pt-4 border-t border-white/10">
+                  <AlertDialogCancel className="w-full sm:w-auto uppercase font-bold text-xs h-11 rounded-xl mt-0">
+                    Cerrar
+                  </AlertDialogCancel>
+                  <Button asChild className="w-full sm:flex-1 h-11 rounded-xl bg-primary hover:bg-primary/90 font-black uppercase text-xs">
+                    <Link href="/ia">
+                      <Sparkles className="mr-2 h-4 w-4" />
+                      Ver Curso de IA
+                    </Link>
+                  </Button>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </Card>
+        </section>
+
+        {/* CATÁLOGO FILTRABLE */}
+        <div className="flex flex-col lg:flex-row gap-8">
+          <aside className="w-full lg:w-64 flex-shrink-0 space-y-5">
+            <h3 className="text-xs font-black uppercase tracking-[0.2em] text-primary px-2 border-l-2 border-primary pl-3">
+              Categorías Gratis
+            </h3>
+            <div className="flex flex-col gap-1.5">
+              <button
+                onClick={() => handleCategoryChange('all')}
+                className={cn(
+                  'text-left px-4 py-2.5 rounded-xl text-sm transition-all uppercase tracking-tight',
+                  activeCategory === 'all'
+                    ? 'bg-primary text-white font-bold shadow-lg'
+                    : 'hover:bg-white/5 text-gray-400 hover:text-white'
+                )}
+              >
+                Todas las categorías
+              </button>
+              {visibleCategories.map((cat) => (
+                <button
+                  key={cat.slug}
+                  onClick={() => handleCategoryChange(cat.slug)}
+                  className={cn(
+                    'text-left px-4 py-2.5 rounded-xl text-sm transition-all uppercase tracking-tight truncate',
+                    activeCategory === cat.slug
+                      ? 'bg-primary text-white font-bold shadow-lg'
+                      : 'hover:bg-white/5 text-gray-400 hover:text-white'
+                  )}
+                >
+                  {cat.name}
+                </button>
+              ))}
             </div>
           </aside>
 
-          <div className="flex-grow space-y-8">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-6 bg-white/5 p-6 rounded-2xl border border-white/10">
-              <div className="flex items-center gap-3 text-sm text-gray-400 uppercase font-bold">
-                <Calendar className="h-5 w-5 text-primary" />
+          <div className="flex-grow space-y-6">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-4 bg-white/[0.03] p-5 rounded-2xl border border-white/10">
+              <div className="flex items-center gap-2.5 text-xs text-gray-400 uppercase font-bold">
+                <Calendar className="h-4 w-4 text-primary" />
                 <span>Actualizado: {lastUpdateDate}</span>
               </div>
-              
-              <div className="flex items-center gap-4 w-full md:w-auto">
+
+              <div className="flex items-center gap-3 w-full md:w-auto">
                 <div className="relative flex-grow">
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-500" />
-                  <Input 
+                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
+                  <Input
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    placeholder="Buscar en catálogo..." 
-                    className="pl-12 bg-black/50 border-white/10 h-12 w-full font-bold text-sm rounded-xl focus:border-primary/50"
+                    placeholder="Buscar plantilla gratis..."
+                    className="pl-10 bg-black/50 border-white/10 h-11 w-full text-sm rounded-xl"
                   />
                 </div>
                 <Select value={sortOrder} onValueChange={(v: any) => setSortOrder(v)}>
-                    <SelectTrigger className="w-40 bg-black/50 border-white/10 h-12 font-bold uppercase text-[10px] rounded-xl">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="featured">Sugerencias</SelectItem>
-                      <SelectItem value="recent">Reciente</SelectItem>
-                      <SelectItem value="random">Aleatorios</SelectItem>
-                    </SelectContent>
+                  <SelectTrigger className="w-36 bg-black/50 border-white/10 h-11 font-bold uppercase text-[10px] rounded-xl">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="featured">Sugerencias</SelectItem>
+                    <SelectItem value="recent">Reciente</SelectItem>
+                    <SelectItem value="random">Aleatorios</SelectItem>
+                  </SelectContent>
                 </Select>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {/* TARJETA DE IMPACTO 1: MAESTRÍA IA (PRIMERO) */}
-                <Card 
-                  className="relative aspect-video rounded-[1.5rem] overflow-hidden border-2 border-primary/40 group cursor-pointer shadow-2xl transition-all hover:scale-[1.02] hover:border-primary"
-                  onClick={() => router.push('/ia')}
-                >
-                    <video 
-                        src="/01/catalogo/PANORAMICO2.mp4" 
-                        autoPlay muted loop playsInline 
-                        className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/70 to-transparent" />
-                    <div className="relative h-full flex flex-col items-center justify-center p-6 text-center">
-                        <div className="space-y-1">
-                            <h4 className="text-sm md:text-base font-black uppercase tracking-widest text-white leading-tight drop-shadow-lg">
-                                MAESTRÍA EN EDICIÓN <br/> INTELIGENCIA ARTIFICIAL 2026
-                            </h4>
-                            <p className="text-[10px] font-bold text-primary-foreground/80 uppercase tracking-tighter">YA DISPONIBLE PARA DESCARGAR</p>
-                        </div>
-                        <Badge className="mt-3 bg-emerald-500 text-black text-[9px] font-black uppercase px-3 py-0.5 tracking-wider border-none">DISPONIBLE AHORA</Badge>
-                    </div>
-                </Card>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {/* TARJETA DESTACADA DEL CURSO DE IA */}
+              <Card
+                className="relative aspect-video rounded-xl overflow-hidden border-2 border-primary/50 group cursor-pointer shadow-xl transition-all hover:scale-[1.02]"
+                onClick={() => router.push('/ia')}
+              >
+                <video
+                  src="/01/catalogo/PANORAMICO2.mp4"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:opacity-80 transition-opacity"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/70 to-transparent" />
+                <div className="relative h-full flex flex-col items-center justify-center p-5 text-center space-y-2">
+                  <Badge className="bg-primary text-white text-[9px] font-black uppercase px-2.5 py-0.5">
+                    CURSO DE IA · DE POR VIDA
+                  </Badge>
+                  <h4 className="text-sm font-black uppercase tracking-wide text-white leading-tight">
+                    Antigravity, Google Flow y Kling
+                  </h4>
+                  <p className="text-[11px] text-gray-300">
+                    Reels, motion graphics, presentaciones y marketing
+                  </p>
+                </div>
+              </Card>
 
-                {displayedProducts.length > 0 ? (
-                    displayedProducts.map(product => (
-                        <ProductCard 
-                        key={product.id} 
-                        product={product} 
-                        onProductClick={handleProductClick} 
-                        />
-                    ))
-                ) : (
-                    <div className="col-span-full py-20 text-center space-y-4 bg-white/5 rounded-3xl border-2 border-dashed border-white/10">
-                        <Info className="h-10 w-10 mx-auto text-gray-500" />
-                        <p className="text-gray-400 font-medium">No se encontraron productos en esta categoría.</p>
-                    </div>
-                )}
+              {displayedProducts.length > 0 ? (
+                displayedProducts.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    onProductClick={handleProductClick}
+                  />
+                ))
+              ) : (
+                <div className="col-span-full py-16 text-center space-y-3 bg-white/[0.03] rounded-2xl border border-dashed border-white/10">
+                  <Info className="h-8 w-8 mx-auto text-gray-500" />
+                  <p className="text-gray-400 text-sm">
+                    No se encontraron recursos en esta categoría.
+                  </p>
+                </div>
+              )}
             </div>
 
             {visibleCount < filteredAndSortedProducts.length && (
-              <div className="flex justify-center pt-12">
-                <Button 
-                  onClick={() => setVisibleCount(prev => prev + 12)}
+              <div className="flex justify-center pt-8">
+                <Button
+                  onClick={() => setVisibleCount((prev) => prev + 12)}
                   variant="outline"
-                  className="rounded-full px-16 h-14 font-black uppercase tracking-widest border-white/10 hover:bg-white/5"
+                  className="rounded-full px-12 h-12 font-bold uppercase tracking-widest text-xs border-white/15 hover:bg-white/5"
                 >
-                  Cargar más contenido
+                  Cargar más recursos gratis
                 </Button>
               </div>
             )}
@@ -394,11 +402,7 @@ function ContenidosPageContent() {
         </div>
       </div>
 
-      <div className="py-20 bg-black/40">
-        <IaPromoBanner />
-      </div>
-
-      <ProductDetailDialog 
+      <ProductDetailDialog
         product={selectedProduct}
         isOpen={!!selectedProduct}
         onOpenChange={(open) => {
@@ -410,10 +414,10 @@ function ContenidosPageContent() {
           }
         }}
         onProductSelect={(prod) => {
-            setSelectedProduct(prod);
-            const params = new URLSearchParams(searchParams.toString());
-            params.set('product', prod.slug);
-            router.push(`${pathname}?${params.toString()}`, { scroll: false });
+          setSelectedProduct(prod);
+          const params = new URLSearchParams(searchParams.toString());
+          params.set('product', prod.slug);
+          router.push(`${pathname}?${params.toString()}`, { scroll: false });
         }}
       />
     </div>
@@ -422,7 +426,13 @@ function ContenidosPageContent() {
 
 export default function ContenidosPage() {
   return (
-    <Suspense fallback={<div className="flex h-screen w-full items-center justify-center bg-[#020617]"><Spinner className="h-10 w-10 text-primary" /></div>}>
+    <Suspense
+      fallback={
+        <div className="flex h-screen w-full items-center justify-center bg-[#020617]">
+          <Spinner className="h-10 w-10 text-primary" />
+        </div>
+      }
+    >
       <ContenidosPageContent />
     </Suspense>
   );

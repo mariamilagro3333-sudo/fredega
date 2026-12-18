@@ -174,8 +174,13 @@ export function IaDemosCarousel({
         )}
       </div>
 
-      {/* Cuadrícula de demos uno debajo del otro (2 columnas, sin carrusel) */}
-      <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+      {/* Cuadrícula limpia de demos */}
+      <div
+        className={cn(
+          'grid gap-3 sm:gap-4',
+          isHero ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2 lg:grid-cols-3'
+        )}
+      >
         {IA_DEMO_VIDEOS.map((demo) => (
           <button
             key={demo.id}

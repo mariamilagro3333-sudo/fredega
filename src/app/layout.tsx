@@ -9,8 +9,8 @@ import { FirebaseClientProvider } from '@/firebase/client-provider';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Fredega Producciones',
-  description: 'Graphic design and video editing products, templates, and plugins.',
+  title: 'FredegaPro — Curso de IA con Antigravity, Google Flow y Kling',
+  description: 'Aprende a editar video, crear reels virales, motion graphics, presentaciones y planes de marketing con IA desde Antigravity. Recursos gratuitos de edición y servicios automatizados.',
   icons: {
     icon: '/favicon.ico',
   },

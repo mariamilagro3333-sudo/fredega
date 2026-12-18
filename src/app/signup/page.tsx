@@ -47,7 +47,7 @@ export default function SignupPage() {
         <div className="text-center space-y-2">
           <h1 className="text-2xl sm:text-3xl font-bold font-headline">Crear una cuenta</h1>
           <p className="text-sm text-muted-foreground">
-            Al terminar tu registro pasarás inmediatamente a la página de membresía para elegir tu plan.
+            Al terminar tu registro pasarás inmediatamente a activar tu membresía única de por vida para el Curso de IA.
           </p>
           <a
             href={IA_INSTRUCTIONS_PDF_URL}

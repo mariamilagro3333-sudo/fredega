@@ -86,7 +86,7 @@ export function PromptGeneratorButton({
               Se necesita iniciar sesión o comprar la membresía para usar esta herramienta
             </DialogTitle>
             <DialogDescription className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-              El <strong className="text-white">Generador de Prompts Completo de Fredega Producciones</strong> viene incluido totalmente gratis con tu Membresía PRO de por vida.
+              El <strong className="text-white">Generador de Prompts Completo de FredegaPro</strong> viene incluido gratis con tu Membresía PRO de por vida para usar con Antigravity, Google Flow y Kling.
             </DialogDescription>
           </DialogHeader>
 
@@ -101,7 +101,7 @@ export function PromptGeneratorButton({
               {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}
             </p>
             <p className="text-[11px] text-gray-300 pt-0.5">
-              Pago único para toda la vida · Curso de IA + Nano Banana 3 + App Generador de Prompts
+              Pago único de por vida · Curso IA (Antigravity, Google Flow, Kling) + App Generador de Prompts
             </p>
           </div>
 
@@ -181,14 +181,14 @@ export function IaNanoBananaAndAppHighlight({ compact = false }: { compact?: boo
   return (
     <div
       className={cn(
-        'rounded-3xl border-2 border-sky-400/40 bg-gradient-to-br from-sky-500/12 via-blue-950/35 to-[#0a1229] shadow-2xl',
+        'rounded-3xl border border-sky-400/35 bg-gradient-to-br from-sky-500/10 via-blue-950/30 to-[#0a1229] shadow-xl',
         compact ? 'p-4 sm:p-5 space-y-4' : 'max-w-6xl mx-auto p-6 md:p-8 space-y-6'
       )}
     >
       <div className="flex flex-wrap items-center gap-2">
         <Badge className="bg-amber-400 text-black font-black uppercase tracking-widest text-[10px] px-3 py-1">
           <Sparkles className="mr-1.5 h-3 w-3" />
-          NANO BANANA 3 AL DETALLE
+          GOOGLE FLOW, KLING & NANO BANANA 3
         </Badge>
         <Badge className="bg-sky-500/20 text-sky-200 border border-sky-400/40 font-black uppercase tracking-widest text-[10px] px-3 py-1">
           <Wand2 className="mr-1.5 h-3 w-3" />
@@ -197,36 +197,36 @@ export function IaNanoBananaAndAppHighlight({ compact = false }: { compact?: boo
       </div>
 
       <div className={cn('grid gap-4 md:gap-5', compact ? 'grid-cols-1' : 'grid-cols-1 lg:grid-cols-2')}>
-        {/* Bloque Nano Banana 3 */}
-        <div className="rounded-2xl border border-amber-400/30 bg-amber-500/[0.07] p-4 sm:p-5 space-y-2.5 text-left">
+        {/* Bloque Modelos IA */}
+        <div className="rounded-2xl border border-amber-400/25 bg-amber-500/[0.06] p-4 sm:p-5 space-y-2.5 text-left">
           <div className="flex items-center gap-2.5">
             <div className="h-9 w-9 rounded-xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0">
               <Clapperboard className="h-5 w-5" />
             </div>
             <h3 className="text-sm sm:text-base font-black uppercase tracking-tight text-white">
-              Nuevas funciones de Nano Banana 3 explicadas con detalle
+              Flujo completo en Antigravity + Google Flow y Kling
             </h3>
           </div>
           <p className="text-xs sm:text-sm text-gray-200 leading-relaxed">
-            En el curso te explicamos paso a paso y con total detalle{' '}
-            <strong className="text-amber-200">las nuevas funciones de Nano Banana 3</strong>: cómo crear escenarios consistentes en 3 vistas, hojas de personajes en 16:9, primeros frames fieles al encuadre y continuidad profesional entre planos sin perder identidad ni estilo.
+            Domina cómo producir desde tu computador o móvil con{' '}
+            <strong className="text-amber-200">Antigravity, Google Flow, Kling y Nano Banana 3</strong>: escenas consistentes, hojas de personajes en 16:9, primeros frames fieles al encuadre, motion graphics y piezas listas para campañas.
           </p>
         </div>
 
         {/* Bloque App Generador de Prompts Fredega Producciones */}
-        <div className="rounded-2xl border border-sky-400/35 bg-sky-500/[0.08] p-4 sm:p-5 space-y-3 text-left">
+        <div className="rounded-2xl border border-sky-400/30 bg-sky-500/[0.07] p-4 sm:p-5 space-y-3 text-left">
           <div className="flex items-center gap-2.5">
             <div className="h-9 w-9 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300 shrink-0">
               <Wand2 className="h-5 w-5" />
             </div>
             <h3 className="text-sm sm:text-base font-black uppercase tracking-tight text-white">
-              Incluye gratis la app Generador de Prompts de Fredega Producciones
+              Incluye gratis la app Generador de Prompts FredegaPro
             </h3>
           </div>
           <p className="text-xs sm:text-sm text-gray-200 leading-relaxed">
-            El curso incluye <strong className="text-sky-200">gratuitamente nuestra aplicación Generador de Prompts Completo Fredega</strong>, creada para construir historias cinematográficas con dominio propio de{' '}
+            El curso incluye <strong className="text-sky-200">gratis nuestra app Generador de Prompts</strong> para estructurar en pocos pasos{' '}
             <strong className="text-white">
-              cámaras, movimientos, planos, diálogos, acciones, lugares, iluminación y todo con pocos pasos
+              cámaras, movimientos, planos, diálogos, acciones, lugares e iluminación
             </strong>
             .
           </p>

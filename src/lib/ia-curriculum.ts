@@ -11,7 +11,7 @@ export const IA_INSTRUCTIONS_PDF_URL =
   '/01/ia/instrucciones.pdf';
 
 export const IA_NO_PRO_EDITOR_NOTICE =
-  'No necesitas un programa de edición profesional para realizar este curso';
+  'Crea videos, reels, motion graphics, presentaciones y marketing desde Antigravity (PC y móvil)';
 
 export const MEMBERSHIP_PAYMENT_CONFIG = {
   hotmart: {
@@ -53,28 +53,28 @@ export interface IaCourseRequirement {
 export const IA_COURSE_REQUIREMENTS: IaCourseRequirement[] = [
   {
     id: 'device',
-    label: 'Dispositivo',
-    title: 'Un celular, una tablet o un computador',
-    detail: 'Puedes realizar el curso al 100% desde cualquiera de estos dispositivos.',
+    label: 'Computador o Móvil',
+    title: 'Computador, tablet o celular',
+    detail: 'Trabaja con fluidez desde tu computador con Antigravity y compleméntalo desde móvil o tablet.',
   },
   {
     id: 'google',
-    label: 'Cuenta',
-    title: 'Tener una cuenta de Google',
-    detail: 'Solo necesitas una cuenta de Google para acceder a las herramientas y descargas.',
+    label: 'Ecosistema IA',
+    title: 'Cuenta de Google y modelos IA (Google Flow, Kling)',
+    detail: 'Te guiamos paso a paso para aprovechar Google Flow, Kling, Nano Banana 3 y flujos en Antigravity.',
   },
   {
     id: 'software',
-    label: 'Programas',
-    title: 'Cualquier programa de edición básica',
+    label: 'Editor Básico',
+    title: 'Cualquier editor sencillo (CapCut, Filmora u otro)',
     detail:
-      'Sirve CapCut, Filmora o cualquier editor de video de celular o computador que ya utilices.',
+      'No necesitas programas pesados ni experiencia previa en After Effects o Premiere para lograr resultados pro.',
   },
   {
     id: 'attitude',
-    label: 'Actitud',
-    title: 'Mucha actitud y creatividad',
-    detail: 'Ganas de practicar, experimentar y llevar tus videos a un nivel cinematográfico.',
+    label: 'Enfoque Comercial',
+    title: 'Mentalidad práctica para crear y vender',
+    detail: 'Aplica cada módulo en reels virales, motion graphics, presentaciones y campañas de marketing.',
   },
 ];
 
@@ -159,9 +159,8 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
     numberLabel: 'MÓDULO 03',
     title: 'Módulo 03: Motion Graphics — Personaje, storyboard y animación',
     isAvailableNow: false,
-    memberReleaseDate: '02 de diciembre',
     memberReleaseNote:
-      'Fecha de publicación: 02 de diciembre. Se notificará por el canal de WhatsApp en cuanto esté disponible para descargar.',
+      'En actualización continua para Antigravity, Google Flow y Kling. Se notificará por el canal de WhatsApp al publicarse.',
     lessons: [
       {
         id: 'm3-l1',

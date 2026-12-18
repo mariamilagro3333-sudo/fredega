@@ -1,16 +1,20 @@
 'use client';
 
-import { useState } from 'react';
-import { 
-  Sparkles, Layers, PlayCircle, Target, Package, Users, Activity, 
-  Download, Gem, ArrowRight, Lock, Crown, ChevronRight,
-  FileVideo, Video, Heart, Star, Clapperboard, GitBranch, ToyBrick, 
-  Moon, Briefcase, Cpu, Type, Rocket, Info, CheckCircle2
+import {
+  Sparkles,
+  Layers,
+  PlayCircle,
+  Target,
+  Package,
+  Users,
+  Activity,
+  Briefcase,
+  Cpu,
+  Type,
+  Heart,
 } from 'lucide-react';
-import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import { cn } from '@/lib/utils';
-import { useAuth } from '@/context/auth-context';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -46,7 +50,7 @@ function GraduationCapIcon(props: any) {
       <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
       <path d="M6 12v5c3 3 9 3 12 0v-5" />
     </svg>
-  )
+  );
 }
 
 interface SuperPackPortalProps {
@@ -56,65 +60,56 @@ interface SuperPackPortalProps {
 }
 
 export function SuperPackPortal({ onCategorySelect, activeCategory, showTitle = true }: SuperPackPortalProps) {
-  const { rol } = useAuth();
-  const isMember = rol === 'miembro' || rol === 'admin';
   const pathname = usePathname();
 
   return (
-    <div className="w-full space-y-10">
+    <div className="w-full space-y-8">
       {showTitle && (
-        <div className="text-center space-y-6">
-          <div className="flex justify-center mb-2">
-              <Badge className="bg-primary text-primary-foreground border-none px-6 py-1.5 text-[11px] font-black uppercase tracking-[0.3em] shadow-[0_0_20px_rgba(30,144,255,0.4)] animate-pulse">
-                  ACCESO TOTAL EXCLUSIVO
-              </Badge>
+        <div className="text-center space-y-4">
+          <div className="flex justify-center">
+            <Badge className="bg-emerald-500 text-black border-none px-4 py-1 text-[10px] font-black uppercase tracking-widest">
+              100% GRATIS · BIBLIOTECA ABIERTA
+            </Badge>
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tighter text-white font-headline leading-tight max-w-4xl mx-auto">
-            DESCARGA MILES DE PLANTILLAS, EFECTOS Y RECURSOS
-          </h2>
-          <p className="text-base md:text-lg text-gray-400 font-normal max-w-2xl mx-auto leading-relaxed">
-              Desbloquea instantáneamente toda nuestra biblioteca masiva organizada en carpetas de Google Drive para <span className="text-primary font-bold">Premiere, After Effects y DaVinci Resolve.</span>
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tighter text-white font-headline leading-tight max-w-3xl mx-auto">
+            Descarga Gratis Plantillas y Recursos
+          </h1>
+          <p className="text-sm md:text-base text-gray-400 font-normal max-w-2xl mx-auto leading-relaxed">
+            Toda nuestra biblioteca clásica en Google Drive para Premiere, After Effects y DaVinci ahora es gratuita. Elige una categoría abajo para descargar.
           </p>
-          <div className="flex flex-col items-center gap-4">
-            <div className="h-1 w-32 bg-primary rounded-full" />
-            <Link 
+          <div>
+            <Link
               href={pathname === '/contenidos' ? '#descarga-seccion' : '/contenidos#descarga-seccion'}
-              className="text-[10px] md:text-xs font-black uppercase tracking-[0.3em] text-primary hover:text-primary/80 transition-all animate-bounce mt-2 inline-block cursor-pointer"
+              className="text-xs font-bold uppercase tracking-widest text-primary hover:underline inline-block"
             >
-              ELIJA EL PAQUETE QUE DESEA DESCARGAR ↓
+              Ver carpeta de descarga ↓
             </Link>
           </div>
         </div>
       )}
 
       {/* SUPER PACKS GRID */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3.5">
         {superPacksData.map((pack) => (
           <button
             key={pack.id}
             onClick={() => onCategorySelect?.(pack.id)}
             className={cn(
-              "group relative flex flex-col items-center justify-center p-6 rounded-3xl border-2 transition-all duration-300 overflow-hidden",
-              activeCategory === pack.id 
-                ? "bg-primary border-primary text-white shadow-[0_0_30px_rgba(30,144,255,0.3)]" 
-                : "bg-white/5 border-white/5 hover:border-primary/50 hover:bg-primary/5 text-gray-400"
+              'group relative flex flex-col items-center justify-center p-5 rounded-2xl border transition-all duration-200',
+              activeCategory === pack.id
+                ? 'bg-primary border-primary text-white shadow-lg'
+                : 'bg-white/[0.03] border-white/10 hover:border-emerald-400/50 hover:bg-emerald-500/5 text-gray-300'
             )}
           >
-            <pack.icon className={cn(
-                "h-8 w-8 mb-3 transition-transform duration-500 group-hover:scale-110",
-                activeCategory === pack.id ? "text-white" : "text-primary/70 group-hover:text-primary"
-            )} />
-            <span className={cn(
-                "text-[10px] font-black uppercase tracking-widest text-center leading-tight",
-                activeCategory === pack.id ? "text-white" : "text-gray-400 group-hover:text-white"
-            )}>
+            <pack.icon
+              className={cn(
+                'h-7 w-7 mb-2.5 transition-transform duration-300 group-hover:scale-110',
+                activeCategory === pack.id ? 'text-white' : 'text-emerald-400'
+              )}
+            />
+            <span className="text-[10px] font-black uppercase tracking-wider text-center leading-tight">
               {pack.name}
             </span>
-            {!isMember && (
-                <div className="absolute top-2 right-2">
-                    <Crown className="h-3 w-3 opacity-20 group-hover:opacity-100 transition-opacity text-accent" />
-                </div>
-            )}
           </button>
         ))}
       </div>

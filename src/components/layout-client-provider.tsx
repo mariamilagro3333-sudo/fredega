@@ -19,7 +19,6 @@ const ISOLATED_PAGES = [
   '/markepro',
   '/productos',
   '/base',
-  '/hojadevida2',
   '/appgen'
 ];
 

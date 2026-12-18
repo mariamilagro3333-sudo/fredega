@@ -1,18 +1,21 @@
 'use client';
 
-import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import {
   ArrowRight,
   Crown,
   Download,
+  ExternalLink,
   FileText,
   LogIn,
+  Sparkles,
   UserPlus,
 } from 'lucide-react';
 import { useAuth } from '@/context/auth-context';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import {
   Dialog,
   DialogContent,
@@ -33,12 +36,14 @@ const FLOATING_HIDDEN_ROUTES = ['/membresia', '/pagos', '/renovar', '/appgen'];
 
 interface InscribeContextValue {
   handleInscribe: () => void;
+  triggerFreeDownloadFunnel: (downloadUrl?: string, resourceTitle?: string) => void;
   isMember: boolean;
   isLoggedIn: boolean;
 }
 
 const InscribeContext = createContext<InscribeContextValue>({
   handleInscribe: () => {},
+  triggerFreeDownloadFunnel: () => {},
   isMember: false,
   isLoggedIn: false,
 });
@@ -48,6 +53,8 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [funnelResourceTitle, setFunnelResourceTitle] = useState<string | null>(null);
+  const [isFunnelOpen, setIsFunnelOpen] = useState(false);
 
   const isMember = rol === 'miembro' || rol === 'admin';
   const isLoggedIn = !!user;
@@ -64,25 +71,38 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
     setIsDialogOpen(true);
   }, [isMember, pathname, router]);
 
+  const triggerFreeDownloadFunnel = useCallback(
+    (downloadUrl?: string, resourceTitle?: string) => {
+      if (downloadUrl) {
+        window.open(downloadUrl, '_blank', 'noopener,noreferrer');
+      }
+      setFunnelResourceTitle(resourceTitle || null);
+      setIsFunnelOpen(true);
+    },
+    []
+  );
+
   return (
-    <InscribeContext.Provider value={{ handleInscribe, isMember, isLoggedIn }}>
+    <InscribeContext.Provider
+      value={{ handleInscribe, triggerFreeDownloadFunnel, isMember, isLoggedIn }}
+    >
       {children}
 
+      {/* Modal de acceso al Curso de IA */}
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogContent className="w-[calc(100vw-1.5rem)] max-w-md max-h-[86dvh] overflow-y-auto overflow-x-hidden flex flex-col gap-4 bg-[#020617] border border-primary/35 text-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-2xl">
           <DialogHeader className="text-center sm:text-center space-y-2 items-center pt-3 sm:pt-0 pr-5 sm:pr-0">
-            <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-2xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary shadow-[0_0_25px_rgba(30,144,255,0.25)]">
-              <Crown className="h-5 w-5 sm:h-6 sm:w-6" />
+            <div className="h-11 w-11 rounded-2xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary shadow-[0_0_25px_rgba(30,144,255,0.25)]">
+              <Crown className="h-5 w-5" />
             </div>
             <DialogTitle className="text-base sm:text-xl font-black uppercase tracking-tight text-white leading-tight">
-              Se necesita una membresía para acceder al curso
+              Accede al Curso de IA de por Vida
             </DialogTitle>
             <DialogDescription className="text-xs text-gray-300 leading-relaxed max-w-sm">
-              La membresía incluye acceso al curso, a las herramientas y a todo el contenido de la plataforma, ilimitadamente y de por vida.
+              La membresía de pago único te da acceso ilimitado para siempre al Curso de IA con Antigravity, Google Flow y Kling (edición, reels, motion graphics, presentaciones y plan de marketing). Todos los recursos clásicos ya son gratis.
             </DialogDescription>
           </DialogHeader>
 
-          {/* Precio único para toda la vida en dólares americanos y pesos colombianos */}
           <div className="rounded-2xl border-2 border-primary/60 bg-primary/10 p-4 text-center space-y-1.5 min-w-0">
             <p className="text-[10px] font-black uppercase tracking-widest text-emerald-400">
               {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.label}
@@ -94,11 +114,10 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
               {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}
             </p>
             <p className="text-[11px] font-medium text-gray-300 pt-0.5">
-              Sin pagos recurrentes ni mensualidades · Acceso de por vida
+              Sin pagos mensuales · Acceso vitalicio al curso y actualizaciones
             </p>
           </div>
 
-          {/* Botones inmediatos */}
           <div className="flex flex-col gap-2 min-w-0">
             {!user ? (
               <Button
@@ -109,7 +128,7 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
               >
                 <Link href="/signup" className="flex items-center justify-center gap-2">
                   <UserPlus className="h-4 w-4 shrink-0" />
-                  <span>Inscribirse y Registrarse Ahora</span>
+                  <span>Crear Cuenta y Activar Acceso</span>
                 </Link>
               </Button>
             ) : (
@@ -121,7 +140,7 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
               >
                 <Link href="/membresia" className="flex items-center justify-center gap-2">
                   <Crown className="h-4 w-4 shrink-0" />
-                  <span>Comprar Membresía</span>
+                  <span>Comprar Membresía de por Vida</span>
                 </Link>
               </Button>
             )}
@@ -135,7 +154,7 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
             >
               <Link href="/membresia" className="flex items-center justify-center gap-2">
                 <Crown className="h-3.5 w-3.5 shrink-0 text-primary" />
-                <span>Ver precios y medios de pago</span>
+                <span>Ver Medios de Pago</span>
               </Link>
             </Button>
 
@@ -173,6 +192,64 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* Embudo post-descarga gratuita hacia el Curso de IA */}
+      <Dialog open={isFunnelOpen} onOpenChange={setIsFunnelOpen}>
+        <DialogContent className="w-[calc(100vw-1.5rem)] max-w-md bg-[#020617] border border-primary/40 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl">
+          <DialogHeader className="space-y-2 text-left">
+            <Badge className="w-fit bg-emerald-500 text-black font-black uppercase text-[10px] tracking-widest px-2.5 py-0.5">
+              Descarga Gratuita Lista
+            </Badge>
+            <DialogTitle className="text-lg sm:text-xl font-black uppercase tracking-tight text-white leading-snug">
+              {funnelResourceTitle
+                ? `Abrimos tu descarga: ${funnelResourceTitle}`
+                : 'Tu descarga gratuita se abrió en otra pestaña'}
+            </DialogTitle>
+            <DialogDescription className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+              ¿Quieres ir más allá de las plantillas y crear{' '}
+              <strong className="text-white">
+                videos, reels virales, motion graphics, presentaciones y planes de marketing
+              </strong>{' '}
+              con IA desde Antigravity, Google Flow y Kling?
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="rounded-2xl border border-primary/30 bg-primary/10 p-4 space-y-1">
+            <p className="text-[11px] font-black uppercase tracking-wider text-primary">
+              Curso de IA · Acceso de por Vida
+            </p>
+            <p className="text-xs text-gray-200">
+              Un solo pago único de {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars} ({MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}). Sin mensualidades.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-2 pt-1">
+            <Button
+              asChild
+              size="lg"
+              onClick={() => setIsFunnelOpen(false)}
+              className="w-full h-11 rounded-xl bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-wider text-xs"
+            >
+              <Link href="/ia">
+                <Sparkles className="mr-2 h-4 w-4" />
+                Ver Demos y Curso de IA
+              </Link>
+            </Button>
+            <Button
+              asChild
+              size="sm"
+              variant="outline"
+              onClick={() => setIsFunnelOpen(false)}
+              className="w-full h-10 rounded-xl border-white/15 bg-white/5 hover:bg-white/10 text-white font-bold uppercase tracking-wider text-[11px]"
+            >
+              <a href="/ia" target="_blank" rel="noopener noreferrer">
+                <ExternalLink className="mr-2 h-3.5 w-3.5" />
+                Abrir Curso IA en nueva pestaña
+              </a>
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </InscribeContext.Provider>
   );
 }
@@ -185,12 +262,30 @@ export function MobileInscribeBar() {
   const { handleInscribe, isMember, isLoggedIn } = useInscribe();
   const pathname = usePathname();
   const router = useRouter();
+  const [pastHero, setPastHero] = useState(false);
 
-  // Quitar botón flotante en páginas de membresía/compras, y en /ia cuando ya es miembro
+  useEffect(() => {
+    const isHeroPage = pathname === '/' || pathname === '/ia';
+    if (!isHeroPage) {
+      setPastHero(true);
+      return;
+    }
+
+    const onScroll = () => {
+      setPastHero(window.scrollY > 420);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [pathname]);
+
   if (FLOATING_HIDDEN_ROUTES.includes(pathname)) {
     return null;
   }
   if (isMember && pathname === '/ia') {
+    return null;
+  }
+  if (!pastHero && (pathname === '/' || pathname === '/ia')) {
     return null;
   }
 
@@ -208,7 +303,7 @@ export function MobileInscribeBar() {
 
   return (
     <>
-      {/* Barra fija inferior en móviles */}
+      {/* Barra fija inferior en móviles (solo tras bajar del Hero) */}
       <div className="fixed bottom-0 inset-x-0 z-50 md:hidden bg-[#020617]/95 backdrop-blur-xl border-t border-primary/30 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-10px_30px_rgba(0,0,0,0.65)]">
         <Button
           onClick={handleFloatingClick}
@@ -223,48 +318,16 @@ export function MobileInscribeBar() {
           {isMember ? (
             <>
               <Download className="h-4 w-4" />
-              <span>Descargar curso</span>
+              <span>Ir al Curso de IA</span>
             </>
           ) : isLoggedIn ? (
             <>
               <Crown className="h-4 w-4" />
-              <span>Comprar membresía</span>
+              <span>Activar Acceso de por Vida</span>
             </>
           ) : (
             <>
-              <span>Inscribirse ahora</span>
-              <ArrowRight className="h-4 w-4" />
-            </>
-          )}
-        </Button>
-      </div>
-
-      {/* Botón flotante en escritorio */}
-      <div className="hidden md:flex fixed bottom-6 right-6 z-50">
-        <Button
-          onClick={handleFloatingClick}
-          size="lg"
-          className={cn(
-            'h-12 px-6 rounded-full font-black uppercase tracking-widest text-xs text-white shadow-2xl hover:scale-105 transition-all flex items-center gap-2 border border-white/15',
-            isMember
-              ? 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/35'
-              : 'bg-primary hover:bg-primary/90 shadow-primary/40'
-          )}
-        >
-          {isMember ? (
-            <>
-              <Download className="h-4 w-4" />
-              <span>Descargar curso</span>
-            </>
-          ) : isLoggedIn ? (
-            <>
-              <Crown className="h-4 w-4" />
-              <span>Comprar membresía</span>
-            </>
-          ) : (
-            <>
-              <Crown className="h-4 w-4" />
-              <span>Inscribirse ahora</span>
+              <span>Acceder al Curso de IA</span>
               <ArrowRight className="h-4 w-4" />
             </>
           )}
