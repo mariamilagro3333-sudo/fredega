@@ -11,7 +11,30 @@ export const IA_INSTRUCTIONS_PDF_URL =
   '/01/ia/instrucciones.pdf';
 
 export const IA_NO_PRO_EDITOR_NOTICE =
-  'Crea videos, reels, motion graphics, presentaciones y marketing desde Antigravity (PC y móvil)';
+  'Todo automatizado con Google Antigravity: sin prompts complicados, sin pensar mucho y aunque no tengas experiencia previa';
+
+export const ANTIGRAVITY_CAPABILITIES = [
+  {
+    id: 'marketing',
+    title: 'Marketing y Publicidad Automatizada',
+    detail: 'Campañas completas, anuncios, guiones y embudos de venta creados de forma automatizada.',
+  },
+  {
+    id: 'edicion-vfx',
+    title: 'Edición, Motion Graphics y Efectos Visuales',
+    detail: 'Videos profesionales, gráficos en movimiento, presentaciones y VFX con Google Flow y Kling.',
+  },
+  {
+    id: 'viralizacion',
+    title: 'Viralización y Análisis de Redes Sociales',
+    detail: 'Reels virales, ganchos, subtítulos dinámicos y análisis inteligente de métricas y tendencias.',
+  },
+  {
+    id: 'web-datos',
+    title: 'Diseño Web y Gestión de Datos Automatizada',
+    detail: 'Sitios web modernos, bases de datos conectadas y flujos sin escribir código ni prompts complejos.',
+  },
+] as const;
 
 export const MEMBERSHIP_PAYMENT_CONFIG = {
   hotmart: {
@@ -51,28 +74,28 @@ export interface IaCourseRequirement {
 export const IA_COURSE_REQUIREMENTS: IaCourseRequirement[] = [
   {
     id: 'device',
-    label: 'Computador o Móvil',
-    title: 'Computador, tablet o celular',
-    detail: 'Trabaja con fluidez desde tu computador con Antigravity y compleméntalo desde móvil o tablet.',
-  },
-  {
-    id: 'google',
-    label: 'Ecosistema IA',
-    title: 'Cuenta de Google y modelos IA (Google Flow, Kling)',
-    detail: 'Te guiamos paso a paso para aprovechar Google Flow, Kling, Nano Banana 3 y flujos en Antigravity.',
+    label: 'Computador o Laptop',
+    title: 'Un ordenador o laptop (no importa que sea de baja capacidad)',
+    detail: 'Trabajamos en la nube y con Google Antigravity, así que no necesitas un equipo costoso ni tarjeta gráfica.',
   },
   {
     id: 'software',
-    label: 'Editor Básico',
-    title: 'Cualquier editor sencillo (CapCut, Filmora u otro)',
+    label: 'Teléfono o Tablet',
+    title: 'Un teléfono o tablet',
     detail:
-      'No necesitas programas pesados ni experiencia previa en After Effects o Premiere para lograr resultados pro.',
+      'Úsalo para grabar tomas rápidas, revisar tus reels, publicar en redes o avanzar desde cualquier lugar.',
+  },
+  {
+    id: 'google',
+    label: 'Cuenta de Google',
+    title: 'Tu cuenta de Google',
+    detail: 'Con ella accedes a Google Antigravity, Google Flow, Kling y las descargas de los módulos.',
   },
   {
     id: 'attitude',
-    label: 'Enfoque Comercial',
-    title: 'Mentalidad práctica para crear y vender',
-    detail: 'Aplica cada módulo en reels virales, motion graphics, presentaciones y campañas de marketing.',
+    label: 'Sin Experiencia',
+    title: 'No necesitas experiencia ni saber hacer prompts',
+    detail: 'Todo el flujo es guiado y automatizado: sin prompts complejos y sin pensar de más.',
   },
 ];
 

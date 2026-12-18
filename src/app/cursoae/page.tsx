@@ -168,7 +168,7 @@ function CourseContent({ course, onPluginClick, onLessonDownload }: { course: Co
                   
                   <div className="mt-8">
                     <Button asChild size="lg" className="rounded-full px-8 h-14 bg-primary hover:bg-primary/90 text-white font-bold uppercase tracking-widest text-sm shadow-xl transition-all hover:scale-105">
-                        <Link href="/cursos?show-ia-details=true#ia-promo-banner">
+                        <Link href="/ia">
                             Ver detalles
                             <ArrowRight className="ml-2 h-5 w-5" />
                         </Link>

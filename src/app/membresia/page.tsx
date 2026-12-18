@@ -37,20 +37,24 @@ import {
 const accessBenefits = [
   'Acceso de por vida al Curso de IA con un solo pago único (sin mensualidades)',
   'Se habilitan automáticamente las descargas de los módulos en tu cuenta',
-  'Instalación completa de Google Antigravity, Google Flow, Kling y Nano Banana 3',
-  'Edición de video, reels virales, motion graphics, presentaciones y plan de marketing',
-  'App Generador de Prompts Completo FredegaPro incluida gratis',
-  'Actualizaciones futuras del curso y acceso al Canal de WhatsApp',
+  'Google Antigravity automatizado: marketing, publicidad, edición, motion graphics, VFX y viralización',
+  'Análisis de redes sociales, diseño web y gestión de datos sin prompts ni experiencia previa',
+  'Funciona con un ordenador o laptop (incluso de baja capacidad) y un teléfono o tablet',
+  'Actualizaciones continuas del curso y acceso al Canal de WhatsApp',
 ];
 
 const faqs = [
   {
     q: '¿Cómo funciona el acceso al curso?',
-    a: 'Es muy simple: 1) Te registras en la plataforma, 2) Compras el acceso único de por vida ($18 USD / $50.000 COP), y 3) Automáticamente se habilitan en tu cuenta los botones para descargar todos los módulos del curso y usar el Generador de Prompts.',
+    a: 'Es muy simple: 1) Te registras en la plataforma, 2) Compras el acceso único de por vida ($18 USD / $50.000 COP), y 3) Automáticamente se habilitan en tu cuenta los botones para descargar todos los módulos del curso.',
+  },
+  {
+    q: '¿Qué necesito para hacer el curso?',
+    a: 'Solo un ordenador o laptop (no importa que sea de baja capacidad) y un teléfono o tablet. Todo está pensado para trabajar de forma automatizada, sin prompts complicados y aunque no tengas experiencia previa.',
   },
   {
     q: '¿Se paga mensual o es un pago único?',
-    a: 'Es un pago único para toda la vida. Ya no manejamos mensualidades ni membresías recurrentes. Todo el resto de plantillas y cursos clásicos de la web es gratis.',
+    a: 'Es un pago único para toda la vida. Ya no manejamos mensualidades. Todo el resto de plantillas y cursos clásicos de la web es gratis.',
   },
   {
     q: '¿Qué correo debo usar si pago por Hotmart?',
@@ -96,10 +100,10 @@ export default function CourseAccessPage() {
       <section className="relative w-full py-12 md:py-18 overflow-hidden flex items-center justify-center border-b border-white/10">
         <div className="container relative z-10 px-4 text-center space-y-5 max-w-3xl mx-auto">
           <Badge className="bg-emerald-500 text-black font-black px-4 py-1 tracking-widest uppercase text-[10px] md:text-xs">
-            ACCESO ÚNICO AL CURSO · DE POR VIDA
+            INFORMACIÓN DE ACCESO · PAGO ÚNICO DE POR VIDA
           </Badge>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tighter leading-[1.02] font-headline">
-            COMPRA EL <span className="text-primary">ACCESO AL CURSO DE IA</span>
+            ACCESO AL <span className="text-primary">CURSO DE IA</span>
           </h1>
           <p className="text-sm sm:text-base md:text-lg text-gray-300 font-normal max-w-xl mx-auto leading-relaxed">
             Te registras, realizas un único pago y automáticamente se habilitan los botones para descargar todos los módulos de Google Antigravity, Flow y Kling.
@@ -110,20 +114,20 @@ export default function CourseAccessPage() {
               type="button"
               onClick={handleGoToPaymentMethods}
               size="lg"
-              className="h-13 py-3.5 w-full sm:w-auto px-8 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest text-xs shadow-xl"
+              className="h-auto min-h-12 py-3.5 w-full sm:w-auto px-8 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest text-xs shadow-xl"
             >
-              <Crown className="mr-2 h-4 w-4" />
-              {hasAccess ? 'Ver Medios de Pago' : 'Comprar Acceso ($18 USD)'}
+              <Crown className="mr-2 h-4 w-4 shrink-0" />
+              <span>{hasAccess ? 'Ver Medios de Pago' : 'Ir a Medios de Pago'}</span>
             </Button>
             <Button
               asChild
               size="lg"
               variant="outline"
-              className="h-13 py-3.5 w-full sm:w-auto px-6 rounded-2xl border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold uppercase tracking-wider text-xs"
+              className="h-auto min-h-12 py-3.5 w-full sm:w-auto px-6 rounded-2xl border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold uppercase tracking-wider text-xs"
             >
               <a href={IA_INSTRUCTIONS_PDF_URL} target="_blank" rel="noopener noreferrer">
-                <FileText className="mr-2 h-4 w-4 text-emerald-400" />
-                Instrucciones PDF
+                <FileText className="mr-2 h-4 w-4 text-emerald-400 shrink-0" />
+                <span>Instrucciones PDF</span>
               </a>
             </Button>
           </div>

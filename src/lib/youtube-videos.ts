@@ -23,7 +23,7 @@ export const youtubeVideos: YouTubeVideo[] = [
   },
   {
     id: 11,
-    title: 'Aplica Nuevas Transicione en Davinci Resolve',
+    title: 'Aplica Nuevas Transiciones en DaVinci Resolve',
     url: 'https://youtu.be/J3i2bIOxYh0',
     thumbnail: '/01/miniaturas/davincitrans.jpg',
     type: 'video',

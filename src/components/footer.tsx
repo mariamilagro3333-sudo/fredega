@@ -17,7 +17,7 @@ const socialLinks = [
 
 const platformLinks = [
   { label: 'Curso de IA (Antigravity)', href: '/ia' },
-  { label: 'Acceso al Curso ($18 USD)', href: '/membresia' },
+  { label: 'Información de Acceso', href: '/membresia' },
   { label: 'Plantillas Gratis', href: '/contenidos' },
   { label: 'Cursos y Tutoriales Gratis', href: '/cursos' },
 ];

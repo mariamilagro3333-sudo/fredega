@@ -205,14 +205,15 @@ export function IaDemosCarousel({
             </div>
 
             {/* Miniatura personalizada del video */}
-            <div className="relative aspect-video w-full bg-black overflow-hidden">
+            <div className="relative aspect-video w-full bg-[#0a1326] overflow-hidden">
               <Image
                 src={demo.thumbnailUrl}
                 alt={demo.title}
                 fill
+                loading="eager"
                 referrerPolicy="no-referrer"
                 sizes="(max-width: 640px) 48vw, 450px"
-                className="object-cover opacity-90 group-hover/card:opacity-100 group-hover/card:scale-[1.04] transition-all duration-500"
+                className="object-cover opacity-95 group-hover/card:opacity-100 group-hover/card:scale-[1.04] transition-all duration-500"
               />
 
               <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-black/65 via-black/20 to-transparent group-hover/card:via-black/10 transition-colors">

@@ -153,16 +153,16 @@ export function EntryDetailDialog({ entry, isOpen, onOpenChange }: EntryDetailDi
                   Domina Google Antigravity, Flow y Kling
                 </h3>
                 <p className="text-xs text-gray-300 leading-relaxed">
-                  Edición de video, reels virales, motion graphics, presentaciones y plan de marketing y publicidad.
+                  Marketing, publicidad, edición, motion graphics, efectos visuales, viralización, redes sociales, diseño web y datos. Todo automatizado, sin prompts y sin experiencia previa.
                 </p>
               </div>
 
               <div className="rounded-xl border border-white/10 bg-black/40 p-3 space-y-1 text-xs">
                 <p className="font-bold text-emerald-400">
-                  Acceso Único de por Vida · {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars}
+                  Acceso Único de por Vida · Sin mensualidades
                 </p>
                 <p className="text-[11px] text-gray-400">
-                  ({MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}) · Sin mensualidades
+                  Funciona en cualquier ordenador o laptop (incluso de baja capacidad) y teléfono o tablet.
                 </p>
               </div>
 
@@ -250,7 +250,7 @@ export function EntryDetailDialog({ entry, isOpen, onOpenChange }: EntryDetailDi
                 >
                   <Link href="/membresia">
                     <Crown className="mr-2 h-4 w-4" />
-                    Comprar Acceso ({MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars})
+                    Ver Información de Acceso
                   </Link>
                 </Button>
               </div>

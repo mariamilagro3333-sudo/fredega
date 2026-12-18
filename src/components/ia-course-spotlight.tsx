@@ -40,7 +40,7 @@ export function IaCourseSpotlight({
           Domina <span className="text-primary">Antigravity, Google Flow y Kling</span>
         </h3>
         <p className="text-xs text-gray-300 leading-relaxed">
-          Edición de video, reels virales, motion graphics, presentaciones y plan completo de marketing y publicidad. Un solo pago para toda la vida.
+          Marketing, publicidad, edición, motion graphics, efectos visuales, diseño web y gestión de datos. Todo automatizado, sin prompts y sin experiencia previa.
         </p>
         <div className="flex flex-col gap-2 pt-1">
           <Button
@@ -64,7 +64,7 @@ export function IaCourseSpotlight({
                 Ir a mis módulos
               </>
             ) : (
-              'Acceder ($18 USD / $50.000 COP)'
+              'Información de Acceso'
             )}
           </Button>
         </div>
@@ -91,10 +91,10 @@ export function IaCourseSpotlight({
             </span>
           </div>
           <h4 className="text-sm sm:text-base md:text-lg font-black uppercase tracking-tight text-white leading-snug">
-            Crea videos, reels virales, motion graphics, presentaciones y marketing con IA
+            Marketing, publicidad, edición, VFX, diseño web y datos con IA automatizada
           </h4>
           <p className="text-xs text-gray-300">
-            Pago único vitalicio de $18 USD ($50.000 COP). Sin mensualidades.
+            Todo automatizado, sin prompts y sin experiencia previa. Usa tu ordenador o laptop (incluso de baja capacidad) y tu teléfono o tablet.
           </p>
         </div>
 

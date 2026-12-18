@@ -96,10 +96,10 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
               <Crown className="h-5 w-5" />
             </div>
             <DialogTitle className="text-base sm:text-xl font-black uppercase tracking-tight text-white leading-tight">
-              Compra el Acceso al Curso de IA
+              Acceso al Curso de IA con Antigravity
             </DialogTitle>
             <DialogDescription className="text-xs text-gray-300 leading-relaxed max-w-sm">
-              Te registras, compras el acceso único de por vida y automáticamente se habilitan los botones para descargar todos los módulos (Antigravity, Google Flow, Kling) y el Generador de Prompts. Todo lo demás en la web es gratis.
+              Te registras, activas tu acceso único de por vida y automáticamente se habilitan los botones para descargar todos los módulos (marketing, publicidad, video, motion graphics, diseño web y datos con Google Antigravity, Flow y Kling). Todo lo demás en la web es gratis.
             </DialogDescription>
           </DialogHeader>
 
@@ -230,7 +230,7 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
             </div>
             <div className="rounded-xl border border-white/10 bg-white/[0.03] p-2.5">
               <p className="font-black text-primary uppercase">2. Acceso</p>
-              <p className="text-gray-400">Pago único $18 USD</p>
+              <p className="text-gray-400">Pago único vitalicio</p>
             </div>
             <div className="rounded-xl border border-white/10 bg-white/[0.03] p-2.5">
               <p className="font-black text-emerald-400 uppercase">3. Módulos</p>
@@ -259,7 +259,7 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
             >
               <Link href="/membresia">
                 <Crown className="mr-2 h-3.5 w-3.5 text-emerald-400" />
-                Comprar Acceso ({MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars} · {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop})
+                Ver Información de Acceso
               </Link>
             </Button>
           </div>
@@ -338,11 +338,11 @@ export function MobileInscribeBar() {
           ) : isLoggedIn ? (
             <>
               <Crown className="h-4 w-4" />
-              <span>Comprar Acceso al Curso</span>
+              <span>Información de Acceso</span>
             </>
           ) : (
             <>
-              <span>Comprar Acceso ($18 USD)</span>
+              <span>Información de Acceso</span>
               <ArrowRight className="h-4 w-4" />
             </>
           )}

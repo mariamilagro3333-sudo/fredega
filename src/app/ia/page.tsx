@@ -15,17 +15,13 @@ import {
   BookOpen,
   Mail,
   Sparkles,
-  Film,
   FileText,
 } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { useInscribe } from '@/components/inscribe-context';
 import { IaDemosCarousel } from '@/components/ia-demos-carousel';
-import {
-  PromptGeneratorButton,
-  IaNanoBananaAndAppHighlight,
-} from '@/components/prompt-generator-cta';
+import { IaNanoBananaAndAppHighlight } from '@/components/prompt-generator-cta';
 import {
   IA_CURRICULUM_MODULES,
   IA_COURSE_REQUIREMENTS,
@@ -34,7 +30,6 @@ import {
   IA_MODULE_2_DOWNLOAD_URL,
   IA_NO_PRO_EDITOR_NOTICE,
   IA_WHATSAPP_CHANNEL_URL,
-  MEMBERSHIP_PAYMENT_CONFIG,
 } from '@/lib/ia-curriculum';
 
 export default function IACoursePromoPage() {
@@ -70,7 +65,7 @@ export default function IACoursePromoPage() {
                   Únete al Canal de WhatsApp del Curso
                 </h2>
                 <p className="text-xs sm:text-sm text-gray-200 max-w-xl leading-relaxed">
-                  <strong>Es indispensable unirte al Canal de WhatsApp</strong> para recibir las actualizaciones de Antigravity, Google Flow, Kling y la publicación de cada nuevo módulo.
+                  <strong>Es indispensable unirte al Canal de WhatsApp</strong> para recibir las actualizaciones de Google Antigravity, Flow, Kling y la publicación de cada nuevo módulo.
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 w-full lg:w-auto shrink-0">
@@ -106,29 +101,6 @@ export default function IACoursePromoPage() {
                     Módulo 02
                   </a>
                 </Button>
-              </div>
-            </div>
-          </div>
-
-          {/* GENERADOR DE PROMPTS */}
-          <div className="rounded-3xl border border-sky-400/40 bg-sky-500/10 p-5 sm:p-7 shadow-xl">
-            <div className="flex flex-col lg:flex-row items-center justify-between gap-5">
-              <div className="space-y-1.5 text-center lg:text-left">
-                <Badge className="bg-sky-500 text-black font-black uppercase tracking-widest text-[10px] px-3 py-1">
-                  HERRAMIENTA INCLUIDA GRATIS
-                </Badge>
-                <h2 className="text-lg sm:text-xl font-black uppercase tracking-tight text-white">
-                  Generador de Prompts Completo FredegaPro
-                </h2>
-                <p className="text-xs sm:text-sm text-gray-200 max-w-2xl leading-relaxed">
-                  Estructura cámaras, movimientos, planos, diálogos, acciones, lugares e iluminación para Google Flow, Kling y Nano Banana 3.
-                </p>
-              </div>
-              <div className="w-full lg:w-auto shrink-0">
-                <PromptGeneratorButton
-                  label="Abrir Generador de Prompts"
-                  className="w-full lg:w-auto text-[11px] px-5"
-                />
               </div>
             </div>
           </div>
@@ -224,10 +196,10 @@ export default function IACoursePromoPage() {
     );
   }
 
-  // VISTA PÚBLICA MINIMALISTA DEL CURSO DE IA
+  // VISTA PÚBLICA MINIMALISTA DEL CURSO DE IA (SIN PRECIO UPFRONT, SIN GENERADOR DE PROMPTS)
   return (
     <div className="min-h-screen bg-[#020617] text-white flex flex-col selection:bg-primary/30 overflow-x-hidden">
-      {/* HERO LIMPIO */}
+      {/* HERO CON VIDEO DE FONDO */}
       <section className="relative w-full py-16 md:py-24 overflow-hidden flex items-center justify-center border-b border-white/5">
         <video
           src="/01/catalogo/PANORAMICO2.mp4"
@@ -235,14 +207,14 @@ export default function IACoursePromoPage() {
           muted
           loop
           playsInline
-          className="absolute inset-0 w-full h-full object-cover opacity-25 scale-105 pointer-events-none"
+          className="absolute inset-0 w-full h-full object-cover opacity-30 scale-105 pointer-events-none"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-[#020617]/60 to-[#020617]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-[#020617]/65 to-[#020617]" />
 
         <div className="container max-w-4xl relative z-10 px-4 text-center space-y-6">
           <div className="flex flex-wrap items-center justify-center gap-2">
             <Badge className="bg-emerald-500 text-black font-black px-3.5 py-1 tracking-widest uppercase text-[10px] md:text-xs">
-              PAGO ÚNICO DE POR VIDA
+              GOOGLE ANTIGRAVITY · TODO AUTOMATIZADO
             </Badge>
             <Badge
               variant="outline"
@@ -250,7 +222,7 @@ export default function IACoursePromoPage() {
             >
               <Laptop className="mr-1.5 h-3.5 w-3.5" />
               <Smartphone className="mr-1.5 h-3.5 w-3.5" />
-              Computador y Móvil
+              PC Baja Capacidad y Móvil
             </Badge>
           </div>
 
@@ -258,12 +230,15 @@ export default function IACoursePromoPage() {
             CURSO DE <span className="text-primary">IA EN ANTIGRAVITY</span>
           </h1>
 
-          <p className="text-base md:text-lg text-gray-300 max-w-2xl mx-auto font-normal leading-relaxed">
-            Aprende a editar video, crear reels virales, motion graphics, presentaciones y un plan completo de marketing y publicidad usando{' '}
-            <strong className="text-white">Google Flow, Kling</strong> y modelos de IA de última generación.
+          <p className="text-sm sm:text-base md:text-lg text-gray-200 max-w-2xl mx-auto font-normal leading-relaxed">
+            Todo lo que puedes lograr con Google Antigravity:{' '}
+            <strong className="text-white">
+              marketing, publicidad, edición, motion graphics, efectos visuales, viralización de contenido, análisis de redes sociales, diseño web y gestión de datos
+            </strong>{' '}
+            todo automatizado, sin prompts y sin pensar mucho, aunque no tengas experiencia.
           </p>
 
-          <p className="text-xs sm:text-sm text-emerald-300 font-semibold">
+          <p className="text-xs sm:text-sm text-emerald-300 font-semibold max-w-xl mx-auto">
             {IA_NO_PRO_EDITOR_NOTICE}
           </p>
 
@@ -271,36 +246,34 @@ export default function IACoursePromoPage() {
             <Button
               onClick={handleInscribe}
               size="lg"
-              className="h-13 py-3.5 w-full sm:w-auto px-8 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest text-xs shadow-2xl"
+              className="h-auto min-h-12 py-3.5 w-full sm:w-auto px-8 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest text-xs shadow-2xl whitespace-normal text-center leading-snug"
             >
-              Inscribirse Ahora ({MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars})
-              <ArrowRight className="ml-2 h-4 w-4" />
+              <span>Ver Información de Acceso</span>
+              <ArrowRight className="ml-2 h-4 w-4 shrink-0" />
             </Button>
             <Button
               asChild
               variant="outline"
               size="lg"
-              className="h-13 py-3.5 w-full sm:w-auto px-7 rounded-2xl border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold uppercase tracking-widest text-xs"
+              className="h-auto min-h-12 py-3.5 w-full sm:w-auto px-7 rounded-2xl border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold uppercase tracking-widest text-xs whitespace-normal text-center leading-snug"
             >
               <Link href="#temario">
-                <BookOpen className="mr-2 h-4 w-4" />
-                Ver Temario Completo
+                <BookOpen className="mr-2 h-4 w-4 shrink-0" />
+                <span>Ver Temario Completo</span>
               </Link>
             </Button>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-1 text-xs text-gray-400">
+          <div className="flex items-center justify-center pt-1 text-xs text-gray-300">
             <a
               href={IA_INSTRUCTIONS_PDF_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 hover:text-emerald-300 transition-colors"
             >
-              <FileText className="h-3.5 w-3.5 text-emerald-400" />
-              Descargar guía de instrucciones PDF
+              <FileText className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+              <span>Descargar guía de instrucciones en PDF</span>
             </a>
-            <span>·</span>
-            <span>{MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop} en Colombia</span>
           </div>
         </div>
       </section>
@@ -313,7 +286,7 @@ export default function IACoursePromoPage() {
         />
       </section>
 
-      {/* DETALLES, HERRAMIENTA Y TEMARIO */}
+      {/* CAPACIDADES DE ANTIGRAVITY + REQUISITOS + TEMARIO */}
       <section className="container max-w-6xl mx-auto pb-16 px-4 md:px-6 space-y-16">
         <IaNanoBananaAndAppHighlight />
 
@@ -321,10 +294,10 @@ export default function IACoursePromoPage() {
         <div className="space-y-6">
           <div className="text-center space-y-2">
             <p className="text-xs font-black uppercase tracking-[0.22em] text-primary">
-              ¿Qué necesitas?
+              ¿Qué necesitas para el curso?
             </p>
             <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-white">
-              Requisitos y herramientas del curso
+              Requisitos simples, sin equipo costoso
             </h2>
           </div>
 
@@ -336,7 +309,7 @@ export default function IACoursePromoPage() {
                   : req.id === 'google'
                   ? Mail
                   : req.id === 'software'
-                  ? Film
+                  ? Smartphone
                   : Sparkles;
               return (
                 <div
@@ -363,13 +336,13 @@ export default function IACoursePromoPage() {
         <div id="temario" className="scroll-mt-24 space-y-8">
           <div className="text-center space-y-2">
             <Badge className="bg-primary/20 text-primary border border-primary/30 font-black uppercase tracking-widest text-[10px] px-3.5 py-1">
-              TEMARIO OFICIAL · 12 MÓDULOS + BONUS EXTRA
+              TEMARIO · 12 MÓDULOS + BONUS EXTRA
             </Badge>
             <h2 className="text-2xl md:text-4xl font-black uppercase tracking-tighter">
               Módulos y <span className="text-primary">Lecciones</span>
             </h2>
             <p className="text-gray-400 text-sm md:text-base max-w-2xl mx-auto">
-              Con tu pago único de por vida desbloqueas las clases disponibles hoy y todas las actualizaciones futuras en Antigravity, Google Flow y Kling.
+              Al registrarte y adquirir el acceso único, habilitas automáticamente la descarga de los módulos publicados y de cada actualización continua en Antigravity.
             </p>
           </div>
 
@@ -391,11 +364,11 @@ export default function IACoursePromoPage() {
                     </Badge>
                     {module.isAvailableNow ? (
                       <Badge className="bg-emerald-500 text-black border-none font-black text-[10px] uppercase">
-                        Disponible ahora
+                        Disponible para descargar hoy
                       </Badge>
                     ) : (
                       <Badge variant="outline" className="border-white/15 text-gray-300 text-[10px]">
-                        Incluido de por vida
+                        Actualización continua incluida
                       </Badge>
                     )}
                   </div>
@@ -422,35 +395,35 @@ export default function IACoursePromoPage() {
           </div>
         </div>
 
-        {/* CTA FINAL LIMPIO */}
+        {/* CTA FINAL LIMPIO (SIN PRECIO UPFRONT) */}
         <Card className="bg-gradient-to-br from-primary/15 to-[#070d1d] border border-primary/35 p-7 md:p-12 rounded-3xl text-center space-y-5">
           <Badge className="bg-emerald-500 text-black font-black uppercase tracking-widest text-[10px]">
-            ACCESO DE POR VIDA · UN SOLO PAGO
+            ACCESO ÚNICO AL CURSO · DE POR VIDA
           </Badge>
           <h2 className="text-2xl md:text-4xl font-black uppercase text-white tracking-tighter max-w-2xl mx-auto">
-            Empieza hoy con tu acceso vitalicio al Curso de IA
+            Da el salto a la automatización con Google Antigravity
           </h2>
           <p className="text-sm md:text-base text-gray-300 max-w-xl mx-auto">
-            {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars} ({MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}). Sin pagos mensuales ni sorpresas.
+            Te registras, compras el acceso único y se habilitan automáticamente los botones para descargar los módulos.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-3 pt-1">
             <Button
               onClick={handleInscribe}
               size="lg"
-              className="h-12 px-8 rounded-xl bg-primary text-white hover:bg-primary/90 font-black uppercase tracking-widest text-xs"
+              className="h-auto min-h-12 py-3 px-8 rounded-xl bg-primary text-white hover:bg-primary/90 font-black uppercase tracking-widest text-xs whitespace-normal text-center"
             >
-              <Crown className="mr-2 h-4 w-4" />
-              Inscribirse Ahora
+              <Crown className="mr-2 h-4 w-4 shrink-0" />
+              <span>Ver Información de Acceso</span>
             </Button>
             <Button
               asChild
               size="lg"
               variant="outline"
-              className="h-12 px-6 rounded-xl border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold uppercase tracking-widest text-xs"
+              className="h-auto min-h-12 py-3 px-6 rounded-xl border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold uppercase tracking-widest text-xs whitespace-normal text-center"
             >
               <a href={IA_INSTRUCTIONS_PDF_URL} target="_blank" rel="noopener noreferrer">
-                <FileText className="mr-2 h-4 w-4 text-emerald-400" />
-                Instrucciones PDF
+                <FileText className="mr-2 h-4 w-4 text-emerald-400 shrink-0" />
+                <span>Instrucciones PDF</span>
               </a>
             </Button>
           </div>

@@ -14,7 +14,7 @@ import {
   Layers,
   Laptop,
   PlayCircle,
-  Presentation,
+  Smartphone,
   Sparkles,
   Unlock,
 } from 'lucide-react';
@@ -26,7 +26,6 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Spinner } from '@/components/ui/spinner';
-import { MEMBERSHIP_PAYMENT_CONFIG } from '@/lib/ia-curriculum';
 
 const accessSteps = [
   {
@@ -37,52 +36,52 @@ const accessSteps = [
   {
     step: '02',
     title: 'Compras el acceso único',
-    description: 'Pagas una sola vez ($18 USD / $50.000 COP). Sin mensualidades.',
+    description: 'Revisas la información de acceso y activas el curso una sola vez, sin mensualidades.',
   },
   {
     step: '03',
     title: 'Se habilitan los módulos',
-    description: 'Automáticamente descargas todas las clases, herramientas y actualizaciones.',
+    description: 'Automáticamente descargas todas las clases y actualizaciones del curso.',
   },
 ];
 
 const visualHighlights = [
   {
     image: '/01/ia/antigravity-reels.jpg',
-    tag: 'Reels Virales & Video',
-    title: 'Edición ágil en PC y móvil con Google Flow y Kling',
+    tag: 'Viralización & Video',
+    title: 'Edición, motion graphics, VFX y contenido viral en redes sociales',
   },
   {
     image: '/01/ia/antigravity-marketing.jpg',
-    tag: 'Marketing & Motion Graphics',
-    title: 'Presentaciones, anuncios y campañas automatizadas en Antigravity',
+    tag: 'Automatización Total',
+    title: 'Marketing, publicidad, análisis de redes, diseño web y datos sin prompts',
   },
 ];
 
-const pillars = [
-  {
-    icon: Film,
-    title: 'Reels Virales y Edición IA',
-    description:
-      'Produce videos y reels de alto impacto con Google Flow, Kling, montajes, transiciones y subtítulos dinámicos.',
-  },
-  {
-    icon: Presentation,
-    title: 'Motion Graphics y Presentaciones',
-    description:
-      'Crea gráficos animados, infografías, storyboards y presentaciones visuales profesionales.',
-  },
+const capabilities = [
   {
     icon: BarChart3,
-    title: 'Plan de Marketing y Publicidad',
+    title: 'Marketing, Publicidad y Viralización',
     description:
-      'Diseña campañas completas, anuncios de producto, guiones y estrategia comercial lista para vender.',
+      'Campañas de publicidad, contenido diseñado para viralizarse y análisis inteligente de tus redes sociales.',
   },
   {
-    icon: Laptop,
-    title: 'Instalación y Flujo en Antigravity',
+    icon: Film,
+    title: 'Edición, Motion Graphics y VFX',
     description:
-      'Desde cero: instala Google Antigravity y todas las herramientas para trabajar rápido en computador o móvil.',
+      'Edición de video, gráficos animados, presentaciones y efectos visuales profesionales con Google Flow y Kling.',
+  },
+  {
+    icon: Database,
+    title: 'Diseño Web y Gestión de Datos',
+    description:
+      'Sitios web modernos, bases de datos y automatizaciones empresariales listas desde Google Antigravity.',
+  },
+  {
+    icon: Bot,
+    title: 'Todo Automatizado y Sin Prompts',
+    description:
+      'Sin pensar mucho, sin prompts complicados y sin experiencia previa: todo paso a paso.',
   },
 ];
 
@@ -112,7 +111,7 @@ const freeResources = [
 
 function HomePageContent() {
   const { isCheckingLocation } = useRegional();
-  const { handleInscribe, isMember } = useInscribe();
+  const { isMember } = useInscribe();
 
   useEffect(() => {
     if (!isCheckingLocation) {
@@ -134,7 +133,7 @@ function HomePageContent() {
 
   return (
     <div className="flex flex-col bg-[#020617] text-white">
-      {/* 1. HERO CON IMAGEN NANO BANANA */}
+      {/* 1. HERO CON VIDEO DE FONDO E IMAGEN NANO BANANA */}
       <Hero />
 
       {/* 2. CÓMO FUNCIONA + GALERÍA VISUAL ANTIGRAVITY */}
@@ -197,101 +196,134 @@ function HomePageContent() {
       >
         <IaDemosCarousel
           heading="Demos de lo que lograrás"
-          subheading="Toca cualquier demo para verlo en pantalla completa. Próximamente sumaremos nuevos demos de Antigravity en acción."
+          subheading="Toca cualquier demo para reproducirlo en pantalla completa."
         />
       </section>
 
-      {/* 4. QUÉ APRENDERÁS EN EL CURSO */}
+      {/* 4. TODO LO QUE PUEDES HACER CON ANTIGRAVITY + REQUISITOS */}
       <section className="border-y border-white/5 bg-white/[0.02] py-14 md:py-20">
         <div className="container max-w-6xl mx-auto px-4 md:px-6 space-y-10">
-          <div className="max-w-2xl space-y-2">
+          <div className="max-w-3xl space-y-2">
             <p className="text-xs font-black uppercase tracking-[0.22em] text-primary">
-              Programa Práctico
+              Todo Automatizado · Así no tengas experiencia
             </p>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tighter">
-              Todo en un solo flujo desde Antigravity
+              Qué lograrás con Google Antigravity
             </h2>
-            <p className="text-sm text-gray-400 leading-relaxed">
-              Pensado para creadores y emprendedores de Colombia, Latinoamérica y España.
+            <p className="text-sm text-gray-300 leading-relaxed">
+              Sin prompts complicados y sin pensar mucho: marketing, publicidad, edición, motion graphics, efectos visuales, viralización, análisis de redes sociales, diseño web y gestión de datos.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {pillars.map((pillar) => (
+            {capabilities.map((item) => (
               <Card
-                key={pillar.title}
+                key={item.title}
                 className="rounded-2xl border border-white/10 bg-[#070d1d] p-6 space-y-3 hover:border-primary/40 transition-colors"
               >
                 <div className="h-10 w-10 rounded-xl bg-primary/15 border border-primary/25 flex items-center justify-center text-primary">
-                  <pillar.icon className="h-5 w-5" />
+                  <item.icon className="h-5 w-5" />
                 </div>
                 <h3 className="text-base font-black uppercase tracking-tight text-white">
-                  {pillar.title}
+                  {item.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">
-                  {pillar.description}
+                  {item.description}
                 </p>
               </Card>
             ))}
           </div>
+
+          {/* ¿QUÉ SE NECESITA PARA EL CURSO? */}
+          <div className="rounded-3xl border border-white/10 bg-[#070d1d] p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div className="md:col-span-5 space-y-1.5">
+              <p className="text-[11px] font-black uppercase tracking-widest text-emerald-400">
+                ¿Qué necesitas para el curso?
+              </p>
+              <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">
+                Cero experiencia previa y equipo básico
+              </h3>
+            </div>
+            <div className="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <Laptop className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                <div className="space-y-0.5">
+                  <p className="text-xs sm:text-sm font-bold text-white">
+                    Ordenador o laptop
+                  </p>
+                  <p className="text-xs text-gray-400">
+                    No importa que sea de baja capacidad.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <Smartphone className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                <div className="space-y-0.5">
+                  <p className="text-xs sm:text-sm font-bold text-white">
+                    Teléfono o tablet
+                  </p>
+                  <p className="text-xs text-gray-400">
+                    Para grabar, revisar o gestionar desde cualquier lugar.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 5. ACCESO ÚNICO AL CURSO DE IA */}
+      {/* 5. INFORMACIÓN DEL ACCESO AL CURSO (EL PRECIO SE MUESTRA EN LA PÁGINA DE ACCESO) */}
       <section className="container max-w-4xl mx-auto px-4 md:px-6 py-14 md:py-20">
         <Card className="rounded-3xl border border-primary/40 bg-gradient-to-br from-primary/12 via-[#071126] to-[#040915] p-6 sm:p-10 text-center space-y-5 shadow-2xl">
           <div className="flex justify-center">
             <Badge className="bg-emerald-500 text-black font-black uppercase tracking-widest text-[10px] px-3.5 py-1">
               <Unlock className="mr-1.5 h-3.5 w-3.5" />
-              Acceso Único al Curso · Sin Mensualidades
+              Acceso Único al Curso · De por Vida
             </Badge>
           </div>
 
           <div className="space-y-2.5 max-w-2xl mx-auto">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tighter text-white">
-              Compra el acceso una sola vez y descarga todos los módulos
+              Regístrate, adquiere tu acceso y descarga los módulos
             </h2>
             <p className="text-sm text-gray-300 leading-relaxed">
-              Al registrarte y completar tu pago único, se habilitan automáticamente los botones de descarga del curso, actualizaciones en Antigravity, Google Flow, Kling y el Generador de Prompts.
-            </p>
-          </div>
-
-          <div className="py-1">
-            <p className="text-3xl sm:text-4xl font-black text-white">
-              {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars}
-            </p>
-            <p className="text-sm font-bold text-emerald-400 mt-1">
-              {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}
+              Con un solo pago único de por vida habilitas automáticamente las descargas del curso completo y todas sus actualizaciones futuras.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-gray-300">
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-emerald-400" /> Pago único vitalicio
+              <CheckCircle2 className="h-4 w-4 text-emerald-400" /> Sin mensualidades
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-emerald-400" /> Hotmart, Nequi, Daviplata, Western Union
+              <CheckCircle2 className="h-4 w-4 text-emerald-400" /> Pagos para Colombia, LATAM y España
             </span>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <Button
-              onClick={handleInscribe}
+              asChild
               size="lg"
-              className="h-12 px-8 rounded-xl bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest text-xs w-full sm:w-auto"
+              className="h-auto min-h-12 py-3 px-8 rounded-xl bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest text-xs w-full sm:w-auto whitespace-normal text-center"
             >
-              {isMember ? 'Descargar Módulos' : 'Comprar Acceso al Curso'}
-              <ArrowRight className="ml-2 h-4 w-4" />
+              <Link href={isMember ? '/ia' : '/membresia'}>
+                {isMember ? 'Descargar Módulos' : 'Ver Información de Acceso'}
+                <ArrowRight className="ml-2 h-4 w-4 shrink-0" />
+              </Link>
             </Button>
             <Button
               asChild
               size="lg"
               variant="outline"
-              className="h-12 px-7 rounded-xl border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold uppercase tracking-widest text-xs w-full sm:w-auto"
+              className="h-auto min-h-12 py-3 px-7 rounded-xl border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold uppercase tracking-widest text-xs w-full sm:w-auto whitespace-normal text-center"
             >
-              <Link href="/ia#temario">Ver Temario</Link>
+              <Link href="/ia#temario">Ver Temario Completo</Link>
             </Button>
           </div>
+
+          <p className="text-[11px] text-gray-400 pt-2">
+            Desde 2018 formando creadores en Colombia, Latinoamérica y España · Asesoría audiovisual e IA a referentes como Luis López DJ (World Dance Music).
+          </p>
         </Card>
       </section>
 

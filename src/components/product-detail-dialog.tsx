@@ -202,16 +202,16 @@ export function ProductDetailDialog({
                   Crea esto y mucho más con Google Antigravity, Flow y Kling
                 </h3>
                 <p className="text-xs text-gray-300 leading-relaxed">
-                  Edición de video, reels virales, motion graphics, presentaciones y un plan completo de marketing y publicidad.
+                  Marketing, publicidad, edición, motion graphics, efectos visuales, viralización, redes sociales, diseño web y datos. Todo automatizado, sin prompts y sin experiencia previa.
                 </p>
               </div>
 
               <div className="rounded-xl border border-white/10 bg-black/40 p-3 space-y-1 text-xs">
                 <p className="font-bold text-emerald-400">
-                  Acceso Único de por Vida · {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars}
+                  Acceso Único de por Vida · Sin mensualidades
                 </p>
                 <p className="text-[11px] text-gray-400">
-                  ({MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}) · Sin mensualidades
+                  Solo necesitas un ordenador o laptop (incluso de baja capacidad) y un teléfono o tablet.
                 </p>
               </div>
 
@@ -236,7 +236,7 @@ export function ProductDetailDialog({
                   className="w-full h-10 rounded-xl border-white/15 bg-white/5 hover:bg-white/10 text-white font-bold uppercase tracking-wider text-[11px]"
                 >
                   <Crown className="mr-1.5 h-3.5 w-3.5 text-primary" />
-                  {isMember ? 'Descargar Módulos' : 'Comprar Acceso al Curso'}
+                  {isMember ? 'Descargar Módulos' : 'Información de Acceso'}
                 </Button>
               </div>
             </div>
@@ -274,9 +274,9 @@ export function ProductDetailDialog({
                   <p className="text-gray-300">Creas tu cuenta en FredegaPro con tu correo.</p>
                 </div>
                 <div className="rounded-xl border border-white/10 bg-black/40 p-3.5 space-y-1">
-                  <p className="font-black text-primary uppercase">2. Compras el acceso</p>
+                  <p className="font-black text-primary uppercase">2. Activas tu acceso</p>
                   <p className="text-gray-300">
-                    Un solo pago único de {MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.dollars} ({MEMBERSHIP_PAYMENT_CONFIG.prices.lifetime.cop}).
+                    Un solo pago único de por vida sin mensualidades. Consulta la información de acceso.
                   </p>
                 </div>
                 <div className="rounded-xl border border-white/10 bg-black/40 p-3.5 space-y-1">
