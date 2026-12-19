@@ -175,7 +175,7 @@ export function IaToolsRequirementsSection({ className }: { className?: string }
           <div className="rounded-2xl border border-sky-400/35 bg-sky-500/[0.07] p-4 sm:p-5 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-black uppercase tracking-wider text-sky-300">
-                Google AI Pro (Opcional · 5 TB Drive)
+                Google AI Pro (Antigravity Pro · 5 TB Drive)
               </span>
               <Badge className="bg-sky-500/20 text-sky-200 border border-sky-400/40 text-[10px]">
                 {selectedCountry.country}
@@ -190,10 +190,11 @@ export function IaToolsRequirementsSection({ className }: { className?: string }
               </p>
             )}
             <p className="text-xs text-gray-300 leading-relaxed">
-              Precio regular en {selectedCountry.country}: {selectedCountry.googleAiProRegular}. Incluye{' '}
-              <strong className="text-white">5 TB de almacenamiento en Drive</strong>, más créditos,{' '}
-              <strong className="text-white">acceso ilimitado a Nano Banana</strong>, muchos créditos en{' '}
-              <strong className="text-white">Google Flow</strong> y todos los beneficios de Google AI Pro.
+              Precio regular en {selectedCountry.country}: {selectedCountry.googleAiProRegular}. Incluye también el{' '}
+              <strong className="text-white">plan Pro de Google Antigravity</strong>, más créditos en{' '}
+              <strong className="text-white">Google Flow</strong>,{' '}
+              <strong className="text-white">acceso ilimitado a Nano Banana</strong> y{' '}
+              <strong className="text-white">5 TB de almacenamiento en Google Drive</strong>.
             </p>
           </div>
 

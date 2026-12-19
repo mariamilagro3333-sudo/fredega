@@ -230,7 +230,7 @@ export default function IACoursePromoPage() {
           <p className="text-sm sm:text-base md:text-lg text-gray-200 max-w-2xl mx-auto font-normal leading-relaxed">
             Todo lo que puedes lograr con Google Antigravity:{' '}
             <strong className="text-white">
-              marketing, publicidad, edición, motion graphics, efectos visuales, viralización de contenido, análisis de redes sociales, diseño web y gestión de datos
+              creación de videos, marketing, publicidad, edición, motion graphics, efectos visuales, viralización de contenido, análisis de redes sociales y gestión de datos
             </strong>{' '}
             todo automatizado, sin prompts y sin pensar mucho, aunque no tengas experiencia.
           </p>
@@ -272,7 +272,7 @@ export default function IACoursePromoPage() {
       </section>
 
       {/* DEMOS REALES */}
-      <section className="container max-w-6xl mx-auto py-14 md:py-20 px-4 md:px-6">
+      <section id="demos" className="container max-w-6xl mx-auto py-14 md:py-20 px-4 md:px-6 scroll-mt-20">
         <IaDemosCarousel
           heading="Demos reales de lo que lograrás"
           subheading="Haz clic en cualquier tarjeta para reproducir el demo en grande."

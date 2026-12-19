@@ -91,7 +91,7 @@ export function IaCourseSpotlight({
             </span>
           </div>
           <h4 className="text-sm sm:text-base md:text-lg font-black uppercase tracking-tight text-white leading-snug">
-            Marketing, publicidad, edición, VFX, diseño web y datos con IA automatizada
+            Videos, marketing, publicidad, edición, VFX y datos con IA automatizada
           </h4>
           <p className="text-xs text-gray-300">
             Necesitas cuenta de Google (Nano Banana ilimitado + muchos créditos en Google Flow), ordenador, móvil opcional y Antigravity gratuito; las demás herramientas se usan en modo gratuito. Todo por Antigravity sin saber de IA, edición ni prompts, y con <strong className="text-emerald-300">actualizaciones ilimitadas de por vida</strong>.

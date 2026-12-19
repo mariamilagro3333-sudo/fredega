@@ -127,7 +127,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/5 bg-black/50 py-5 px-4">
+      <div className="border-t border-white/5 bg-black/50 pt-5 pb-24 md:pb-16 px-4">
         <div className="container mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[11px] text-gray-500 text-center">
           <p>&copy; 2026 Fredega Producciones</p>
           <p>Colombia · Latinoamérica · España</p>

@@ -48,7 +48,7 @@ export function IaNanoBananaAndAppHighlight({ compact = false }: { compact?: boo
               <Bot className="h-5 w-5" />
             </div>
             <h3 className="text-sm sm:text-base font-black uppercase tracking-tight text-white">
-              Marketing, análisis de redes, diseño web y datos automatizados
+              Marketing, análisis de redes, presentaciones y datos automatizados
             </h3>
           </div>
           <p className="text-xs sm:text-sm text-gray-200 leading-relaxed">
@@ -59,7 +59,7 @@ export function IaNanoBananaAndAppHighlight({ compact = false }: { compact?: boo
             {[
               'Marketing y publicidad',
               'Análisis de redes sociales',
-              'Diseño web automatizado',
+              'Presentaciones con IA',
               'Gestión de datos con IA',
             ].map((item) => (
               <div

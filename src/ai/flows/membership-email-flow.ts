@@ -25,7 +25,7 @@ export async function sendMembershipEmail(input: MembershipEmailInput): Promise<
       <p>Ya puedes iniciar sesión en <b>fredegapro.com/ia</b> y descargar automáticamente todos los módulos publicados y las actualizaciones ilimitadas:</p>
       <ul>
         <li>Marketing y publicidad automatizada, edición, motion graphics, VFX y viralización sin prompts.</li>
-        <li>Análisis de redes sociales, diseño web y gestión de datos automatizada con Google Antigravity.</li>
+        <li>Análisis de redes sociales, presentaciones y gestión de datos automatizada con Google Antigravity.</li>
         <li>Descargas directas de los módulos disponibles hoy y <strong>actualizaciones ilimitadas de por vida</strong> (ya que la IA se actualiza constantemente).</li>
         <li>Acceso al Canal de WhatsApp de actualizaciones y soporte.</li>
       </ul>

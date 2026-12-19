@@ -22,7 +22,7 @@ export async function sendWelcomeEmail(
             <p>Soy Freddy De La Hoz y te doy la bienvenida a <strong>fredegapro.com</strong>. ¡Gracias por registrarte!</p>
             <p>Ya puedes descargar gratis nuestras plantillas, cursos y tutoriales clásicos. Y si quieres dar el siguiente paso, con un solo pago único habilitas el <strong>Curso de IA con Google Antigravity, Flow y Kling</strong>:</p>
             <ul style="padding-left: 20px;">
-              <li>Marketing, publicidad, edición, motion graphics, VFX, viralización, diseño web y gestión de datos automatizada, sin prompts y sin experiencia previa.</li>
+              <li>Creación de videos, marketing, publicidad, edición, motion graphics, VFX, viralización, presentaciones y gestión de datos automatizada, sin prompts y sin experiencia previa.</li>
               <li><strong>Actualizaciones ilimitadas de por vida</strong> con un solo pago, ya que la IA se actualiza constantemente.</li>
               <li>Descargas directas de los módulos y acceso al Canal de WhatsApp del curso.</li>
             </ul>

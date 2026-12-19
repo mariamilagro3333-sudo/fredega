@@ -136,8 +136,8 @@ export function EntryDetailDialog({ entry, isOpen, onOpenChange }: EntryDetailDi
             <div className="lg:col-span-5 rounded-2xl border border-primary/40 bg-gradient-to-b from-primary/15 via-[#071126] to-[#040915] p-5 space-y-4">
               <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-white/10">
                 <Image
-                  src="/01/ia/antigravity-reels.jpg"
-                  alt="Curso de IA con Google Antigravity"
+                  src="/01/ia/campobatalla.jpg"
+                  alt="Demo real del Curso de IA con Google Antigravity"
                   fill
                   sizes="(max-width: 1024px) 100vw, 350px"
                   className="object-cover"
@@ -153,7 +153,7 @@ export function EntryDetailDialog({ entry, isOpen, onOpenChange }: EntryDetailDi
                   Domina Google Antigravity, Flow y Kling
                 </h3>
                 <p className="text-xs text-gray-300 leading-relaxed">
-                  Marketing, publicidad, edición, motion graphics, efectos visuales, viralización, redes sociales, diseño web y datos. Todo automatizado, sin prompts y sin experiencia previa.
+                  Creación de videos, marketing, publicidad, edición, motion graphics, efectos visuales, viralización, redes sociales y gestión de datos. Todo automatizado, sin prompts y sin experiencia previa.
                 </p>
               </div>
 

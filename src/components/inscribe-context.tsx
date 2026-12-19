@@ -182,8 +182,8 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
         <DialogContent className="w-[calc(100vw-1rem)] max-w-lg max-h-[88dvh] overflow-y-auto bg-[#020617] border border-primary/40 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl">
           <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-white/10">
             <img
-              src="/01/ia/antigravity-studio.jpg"
-              alt="Curso de IA con Google Antigravity"
+              src="/01/ia/campobatalla.jpg"
+              alt="Demo real del Curso de IA con Google Antigravity"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-transparent to-transparent" />

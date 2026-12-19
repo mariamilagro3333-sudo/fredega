@@ -55,8 +55,8 @@ export const ANTIGRAVITY_CAPABILITIES = [
   },
   {
     id: 'web-datos',
-    title: 'Diseño Web y Gestión de Datos Automatizada',
-    detail: 'Sitios web modernos, bases de datos conectadas y flujos sin escribir código ni prompts complejos.',
+    title: 'Presentaciones y Gestión de Datos Automatizada',
+    detail: 'Presentaciones profesionales, bases de datos conectadas y flujos sin escribir código ni prompts complejos.',
   },
 ] as const;
 
@@ -202,7 +202,7 @@ export const IA_REQUIRED_TOOLS: IaToolRequirement[] = [
     name: 'Tu ordenador o laptop',
     requirementType: 'Necesario',
     summary:
-      'Funciona en cualquier computador o portátil, incluso de baja capacidad, ya que los procesos pesados corren en la nube.',
+      'Funciona en cualquier computador o portátil, incluso de baja capacidad, sin necesidad de un PC costoso ni tarjetas gráficas avanzadas.',
     highlights: ['No necesitas tarjeta gráfica ni PC costoso'],
   },
   {
@@ -232,11 +232,11 @@ export const IA_REQUIRED_TOOLS: IaToolRequirement[] = [
     name: 'Cuenta Google AI Pro',
     requirementType: 'Opcional',
     summary:
-      'Opcional para quienes quieran más créditos y capacidad. Incluye 5 TB de almacenamiento en Google Drive, acceso ilimitado a Nano Banana, muchos créditos en Google Flow y todos los beneficios de Google AI Pro.',
+      'Opcional para quienes quieran más créditos y capacidad. Incluye también el plan Pro de Google Antigravity, más créditos en Google Flow, acceso ilimitado a Nano Banana y 5 TB de almacenamiento en Google Drive.',
     highlights: [
+      'Incluye también el plan Pro de Google Antigravity',
       '1 mes con promo del primer mes (50% dto.): $39.500 COP en Colombia · ~$10 USD internacional',
-      '5 TB de espacio en Google Drive + todos los beneficios de Google AI Pro',
-      'Más créditos en Google Flow y acceso ilimitado a Nano Banana',
+      'Más créditos en Google Flow, acceso ilimitado a Nano Banana y 5 TB en Google Drive',
     ],
   },
   {

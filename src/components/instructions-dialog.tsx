@@ -69,33 +69,33 @@ export function InstructionsModalButton({
       )}
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="w-[calc(100vw-1rem)] max-w-xl max-h-[88dvh] overflow-y-auto bg-[#020617] border border-primary/40 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-2xl">
-          <DialogHeader className="space-y-2 text-left pr-6">
+        <DialogContent className="w-[calc(100vw-1.5rem)] max-w-xl max-h-[88dvh] overflow-y-auto overflow-x-hidden bg-[#020617] border border-primary/40 text-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-2xl">
+          <DialogHeader className="space-y-2 text-left pr-8 min-w-0">
             <Badge className="w-fit bg-emerald-500 text-black font-black uppercase text-[10px] tracking-widest px-3 py-0.5">
               Guía Paso a Paso · Sin PDF
             </Badge>
-            <DialogTitle className="text-lg sm:text-2xl font-black uppercase tracking-tight text-white leading-snug">
+            <DialogTitle className="text-lg sm:text-2xl font-black uppercase tracking-tight text-white leading-snug break-words">
               Instrucciones para Acceder al Curso de IA
             </DialogTitle>
-            <DialogDescription className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+            <DialogDescription className="text-xs sm:text-sm text-gray-300 leading-relaxed break-words">
               Sigue estos 4 pasos rápidos para activar tu acceso único de por vida con actualizaciones ilimitadas (ya que la IA se actualiza mucho) y habilitar tus descargas en FredegaPro.
             </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-3 py-1">
+          <div className="space-y-3 py-1 min-w-0">
             {IA_ACCESS_INSTRUCTIONS.map((item) => (
               <div
                 key={item.step}
-                className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4"
+                className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 sm:p-4 min-w-0"
               >
                 <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary/20 border border-primary/40 text-[11px] font-black text-primary">
                   {item.step}
                 </span>
-                <div className="space-y-1 min-w-0">
-                  <p className="text-xs sm:text-sm font-black text-white leading-snug">
+                <div className="space-y-1 min-w-0 flex-1">
+                  <p className="text-xs sm:text-sm font-black text-white leading-snug break-words">
                     {item.title}
                   </p>
-                  <p className="text-xs text-gray-300 leading-relaxed">
+                  <p className="text-xs text-gray-300 leading-relaxed break-words">
                     {item.detail}
                   </p>
                 </div>
@@ -103,45 +103,45 @@ export function InstructionsModalButton({
             ))}
           </div>
 
-          <div className="rounded-2xl border border-amber-500/35 bg-amber-500/10 p-3.5 text-xs text-amber-100 leading-relaxed">
+          <div className="rounded-2xl border border-amber-500/35 bg-amber-500/10 p-3.5 text-xs text-amber-100 leading-relaxed break-words">
             <strong>Importante en Hotmart:</strong> Si usas tarjeta o PayPal en Hotmart, escribe exactamente el{' '}
             <strong>mismo correo</strong> con el que te registras en FredegaPro para que la activación sea automática al instante.
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 min-w-0">
             <Button
               asChild
               onClick={() => setOpen(false)}
-              className="flex-1 h-11 rounded-xl bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-wider text-xs"
+              className="w-full h-auto min-h-11 py-2.5 px-3 rounded-xl bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-wider text-[11px] whitespace-normal text-center leading-snug"
             >
               <Link href="/signup">
-                <UserPlus className="mr-2 h-4 w-4 shrink-0" />
-                Crear Cuenta
+                <UserPlus className="mr-1.5 h-4 w-4 shrink-0" />
+                <span>Crear Cuenta</span>
               </Link>
             </Button>
             <Button
               asChild
               variant="outline"
               onClick={() => setOpen(false)}
-              className="flex-1 h-11 rounded-xl border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold uppercase tracking-wider text-xs"
+              className="w-full h-auto min-h-11 py-2.5 px-3 rounded-xl border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold uppercase tracking-wider text-[11px] whitespace-normal text-center leading-snug"
             >
               <Link href="/membresia">
-                <Crown className="mr-2 h-4 w-4 text-emerald-400 shrink-0" />
-                Información de Acceso
+                <Crown className="mr-1.5 h-4 w-4 text-emerald-400 shrink-0" />
+                <span>Información de Acceso</span>
               </Link>
             </Button>
             <Button
               asChild
               variant="outline"
-              className="h-11 rounded-xl border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200 font-bold uppercase tracking-wider text-xs"
+              className="w-full h-auto min-h-11 py-2.5 px-3 rounded-xl border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200 font-bold uppercase tracking-wider text-[11px] whitespace-normal text-center leading-snug"
             >
               <a
                 href={MEMBERSHIP_PAYMENT_CONFIG.contact.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <MessageCircle className="mr-2 h-4 w-4 shrink-0" />
-                WhatsApp
+                <MessageCircle className="mr-1.5 h-4 w-4 shrink-0" />
+                <span>WhatsApp</span>
               </a>
             </Button>
           </div>

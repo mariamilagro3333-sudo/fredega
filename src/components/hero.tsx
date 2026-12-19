@@ -32,13 +32,13 @@ export function Hero() {
             </p>
 
             <h1 className="text-4xl sm:text-5xl md:text-[3.2rem] font-black uppercase tracking-tighter text-white leading-[0.98] font-headline">
-              Crea video, marketing y web <span className="text-primary">sin prompts</span>
+              Crea videos, marketing y gestiona datos <span className="text-primary">sin prompts</span>
             </h1>
 
             <p className="text-sm sm:text-base md:text-lg text-gray-200 font-normal leading-relaxed max-w-xl mx-auto lg:mx-0">
               Domina Google Antigravity para{' '}
               <strong className="text-white">
-                marketing, publicidad, edición, motion graphics, efectos visuales, viralización y análisis de redes, diseño web y gestión de datos
+                creación de videos, marketing, publicidad, edición, motion graphics, efectos visuales, viralización, análisis de redes sociales y gestión de datos
               </strong>{' '}
               todo automatizado, sin pensar mucho y aunque no tengas experiencia.
             </p>
@@ -81,11 +81,11 @@ export function Hero() {
             </div>
 
             <p className="text-xs text-gray-300 font-medium leading-relaxed">
-              Necesitas cuenta de Google (acceso ilimitado a <strong className="text-white">Nano Banana</strong> y muchos créditos en <strong className="text-white">Google Flow</strong>), tu ordenador, móvil opcional y <strong className="text-emerald-300">Antigravity (gratuito)</strong>. Todas las instrucciones se hacen por Antigravity: no hay que saber de IA, edición ni generar prompts. Un solo pago incluye <strong className="text-emerald-300">actualizaciones ilimitadas de por vida</strong>.
+              Un solo pago único incluye <strong className="text-emerald-300">actualizaciones ilimitadas de por vida</strong>. Todo automatizado por Antigravity, sin saber de IA ni edición.
             </p>
           </div>
 
-          {/* Columna visual Nano Banana */}
+          {/* Columna visual con preview real de demo */}
           <div className="lg:col-span-6">
             <Link
               href="#demos"
@@ -93,8 +93,8 @@ export function Hero() {
             >
               <div className="relative aspect-video w-full overflow-hidden">
                 <Image
-                  src="/01/ia/antigravity-studio.jpg"
-                  alt="Estudio de producción automatizada con Google Antigravity"
+                  src="/01/ia/super.jpg"
+                  alt="Demo real de videos cinematográficos y automatización con Google Antigravity"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 600px"

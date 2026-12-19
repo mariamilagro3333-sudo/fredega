@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight, Play, Sparkles } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, ChevronLeft, ChevronRight, Play, Sparkles } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -34,7 +35,7 @@ export const IA_DEMO_VIDEOS: IaDemoVideo[] = [
     title: 'Hacer motion graphics informativo',
     description: 'Crea animaciones informativas dinámicas y profesionales con IA.',
     thumbnailUrl: '/01/ia/ramon.jpg',
-    videoUrl: '/ramon.mp4',
+    videoUrl: '/01/videos/info1/PRD-102453-KwoXixbI4o5sjoiI-original_1080p_1711150547.mp4',
   },
   {
     id: 'tomas-drone-timelapse-ia',
@@ -55,14 +56,14 @@ export const IA_DEMO_VIDEOS: IaDemoVideo[] = [
     title: 'Hacer montajes con videos',
     description: 'Realiza montajes visuales y composiciones impactantes con IA.',
     thumbnailUrl: '/01/ia/montaje.jpg',
-    videoUrl: '/todo.mp4',
+    videoUrl: '/01/catalogo/PANORAMICO2.mp4',
   },
   {
     id: 'publicidad-de-productos',
     title: 'Publicidad de productos',
     description: 'Crea anuncios y comerciales llamativos de productos con IA.',
     thumbnailUrl: '/01/ia/publicidad.jpg',
-    videoUrl: '/bbq.mp4',
+    videoUrl: '/01/videos/corpo1/PRD-104096-rvXyLSKZOABZ76Lk-original_1080p_1711311429.mp4',
   },
   {
     id: 'transiciones-con-ia',
@@ -76,7 +77,7 @@ export const IA_DEMO_VIDEOS: IaDemoVideo[] = [
     title: 'Personajes consistentes, extender videos y otras funciones',
     description: 'Mantén personajes coherentes, extiende tomas y domina herramientas clave.',
     thumbnailUrl: '/01/ia/personajes.jpg',
-    videoUrl: '/todo.mp4',
+    videoUrl: '/funciones.mp4',
   },
   {
     id: 'filtros-con-ia',
@@ -104,7 +105,7 @@ export const IA_DEMO_VIDEOS: IaDemoVideo[] = [
     title: 'Gráfico y presentación informativa',
     description: 'Crea gráficos animados y presentaciones informativas con IA.',
     thumbnailUrl: '/01/ia/informativo.jpg',
-    videoUrl: '/Tos.mp4',
+    videoUrl: '/01/videos/info1/PRD-1077297-3w19zXVUL93XSsz8-original_1080p_1711269863.mp4',
   },
 ];
 
@@ -113,6 +114,9 @@ interface IaDemosCarouselProps {
   variant?: 'default' | 'compact' | 'hero';
   heading?: string;
   subheading?: string;
+  limit?: number;
+  moreHref?: string;
+  moreLabel?: string;
 }
 
 export function IaDemosCarousel({
@@ -120,26 +124,33 @@ export function IaDemosCarousel({
   variant = 'default',
   heading = 'Demos: Lo que podrás hacer',
   subheading = 'Toca cualquier video para verlo en grande.',
+  limit,
+  moreHref,
+  moreLabel = 'Ver todos los demos del curso',
 }: IaDemosCarouselProps) {
   const [selectedDemo, setSelectedDemo] = useState<IaDemoVideo | null>(null);
 
   const isHero = variant === 'hero';
   const isCompact = variant === 'compact';
 
+  const visibleDemos = typeof limit === 'number' && limit > 0
+    ? IA_DEMO_VIDEOS.slice(0, limit)
+    : IA_DEMO_VIDEOS;
+
   const selectedIndex = selectedDemo
-    ? IA_DEMO_VIDEOS.findIndex((d) => d.id === selectedDemo.id)
+    ? visibleDemos.findIndex((d) => d.id === selectedDemo.id)
     : -1;
 
   const handlePrevDemo = () => {
     if (selectedIndex < 0) return;
-    const prevIdx = (selectedIndex - 1 + IA_DEMO_VIDEOS.length) % IA_DEMO_VIDEOS.length;
-    setSelectedDemo(IA_DEMO_VIDEOS[prevIdx]);
+    const prevIdx = (selectedIndex - 1 + visibleDemos.length) % visibleDemos.length;
+    setSelectedDemo(visibleDemos[prevIdx]);
   };
 
   const handleNextDemo = () => {
     if (selectedIndex < 0) return;
-    const nextIdx = (selectedIndex + 1) % IA_DEMO_VIDEOS.length;
-    setSelectedDemo(IA_DEMO_VIDEOS[nextIdx]);
+    const nextIdx = (selectedIndex + 1) % visibleDemos.length;
+    setSelectedDemo(visibleDemos[nextIdx]);
   };
 
   return (
@@ -148,29 +159,41 @@ export function IaDemosCarousel({
       onClick={(e) => e.stopPropagation()}
     >
       {/* Cabecera */}
-      <div className={cn('space-y-0.5', isHero ? 'text-center sm:text-left' : 'text-left')}>
-        {!isHero && (
-          <div className="inline-flex items-center gap-1.5 text-primary text-[10px] font-black uppercase tracking-widest">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Ejemplos Reales del Curso</span>
-          </div>
-        )}
-        <h3
-          className={cn(
-            'font-black uppercase tracking-tight text-white font-headline leading-tight',
-            isHero
-              ? 'text-xs sm:text-sm tracking-widest text-gray-200'
-              : isCompact
-              ? 'text-base sm:text-lg md:text-xl'
-              : 'text-lg sm:text-xl md:text-2xl'
+      <div className={cn('flex flex-col sm:flex-row sm:items-end justify-between gap-3', isHero ? 'text-center sm:text-left' : 'text-left')}>
+        <div className="space-y-0.5">
+          {!isHero && (
+            <div className="inline-flex items-center gap-1.5 text-primary text-[10px] font-black uppercase tracking-widest">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>Ejemplos Reales del Curso</span>
+            </div>
           )}
-        >
-          {isHero ? 'Demos de lo que aprenderás' : heading}
-        </h3>
-        {!isHero && subheading && (
-          <p className="text-xs md:text-sm text-gray-400 font-medium">
-            {subheading}
-          </p>
+          <h3
+            className={cn(
+              'font-black uppercase tracking-tight text-white font-headline leading-tight',
+              isHero
+                ? 'text-xs sm:text-sm tracking-widest text-gray-200'
+                : isCompact
+                ? 'text-base sm:text-lg md:text-xl'
+                : 'text-lg sm:text-xl md:text-2xl'
+            )}
+          >
+            {isHero ? 'Demos de lo que aprenderás' : heading}
+          </h3>
+          {!isHero && subheading && (
+            <p className="text-xs md:text-sm text-gray-400 font-medium">
+              {subheading}
+            </p>
+          )}
+        </div>
+
+        {moreHref && visibleDemos.length < IA_DEMO_VIDEOS.length && (
+          <Link
+            href={moreHref}
+            className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-primary hover:underline shrink-0"
+          >
+            <span>{moreLabel} ({IA_DEMO_VIDEOS.length})</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
         )}
       </div>
 
@@ -181,7 +204,7 @@ export function IaDemosCarousel({
           isHero ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2 lg:grid-cols-3'
         )}
       >
-        {IA_DEMO_VIDEOS.map((demo) => (
+        {visibleDemos.map((demo) => (
           <button
             key={demo.id}
             type="button"
@@ -239,6 +262,22 @@ export function IaDemosCarousel({
           </button>
         ))}
       </div>
+
+      {moreHref && visibleDemos.length < IA_DEMO_VIDEOS.length && (
+        <div className="flex justify-center pt-2">
+          <Button
+            asChild
+            variant="outline"
+            size="lg"
+            className="h-auto min-h-11 py-2.5 px-6 rounded-xl border-primary/40 bg-primary/10 hover:bg-primary/20 text-white font-black uppercase tracking-wider text-xs"
+          >
+            <Link href={moreHref}>
+              <span>{moreLabel} ({IA_DEMO_VIDEOS.length})</span>
+              <ArrowRight className="ml-2 h-4 w-4 shrink-0" />
+            </Link>
+          </Button>
+        </div>
+      )}
 
       {/* Reproductor Pop-Up Grande */}
       <Dialog open={!!selectedDemo} onOpenChange={(open) => !open && setSelectedDemo(null)}>

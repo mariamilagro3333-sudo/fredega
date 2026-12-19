@@ -2,7 +2,6 @@
 
 import { Suspense, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import {
   ArrowRight,
   BarChart3,
@@ -18,7 +17,6 @@ import {
 } from 'lucide-react';
 import { Hero } from '@/components/hero';
 import { IaDemosCarousel } from '@/components/ia-demos-carousel';
-import { IaToolsRequirementsSection } from '@/components/ia-tools-requirements';
 import { useRegional } from '@/components/regional-context';
 import { useInscribe } from '@/components/inscribe-context';
 import { Button } from '@/components/ui/button';
@@ -44,19 +42,6 @@ const accessSteps = [
   },
 ];
 
-const visualHighlights = [
-  {
-    image: '/01/ia/antigravity-reels.jpg',
-    tag: 'Viralización & Video',
-    title: 'Edición, motion graphics, VFX y contenido viral en redes sociales',
-  },
-  {
-    image: '/01/ia/antigravity-marketing.jpg',
-    tag: 'Automatización Total',
-    title: 'Marketing, publicidad, análisis de redes, diseño web y datos sin prompts',
-  },
-];
-
 const capabilities = [
   {
     icon: BarChart3,
@@ -68,13 +53,13 @@ const capabilities = [
     icon: Film,
     title: 'Edición, Motion Graphics y VFX',
     description:
-      'Edición de video, gráficos animados, presentaciones y efectos visuales profesionales con Google Flow y Kling.',
+      'Creación de videos, gráficos animados, presentaciones y efectos visuales profesionales con Google Flow y Kling.',
   },
   {
     icon: Database,
-    title: 'Diseño Web y Gestión de Datos',
+    title: 'Presentaciones y Gestión de Datos',
     description:
-      'Sitios web modernos, bases de datos y automatizaciones empresariales listas desde Google Antigravity.',
+      'Bases de datos, reportes, presentaciones y automatizaciones empresariales listas desde Google Antigravity.',
   },
   {
     icon: Bot,
@@ -132,11 +117,11 @@ function HomePageContent() {
 
   return (
     <div className="flex flex-col bg-[#020617] text-white">
-      {/* 1. HERO CON VIDEO DE FONDO E IMAGEN NANO BANANA */}
+      {/* 1. HERO CON VIDEO DE FONDO Y DEMO REAL */}
       <Hero />
 
-      {/* 2. CÓMO FUNCIONA + GALERÍA VISUAL ANTIGRAVITY */}
-      <section className="container max-w-6xl mx-auto px-4 md:px-6 py-12 md:py-16 space-y-10">
+      {/* 2. CÓMO FUNCIONA (FRANJA 01-03 LIMPIA) */}
+      <section className="container max-w-6xl mx-auto px-4 md:px-6 py-10 md:py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {accessSteps.map((item) => (
             <div
@@ -157,61 +142,44 @@ function HomePageContent() {
             </div>
           ))}
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {visualHighlights.map((item) => (
-            <Link
-              key={item.title}
-              href="/ia"
-              className="group relative rounded-3xl overflow-hidden border border-white/10 bg-[#070d1d] block"
-            >
-              <div className="relative aspect-[16/9] w-full overflow-hidden">
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 560px"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105 opacity-85 group-hover:opacity-100"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-[#020617]/35 to-transparent" />
-                <div className="absolute bottom-4 left-5 right-5 space-y-1">
-                  <Badge className="bg-primary/90 text-white text-[9px] font-black uppercase tracking-widest border-none">
-                    {item.tag}
-                  </Badge>
-                  <p className="text-sm sm:text-base font-black text-white leading-snug">
-                    {item.title}
-                  </p>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
       </section>
 
-      {/* 3. DEMOS REALES DEL CURSO */}
+      {/* 3. SELECCIÓN COMPACTA DE DEMOS REALES DEL CURSO */}
       <section
         id="demos"
-        className="container max-w-6xl mx-auto px-4 md:px-6 py-10 md:py-16 scroll-mt-20"
+        className="container max-w-6xl mx-auto px-4 md:px-6 py-8 md:py-12 scroll-mt-20"
       >
         <IaDemosCarousel
           heading="Demos de lo que lograrás"
           subheading="Toca cualquier demo para reproducirlo en pantalla completa."
+          limit={6}
+          moreHref="/ia#demos"
+          moreLabel="Ver todos los demos del curso"
         />
       </section>
 
-      {/* 4. TODO LO QUE PUEDES HACER CON ANTIGRAVITY + REQUISITOS */}
-      <section className="border-y border-white/5 bg-white/[0.02] py-14 md:py-20">
-        <div className="container max-w-6xl mx-auto px-4 md:px-6 space-y-10">
-          <div className="max-w-3xl space-y-2">
-            <p className="text-xs font-black uppercase tracking-[0.22em] text-primary">
-              Todo Automatizado · Así no tengas experiencia
-            </p>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tighter">
-              Qué lograrás con Google Antigravity
-            </h2>
-            <p className="text-sm text-gray-300 leading-relaxed">
-              Sin prompts complicados y sin pensar mucho: marketing, publicidad, edición, motion graphics, efectos visuales, viralización, análisis de redes sociales, diseño web y gestión de datos.
-            </p>
+      {/* 4. TODO LO QUE PUEDES HACER CON ANTIGRAVITY */}
+      <section className="border-y border-white/5 bg-white/[0.02] py-12 md:py-16">
+        <div className="container max-w-6xl mx-auto px-4 md:px-6 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="max-w-3xl space-y-2">
+              <p className="text-xs font-black uppercase tracking-[0.22em] text-primary">
+                Todo Automatizado · Así no tengas experiencia
+              </p>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tighter">
+                Qué lograrás con Google Antigravity
+              </h2>
+              <p className="text-sm text-gray-300 leading-relaxed">
+                Sin prompts complicados y sin pensar mucho: creación de videos, marketing, publicidad, edición, motion graphics, efectos visuales, viralización, análisis de redes sociales y gestión de datos.
+              </p>
+            </div>
+            <Link
+              href="/ia#herramientas"
+              className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-emerald-300 hover:underline shrink-0"
+            >
+              <span>Ver herramientas necesarias y opcionales</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -232,9 +200,6 @@ function HomePageContent() {
               </Card>
             ))}
           </div>
-
-          {/* ¿QUÉ HERRAMIENTAS NECESITAS PARA EL CURSO? */}
-          <IaToolsRequirementsSection />
         </div>
       </section>
 
