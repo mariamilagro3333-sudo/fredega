@@ -3,7 +3,7 @@
    Cambia aquí el nombre, la fecha, el lugar, WhatsApp y mensajes.
    ===================================================================== */
 const INVITATION_CONFIG = {
-  name: "Sharik De La Hoz",
+  name: "Sharik Andrea De la Hoz Escorcia",
   parents: "Johan De La Hoz & Malka Escorcia",
   dateShort: "Sábado · 16 de Enero · 2027",
   dateFull: "Sábado, 16 de enero del 2027",

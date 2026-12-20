@@ -499,6 +499,19 @@ body.locked {
   color: var(--gold-light);
 }
 
+.hero-name-script {
+  margin: 6px 0 14px;
+  font-family: var(--font-script);
+  font-size: clamp(2.05rem, 8.2vw, 2.55rem);
+  font-weight: 400;
+  line-height: 1.18;
+  background: linear-gradient(180deg, #fff6d1 0%, var(--gold) 58%, var(--gold-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.5));
+}
+
 .hero-date-preview {
   margin: 8px 0 18px;
   font-size: 0.82rem;
