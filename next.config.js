@@ -5,6 +5,13 @@ module.exports = (phase) => ({
   distDir: phase === PHASE_DEVELOPMENT_SERVER ? '.next-dev' : '.next',
   async redirects() {
     return [
+      // --- INVITACIÓN XV SHARIK DE LA HOZ ---
+      {
+        source: '/sharik-xv',
+        destination: '/sharik-xv/index.html',
+        permanent: false,
+      },
+
       // --- PRODUCTOS ESPECÍFICOS ---
       {
         source: '/product/mapaspremiere',

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Menú de Cupos (1 a 4) — XV Años Sharik De La Hoz | fredegapro.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="desktop-backdrop" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+  <canvas id="sparkles-canvas" aria-hidden="true"></canvas>
+
+  <main class="share-shell">
+    <section class="share-card has-ribbon">
+      <header class="share-header">
+        <div class="share-medallions">
+          <img src="assets/icon-sombrero-acordeon.jpg" alt="Sombrero Vueltiao y Acordeón" />
+          <img src="assets/icon-tocado-carnaval.jpg" alt="Tocado de Carnaval" />
+          <img src="assets/icon-congo-farol.jpg" alt="Congo y Farol" />
+          <img src="assets/icon-marimonda.jpg" alt="Marimonda" />
+        </div>
+        <h1 class="share-title">Menú Interactivo de Cupos</h1>
+        <p class="share-subtitle">XV Años de <strong>Sharik De La Hoz</strong> · Sábado 16 de enero del 2027</p>
+      </header>
+
+      <!-- Selector interactivo 1 a 4 cupos -->
+      <div class="cupos-selector-grid" role="group" aria-label="Seleccionar número de cupos">
+        <button type="button" class="cupo-choice" data-cupos="1">
+          <span class="cupo-num">1</span>
+          <span class="cupo-text">Cupo</span>
+        </button>
+        <button type="button" class="cupo-choice active" data-cupos="2">
+          <span class="cupo-num">2</span>
+          <span class="cupo-text">Cupos</span>
+        </button>
+        <button type="button" class="cupo-choice" data-cupos="3">
+          <span class="cupo-num">3</span>
+          <span class="cupo-text">Cupos</span>
+        </button>
+        <button type="button" class="cupo-choice" data-cupos="4">
+          <span class="cupo-num">4</span>
+          <span class="cupo-text">Cupos</span>
+        </button>
+      </div>
+
+      <!-- Controles opcionales de personalización -->
+      <div class="share-controls">
+        <label class="field">
+          <span>Nombre del invitado / familia (opcional)</span>
+          <input id="guest-name-input" type="text" maxlength="60" placeholder="Ej: Familia Rodríguez" />
+        </label>
+
+        <label class="field">
+          <span>URL base de la invitación</span>
+          <input id="base-url-input" type="url" />
+          <div class="base-url-row">
+            <button type="button" id="use-local-url" class="mini-btn">Usar vista local</button>
+            <button type="button" id="use-prod-url" class="mini-btn">Usar fredegapro.com</button>
+          </div>
+        </label>
+      </div>
+
+      <!-- Enlace generado y acciones -->
+      <div class="generated-box">
+        <p class="generated-label" id="active-cupo-label">Enlace listo para 2 Cupos</p>
+        <input id="generated-url-output" class="generated-url" type="text" readonly aria-label="Enlace generado" />
+        <div class="action-buttons-row">
+          <a id="btn-open-invite" href="index.html?cupos=2" class="mini-btn">Entrar a la invitación</a>
+          <button type="button" id="btn-copy-link" class="mini-btn">Copiar enlace</button>
+          <a id="btn-share-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="mini-btn accent">Compartir por WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- Acceso rápido a los 4 cupos -->
+      <h2 class="quick-list-title">Acceso rápido a todos los cupos</h2>
+      <div class="quick-list" id="quick-cupos-list"></div>
+
+      <div class="music-note-banner">
+        Música de fondo configurada: <strong>“A Fulana” — Joe Arroyo</strong><br />
+        Al compartir un enlace con <code>?cupos=1..4</code>, el invitado ve su pase fijo y este menú queda oculto.
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const EVENT_NAME = "Sharik De La Hoz";
+    const EVENT_DATE = "sábado, 16 de enero del 2027 a las 7:30 PM";
+    const EVENT_VENUE = "Patio Internacional (Calle 21 # 22-23, Barrio Centro, Soledad)";
+    const PROD_BASE_URL = "https://fredegapro.com/sharik-xv/";
+    const LOCAL_BASE_URL = `${window.location.origin}${window.location.pathname.replace(/\/[^/]*$/, "/")}`;
+
+    let selectedCupos = 2;
+
+    const baseUrlInput = document.getElementById("base-url-input");
+    const guestNameInput = document.getElementById("guest-name-input");
+    const generatedOutput = document.getElementById("generated-url-output");
+    const activeCupoLabel = document.getElementById("active-cupo-label");
+    const btnOpenInvite = document.getElementById("btn-open-invite");
+    const btnCopyLink = document.getElementById("btn-copy-link");
+    const btnShareWhatsApp = document.getElementById("btn-share-whatsapp");
+    const quickList = document.getElementById("quick-cupos-list");
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    function normalizeBase(url) {
+      let clean = (url || LOCAL_BASE_URL).trim();
+      if (!clean.endsWith("/")) clean += "/";
+      return clean;
+    }
+
+    function buildLink(cupos, guestName, useAbsolute = true) {
+      const qs = new URLSearchParams();
+      qs.set("cupos", String(cupos));
+      if (guestName) qs.set("invitado", guestName);
+      const path = `index.html?${qs.toString()}`;
+      return useAbsolute ? `${normalizeBase(baseUrlInput.value)}${path}` : path;
+    }
+
+    function buildWhatsAppShareUrl(cupos, guestName, link) {
+      const greeting = guestName ? `¡Hola ${guestName}!` : "¡Hola!";
+      const passWord = cupos === 1 ? "1 persona (1 cupo)" : `${cupos} personas (${cupos} cupos)`;
+      const text = `${greeting} 🎉 Te invitamos a los XV Años de ${EVENT_NAME} el ${EVENT_DATE} en ${EVENT_VENUE}.\n\nTu pase es válido para ${passWord}.\n\nAbre tu invitación aquí:\n${link}`;
+      return `https://wa.me/?text=${encodeURIComponent(text)}`;
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard
+          .writeText(text)
+          .then(() => showToast("¡Enlace copiado al portapapeles!"))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("¡Enlace copiado al portapapeles!");
+      } catch (_) {
+        showToast("Copia el enlace manualmente.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderUI() {
+      const guestName = guestNameInput.value.trim();
+      const absUrl = buildLink(selectedCupos, guestName, true);
+      const relUrl = buildLink(selectedCupos, guestName, false);
+      const cupoText = selectedCupos === 1 ? "1 Cupo" : `${selectedCupos} Cupos`;
+
+      document.querySelectorAll(".cupo-choice").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.cupos) === selectedCupos);
+      });
+
+      activeCupoLabel.textContent = guestName
+        ? `Enlace listo para ${cupoText} · ${guestName}`
+        : `Enlace listo para ${cupoText}`;
+      generatedOutput.value = absUrl;
+      btnOpenInvite.href = relUrl;
+      btnShareWhatsApp.href = buildWhatsAppShareUrl(selectedCupos, guestName, absUrl);
+
+      // Render lista rápida 1 a 4 cupos
+      quickList.innerHTML = [1, 2, 3, 4]
+        .map((n) => {
+          const itemAbs = buildLink(n, guestName, true);
+          const itemRel = buildLink(n, guestName, false);
+          const itemWa = buildWhatsAppShareUrl(n, guestName, itemAbs);
+          const title = n === 1 ? "Pase para 1 persona (1 Cupo)" : `Pase para ${n} personas (${n} Cupos)`;
+          return `
+            <div class="quick-row">
+              <div class="quick-row-info">
+                <strong>${title}</strong>
+                <span>${itemRel}</span>
+              </div>
+              <div class="drawer-actions">
+                <a href="${itemRel}" class="mini-btn">Abrir</a>
+                <button type="button" class="mini-btn" data-quick-copy="${itemAbs}">Copiar</button>
+                <a href="${itemWa}" target="_blank" rel="noopener noreferrer" class="mini-btn accent">WhatsApp</a>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      quickList.querySelectorAll("[data-quick-copy]").forEach((b) => {
+        b.addEventListener("click", () => copyText(b.dataset.quickCopy));
+      });
+    }
+
+    // Eventos
+    document.querySelectorAll(".cupo-choice").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedCupos = Number(btn.dataset.cupos);
+        renderUI();
+      });
+    });
+
+    guestNameInput.addEventListener("input", renderUI);
+    baseUrlInput.addEventListener("input", renderUI);
+    btnCopyLink.addEventListener("click", () => copyText(generatedOutput.value));
+
+    document.getElementById("use-local-url").addEventListener("click", () => {
+      baseUrlInput.value = LOCAL_BASE_URL;
+      renderUI();
+      showToast("URL cambiada a vista previa local");
+    });
+
+    document.getElementById("use-prod-url").addEventListener("click", () => {
+      baseUrlInput.value = PROD_BASE_URL;
+      renderUI();
+      showToast("URL cambiada a fredegapro.com");
+    });
+
+    // Inicializar
+    baseUrlInput.value = LOCAL_BASE_URL;
+    renderUI();
+
+    // Partículas discretas coloridas
+    (function initSparkles() {
+      const canvas = document.getElementById("sparkles-canvas");
+      const ctx = canvas.getContext("2d");
+      const colors = ["#f9c80e", "#e91e63", "#00b4d8", "#7cb518", "#ba68c8", "#ff7043", "#f6e2a1"];
+      let particles = [];
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      function make(randomY) {
+        return {
+          x: Math.random() * canvas.width,
+          y: randomY ? Math.random() * canvas.height : canvas.height + 10,
+          r: 1.4 + Math.random() * 1.8,
+          vy: 0.25 + Math.random() * 0.4,
+          alpha: 0.22 + Math.random() * 0.35,
+          phase: Math.random() * Math.PI * 2,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        };
+      }
+      function create() {
+        particles = Array.from({ length: 36 }, () => make(true));
+      }
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.phase += 0.012;
+          p.y -= p.vy;
+          p.x += Math.sin(p.phase) * 0.35;
+          if (p.y < -12) Object.assign(p, make(false));
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = p.alpha;
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 7;
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(draw);
+      }
+      resize();
+      create();
+      draw();
+      window.addEventListener("resize", () => { resize(); create(); });
+    })();
+  </script>
+</body>
+</html>
