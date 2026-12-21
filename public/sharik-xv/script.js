@@ -28,11 +28,11 @@ const INVITATION_CONFIG = {
   ]
 };
 
-/* Leer cupos e invitado desde la URL (?cupos=1..4&invitado=Nombre) */
+/* Leer cupos e invitado desde la URL (?cupos=1..10&invitado=Nombre) */
 function getPassParams() {
   const params = new URLSearchParams(window.location.search);
   const rawCupos = Number(params.get("cupos"));
-  const hasValidCupos = Number.isInteger(rawCupos) && rawCupos >= 1 && rawCupos <= 4;
+  const hasValidCupos = Number.isInteger(rawCupos) && rawCupos >= 1 && rawCupos <= 10;
   const cupos = hasValidCupos ? rawCupos : null;
   const invitado = (params.get("invitado") || "").trim().slice(0, 60);
   return { cupos, invitado };

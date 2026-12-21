@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Menú de Cupos (1 a 4) — XV Años Sharik Andrea De la Hoz Escorcia | fredegapro.com</title>
+  <title>Menú de Cupos (1 a 10) — XV Años Sharik Andrea De la Hoz Escorcia | fredegapro.com</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -31,7 +31,7 @@
         <p class="share-subtitle">XV Años de <strong>Sharik Andrea De la Hoz Escorcia</strong> · Sábado 16 de enero del 2027</p>
       </header>
 
-      <!-- Selector interactivo 1 a 4 cupos -->
+      <!-- Selector interactivo 1 a 10 cupos -->
       <div class="cupos-selector-grid" role="group" aria-label="Seleccionar número de cupos">
         <button type="button" class="cupo-choice" data-cupos="1">
           <span class="cupo-num">1</span>
@@ -47,6 +47,30 @@
         </button>
         <button type="button" class="cupo-choice" data-cupos="4">
           <span class="cupo-num">4</span>
+          <span class="cupo-text">Cupos</span>
+        </button>
+        <button type="button" class="cupo-choice" data-cupos="5">
+          <span class="cupo-num">5</span>
+          <span class="cupo-text">Cupos</span>
+        </button>
+        <button type="button" class="cupo-choice" data-cupos="6">
+          <span class="cupo-num">6</span>
+          <span class="cupo-text">Cupos</span>
+        </button>
+        <button type="button" class="cupo-choice" data-cupos="7">
+          <span class="cupo-num">7</span>
+          <span class="cupo-text">Cupos</span>
+        </button>
+        <button type="button" class="cupo-choice" data-cupos="8">
+          <span class="cupo-num">8</span>
+          <span class="cupo-text">Cupos</span>
+        </button>
+        <button type="button" class="cupo-choice" data-cupos="9">
+          <span class="cupo-num">9</span>
+          <span class="cupo-text">Cupos</span>
+        </button>
+        <button type="button" class="cupo-choice" data-cupos="10">
+          <span class="cupo-num">10</span>
           <span class="cupo-text">Cupos</span>
         </button>
       </div>
@@ -79,13 +103,13 @@
         </div>
       </div>
 
-      <!-- Acceso rápido a los 4 cupos -->
-      <h2 class="quick-list-title">Acceso rápido a todos los cupos</h2>
+      <!-- Acceso rápido a los 10 cupos -->
+      <h2 class="quick-list-title">Acceso rápido a todos los cupos (1 a 10)</h2>
       <div class="quick-list" id="quick-cupos-list"></div>
 
       <div class="music-note-banner">
         Música de fondo configurada: <strong>“A Fulana” — Joe Arroyo</strong><br />
-        Al compartir un enlace con <code>?cupos=1..4</code>, el invitado ve su pase fijo y este menú queda oculto.
+        Al compartir un enlace con <code>?cupos=1..10</code>, el invitado ve su pase fijo y este menú queda oculto.
       </div>
     </section>
   </main>
@@ -184,8 +208,8 @@
       btnOpenInvite.href = relUrl;
       btnShareWhatsApp.href = buildWhatsAppShareUrl(selectedCupos, guestName, absUrl);
 
-      // Render lista rápida 1 a 4 cupos
-      quickList.innerHTML = [1, 2, 3, 4]
+      // Render lista rápida 1 a 10 cupos
+      quickList.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
         .map((n) => {
           const itemAbs = buildLink(n, guestName, true);
           const itemRel = buildLink(n, guestName, false);
