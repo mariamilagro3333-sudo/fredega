@@ -3,6 +3,18 @@ const { PHASE_DEVELOPMENT_SERVER } = require('next/constants');
 /** @type {(phase: string) => import('next').NextConfig} */
 module.exports = (phase) => ({
   distDir: phase === PHASE_DEVELOPMENT_SERVER ? '.next-dev' : '.next',
+  async rewrites() {
+    return [
+      {
+        source: '/sharik',
+        destination: '/sharik-xv/compartir.html',
+      },
+      {
+        source: '/sharik:cupo(\\d+)',
+        destination: '/sharik-xv/index.html',
+      },
+    ];
+  },
   async redirects() {
     return [
       // --- INVITACIÓN XV SHARIK DE LA HOZ ---

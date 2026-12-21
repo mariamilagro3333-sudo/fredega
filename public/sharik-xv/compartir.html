@@ -4,7 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Menú de Cupos (1 a 10) — XV Años Sharik Andrea De la Hoz Escorcia | fredegapro.com</title>
+  <script>
+    if (/^\/sharik\/?$/.test(location.pathname)) {
+      document.write('<base href="/sharik-xv/" />');
+    }
+  </script>
+  <title>Menú de Cupos (1 a 10) — 15 Años Sharik Andrea De la Hoz Escorcia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -28,7 +33,7 @@
           <img src="assets/icon-marimonda.jpg" alt="Marimonda" />
         </div>
         <h1 class="share-title">Menú Interactivo de Cupos</h1>
-        <p class="share-subtitle">XV Años de <strong>Sharik Andrea De la Hoz Escorcia</strong> · Sábado 16 de enero del 2027</p>
+        <p class="share-subtitle">15 Años de <strong>Sharik Andrea De la Hoz Escorcia</strong> · Sábado 16 de enero del 2027</p>
       </header>
 
       <!-- Selector interactivo 1 a 10 cupos -->
@@ -103,13 +108,22 @@
         </div>
       </div>
 
+      <!-- Imagen lista para enviar por WhatsApp -->
+      <div class="wa-image-preview">
+        <p class="generated-label">Imagen lista para enviar por WhatsApp</p>
+        <img src="assets/whatsapp/invitacion-whatsapp-general.jpg" alt="Tarjeta de invitación para WhatsApp - Mis 15 Años Sharik Andrea De la Hoz Escorcia" />
+        <a href="assets/whatsapp/invitacion-whatsapp-general.jpg" download="Invitacion-15-Sharik.jpg" class="btn-gold">
+          Descargar imagen para WhatsApp
+        </a>
+      </div>
+
       <!-- Acceso rápido a los 10 cupos -->
       <h2 class="quick-list-title">Acceso rápido a todos los cupos (1 a 10)</h2>
       <div class="quick-list" id="quick-cupos-list"></div>
 
       <div class="music-note-banner">
         Música de fondo configurada: <strong>“A Fulana” — Joe Arroyo</strong><br />
-        Al compartir un enlace con <code>?cupos=1..10</code>, el invitado ve su pase fijo y este menú queda oculto.
+        Cada enlace limpio (<code>/sharik1</code> … <code>/sharik10</code>) muestra el número de cupos asignado y mantiene este menú privado.
       </div>
     </section>
   </main>
@@ -120,8 +134,9 @@
     const EVENT_NAME = "Sharik Andrea De la Hoz Escorcia";
     const EVENT_DATE = "sábado, 16 de enero del 2027 a las 7:30 PM";
     const EVENT_VENUE = "Patio Internacional (Calle 21 # 22-23, Barrio Centro, Soledad)";
-    const PROD_BASE_URL = "https://fredegapro.com/sharik-xv/";
-    const LOCAL_BASE_URL = `${window.location.origin}${window.location.pathname.replace(/\/[^/]*$/, "/")}`;
+    const PROD_BASE_URL = "https://fredegapro.com";
+    const IS_LOCAL = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+    const LOCAL_BASE_URL = `${window.location.origin}/sharik-xv/`;
 
     let selectedCupos = 2;
 
@@ -144,23 +159,27 @@
     }
 
     function normalizeBase(url) {
-      let clean = (url || LOCAL_BASE_URL).trim();
-      if (!clean.endsWith("/")) clean += "/";
-      return clean;
+      return (url || PROD_BASE_URL).trim().replace(/\/+$/, "");
     }
 
     function buildLink(cupos, guestName, useAbsolute = true) {
       const qs = new URLSearchParams();
-      qs.set("cupos", String(cupos));
       if (guestName) qs.set("invitado", guestName);
+      const base = normalizeBase(baseUrlInput.value);
+      const isProdClean = !base.includes("localhost") && !base.includes("127.0.0.1") && !base.endsWith("/sharik-xv");
+      if (isProdClean) {
+        const query = qs.toString() ? `?${qs.toString()}` : "";
+        return useAbsolute ? `${base}/sharik${cupos}${query}` : `/sharik${cupos}${query}`;
+      }
+      qs.set("cupos", String(cupos));
       const path = `index.html?${qs.toString()}`;
-      return useAbsolute ? `${normalizeBase(baseUrlInput.value)}${path}` : path;
+      return useAbsolute ? `${base}/${path}` : path;
     }
 
     function buildWhatsAppShareUrl(cupos, guestName, link) {
       const greeting = guestName ? `¡Hola ${guestName}!` : "¡Hola!";
-      const passWord = cupos === 1 ? "1 persona (1 cupo)" : `${cupos} personas (${cupos} cupos)`;
-      const text = `${greeting} 🎉 Te invitamos a los XV Años de ${EVENT_NAME} el ${EVENT_DATE} en ${EVENT_VENUE}.\n\nTu pase es válido para ${passWord}.\n\nAbre tu invitación aquí:\n${link}`;
+      const cupoText = cupos === 1 ? "1 cupo" : `${cupos} cupos`;
+      const text = `${greeting} Te invitamos a mis 15 Años — ${EVENT_NAME}\n📅 ${EVENT_DATE}\n📍 ${EVENT_VENUE}\n🎟 Válida para ${cupoText}\n\nEntra aquí:\n${link}\n\nEs importante que confirmes tu asistencia.`;
       return `https://wa.me/?text=${encodeURIComponent(text)}`;
     }
 
@@ -214,7 +233,7 @@
           const itemAbs = buildLink(n, guestName, true);
           const itemRel = buildLink(n, guestName, false);
           const itemWa = buildWhatsAppShareUrl(n, guestName, itemAbs);
-          const title = n === 1 ? "Pase para 1 persona (1 Cupo)" : `Pase para ${n} personas (${n} Cupos)`;
+          const title = n === 1 ? "1 Cupo (1 persona)" : `${n} Cupos (${n} personas)`;
           return `
             <div class="quick-row">
               <div class="quick-row-info">
@@ -260,8 +279,8 @@
       showToast("URL cambiada a fredegapro.com");
     });
 
-    // Inicializar
-    baseUrlInput.value = LOCAL_BASE_URL;
+    // Inicializar (por defecto usa fredegapro.com en producción para mostrar /sharik1 ... /sharik10)
+    baseUrlInput.value = IS_LOCAL ? LOCAL_BASE_URL : PROD_BASE_URL;
     renderUI();
 
     // Partículas discretas coloridas

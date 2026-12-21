@@ -28,10 +28,11 @@ const INVITATION_CONFIG = {
   ]
 };
 
-/* Leer cupos e invitado desde la URL (?cupos=1..10&invitado=Nombre) */
+/* Leer cupos e invitado desde la ruta (/sharik1 ... /sharik10) o query (?cupos=1..10&invitado=Nombre) */
 function getPassParams() {
   const params = new URLSearchParams(window.location.search);
-  const rawCupos = Number(params.get("cupos"));
+  const pathMatch = window.location.pathname.match(/\/sharik(\d+)\/?$/i);
+  const rawCupos = pathMatch ? Number(pathMatch[1]) : Number(params.get("cupos"));
   const hasValidCupos = Number.isInteger(rawCupos) && rawCupos >= 1 && rawCupos <= 10;
   const cupos = hasValidCupos ? rawCupos : null;
   const invitado = (params.get("invitado") || "").trim().slice(0, 60);
@@ -40,8 +41,8 @@ function getPassParams() {
 
 function formatCuposLabel(cupos) {
   return cupos === 1
-    ? "Pase válido para 1 persona (1 cupo)"
-    : `Pase válido para ${cupos} personas (${cupos} cupos)`;
+    ? "Válida para 1 persona (1 cupo)"
+    : `Válida para ${cupos} personas (${cupos} cupos)`;
 }
 
 /* Aplicar datos configurables al DOM */
@@ -50,6 +51,10 @@ function hydrateConfig() {
 
   document.querySelectorAll("[data-bind]").forEach((el) => {
     const key = el.getAttribute("data-bind");
+    if (key === "nameStacked") {
+      el.innerHTML = "<span>Sharik Andrea</span><span>De la Hoz Escorcia</span>";
+      return;
+    }
     if (INVITATION_CONFIG[key]) {
       el.textContent = INVITATION_CONFIG[key];
     }
@@ -59,7 +64,7 @@ function hydrateConfig() {
     mapsLink.href = INVITATION_CONFIG.mapsUrl;
   }
 
-  // Badges de cupos e invitado personalizado
+  // Saludo personalizado y cupos (sin la palabra "pase")
   const welcomeGuest = document.getElementById("welcome-guest-name");
   if (welcomeGuest && invitado) {
     welcomeGuest.textContent = `Para: ${invitado}`;
@@ -67,14 +72,17 @@ function hydrateConfig() {
   }
   const welcomeCupos = document.getElementById("welcome-cupos-badge");
   const rsvpCupos = document.getElementById("rsvp-cupos-badge");
+  const cuposBannerVal = document.getElementById("cupos-banner-value");
   if (cupos) {
     const label = formatCuposLabel(cupos);
     if (welcomeCupos) {
       welcomeCupos.textContent = label;
       welcomeCupos.hidden = false;
     }
+    if (cuposBannerVal) {
+      cuposBannerVal.textContent = cupos === 1 ? "1 cupo" : `${cupos} cupos`;
+    }
     if (rsvpCupos) {
-      rsvpCupos.textContent = label;
       rsvpCupos.hidden = false;
     }
   }
@@ -84,7 +92,7 @@ function hydrateConfig() {
   if (waBtn) {
     const cupoPart = cupos ? ` (${cupos} ${cupos === 1 ? "cupo" : "cupos"})` : "";
     const guestPart = invitado ? ` Soy ${invitado}.` : "";
-    const msg = `¡Hola! Confirmo mi asistencia${cupoPart} a los XV Años de ${INVITATION_CONFIG.name} el ${INVITATION_CONFIG.dateFull.toLowerCase()}.${guestPart}`;
+    const msg = `¡Hola! Confirmo mi asistencia${cupoPart} a los 15 Años de ${INVITATION_CONFIG.name} el ${INVITATION_CONFIG.dateFull.toLowerCase()}.${guestPart}`;
     waBtn.href = `https://wa.me/${INVITATION_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
   }
 
@@ -390,7 +398,7 @@ function initRSVP() {
       return;
     }
 
-    const composed = `¡Hola! Confirmo asistencia a los XV Años de ${INVITATION_CONFIG.name}.\nNombre: ${guestName}\nAsistentes: ${guests}${message ? `\nMensaje: ${message}` : ""}`;
+    const composed = `¡Hola! Confirmo asistencia a los 15 Años de ${INVITATION_CONFIG.name}.\nNombre: ${guestName}\nAsistentes: ${guests}${message ? `\nMensaje: ${message}` : ""}`;
     previewText.textContent = composed;
     preview.hidden = false;
 

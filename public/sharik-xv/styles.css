@@ -199,10 +199,12 @@ body.locked {
 
 .env-script {
   margin: 0;
+  padding: 0.24em 0.14em 0.08em;
   font-family: var(--font-script);
-  font-size: clamp(3rem, 11vw, 3.9rem);
+  font-size: clamp(2.85rem, 11.5vw, 3.85rem);
   font-weight: 400;
-  line-height: 1.05;
+  line-height: 1.28;
+  overflow: visible;
   background: linear-gradient(180deg, #fff6d1 0%, var(--gold) 58%, var(--gold-deep) 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -210,11 +212,16 @@ body.locked {
 }
 
 .env-name {
-  margin: 8px 0 22px;
+  margin: 4px 0 20px;
   font-family: var(--font-serif);
-  font-size: 1.1rem;
-  letter-spacing: 0.06em;
+  font-size: clamp(1rem, 4.2vw, 1.15rem);
+  line-height: 1.38;
+  letter-spacing: 0.05em;
   color: var(--cream);
+}
+
+.env-name span {
+  display: block;
 }
 
 .wax-seal-wrap {
@@ -415,7 +422,7 @@ body.locked {
   position: relative;
   z-index: 4;
   text-align: center;
-  padding: 36px 20px 10px;
+  padding: 44px 18px 8px;
 }
 
 .pill-tag {
@@ -431,11 +438,13 @@ body.locked {
 }
 
 .hero-script {
-  margin: 12px 0 4px;
+  margin: 0;
+  padding: 0.24em 0.14em 0.08em;
   font-family: var(--font-script);
-  font-size: 3.7rem;
+  font-size: clamp(2.9rem, 13vw, 3.8rem);
   font-weight: 400;
-  line-height: 1.02;
+  line-height: 1.28;
+  overflow: visible;
   background: linear-gradient(180deg, #fff6d1 0%, var(--gold) 55%, var(--gold-deep) 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -500,16 +509,22 @@ body.locked {
 }
 
 .hero-name-script {
-  margin: 6px 0 14px;
+  margin: 4px 0 14px;
+  padding: 0.14em 0.1em 0.08em;
   font-family: var(--font-script);
-  font-size: clamp(2.05rem, 8.2vw, 2.55rem);
+  font-size: clamp(2.15rem, 9.2vw, 2.75rem);
   font-weight: 400;
-  line-height: 1.18;
+  line-height: 1.2;
+  overflow: visible;
   background: linear-gradient(180deg, #fff6d1 0%, var(--gold) 58%, var(--gold-deep) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.5));
+}
+
+.hero-name-script span {
+  display: block;
 }
 
 .hero-date-preview {
@@ -1338,6 +1353,187 @@ body.locked {
 
 .rsvp-cupos {
   margin-bottom: 14px;
+}
+
+/* BANNER DE CUPOS ARRIBA DE LA GALERÍA */
+.cupos-banner {
+  margin: 4px auto 22px;
+  padding: 16px 20px;
+  max-width: 340px;
+  border-radius: 18px;
+  background: linear-gradient(155deg, rgba(233, 30, 99, 0.18), rgba(12, 54, 48, 0.9), rgba(249, 200, 14, 0.14));
+  border: 1.5px solid rgba(249, 200, 14, 0.55);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+.cupos-banner[hidden] {
+  display: none !important;
+}
+
+.cupos-banner-label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cream-muted);
+  margin-bottom: 4px;
+}
+
+.cupos-banner-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 6vw, 1.9rem);
+  font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: 0.06em;
+}
+
+/* NOTA DE CONFIRMACIÓN */
+.confirm-note {
+  margin: 0 0 14px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--gold-light);
+}
+
+/* AJUSTES RESPONSIVE PARA CELULARES */
+html, body {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+.welcome-overlay {
+  min-height: 100dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 420px) {
+  .envelope-border {
+    padding: 26px 16px 24px;
+  }
+
+  .env-tocado-medallion {
+    width: 84px;
+    height: 84px;
+  }
+
+  .wax-seal {
+    width: 72px;
+    height: 72px;
+  }
+
+  .seal-flower {
+    width: 48px;
+    height: 48px;
+  }
+
+  .hero-section {
+    padding: 10px;
+  }
+
+  .hero-header {
+    padding: 40px 12px 6px;
+  }
+
+  .corner-motif {
+    width: 56px;
+    height: 56px;
+  }
+
+  .corner-motif.bottom-left,
+  .corner-motif.bottom-right {
+    width: 48px;
+    height: 48px;
+  }
+
+  .floating-lanterns {
+    padding: 0 36px;
+  }
+
+  .lantern-l,
+  .lantern-r {
+    width: 36px;
+    height: 54px;
+  }
+
+  .section {
+    padding: 34px 16px;
+  }
+
+  .carnaval-emblem-strip {
+    gap: 6px;
+    padding: 14px 8px 12px;
+  }
+
+  .emblem-ring {
+    width: 58px;
+    height: 58px;
+  }
+
+  .emblem-item span {
+    font-size: 0.62rem;
+  }
+
+  .countdown-grid {
+    gap: 6px;
+  }
+
+  .time-value {
+    font-size: 1.32rem;
+  }
+
+  .time-unit {
+    font-size: 0.62rem;
+  }
+
+  .glass-card {
+    padding: 14px 12px;
+    gap: 11px;
+  }
+
+  .card-medallion {
+    flex: 0 0 50px;
+    width: 50px;
+    height: 50px;
+  }
+
+  .floating-control {
+    right: 12px;
+    bottom: 12px;
+    height: 40px;
+    padding: 0 12px;
+    font-size: 0.72rem;
+  }
+
+  .gallery-grid {
+    gap: 8px;
+  }
+}
+
+/* TARJETA DE VISTA PREVIA WHATSAPP EN compartir.html */
+.wa-image-preview {
+  margin-top: 22px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(4, 20, 18, 0.72);
+  border: 1px solid rgba(228, 194, 114, 0.35);
+  text-align: center;
+}
+
+.wa-image-preview img {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin: 10px auto 14px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(249, 200, 14, 0.55);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
 }
 
 /* HOST DE AUDIO YOUTUBE OCULTO */

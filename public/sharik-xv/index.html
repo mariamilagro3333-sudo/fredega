@@ -3,8 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mis XV Años — Sharik Andrea De la Hoz Escorcia | fredegapro.com</title>
-  <meta name="description" content="Propuesta de invitación web interactiva para XV Años elegante con temática del Carnaval de Barranquilla." />
+  <script>
+    // En las rutas limpias (/sharik, /sharik1 ... /sharik10) los archivos se cargan desde /sharik-xv/
+    if (/^\/sharik\d*\/?$/.test(location.pathname)) {
+      document.write('<base href="/sharik-xv/" />');
+    }
+  </script>
+  <title>Mis 15 Años — Sharik Andrea De la Hoz Escorcia</title>
+  <meta name="description" content="Te invitamos a celebrar los 15 años de Sharik Andrea De la Hoz Escorcia. Sábado 16 de enero del 2027, 7:30 PM. ¡Es importante que confirmes tu asistencia!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mis 15 Años — Sharik Andrea De la Hoz Escorcia" />
+  <meta property="og:description" content="Sábado 16 de enero del 2027 · 7:30 PM · Patio Internacional, Soledad. ¡Es importante que confirmes tu asistencia!" />
+  <meta property="og:image" content="https://fredegapro.com/sharik-xv/assets/whatsapp/vista-previa-sharik.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#071f1d" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -187,8 +201,8 @@
     <div class="envelope-card">
       <div class="envelope-border has-ribbon">
         <img src="assets/icon-tocado-carnaval.jpg" alt="Tocado de Carnaval" class="env-tocado-medallion" />
-        <h1 class="env-script">Mis XV Años</h1>
-        <p class="env-name" data-bind="name">Sharik Andrea De la Hoz Escorcia</p>
+        <h1 class="env-script">Mis 15 Años</h1>
+        <p class="env-name" data-bind="nameStacked"><span>Sharik Andrea</span><span>De la Hoz Escorcia</span></p>
         <p id="welcome-guest-name" class="guest-greeting" hidden></p>
         <div id="welcome-cupos-badge" class="cupos-pass-badge" hidden></div>
 
@@ -197,7 +211,7 @@
             <use href="#svg-cayena-pink" />
           </svg>
           <button id="open-invitation-btn" class="wax-seal" type="button">
-            <span class="seal-monogram">XV</span>
+            <span class="seal-monogram">15</span>
           </button>
           <svg class="seal-flower flower-right" viewBox="0 0 120 120" aria-hidden="true">
             <use href="#svg-cayena-gold" />
@@ -239,7 +253,7 @@
         <svg class="corner-motif bottom-right" viewBox="0 0 120 120" aria-hidden="true"><use href="#svg-cayena-coral" /></svg>
 
         <div class="hero-header">
-          <h2 class="hero-script">Mis XV Años</h2>
+          <h2 class="hero-script">Mis 15 Años</h2>
         </div>
 
         <div class="hero-photo-stage">
@@ -253,7 +267,7 @@
         </div>
 
         <div class="hero-footer">
-          <p class="hero-name-script" data-bind="name">Sharik Andrea De la Hoz Escorcia</p>
+          <p class="hero-name-script" data-bind="nameStacked"><span>Sharik Andrea</span><span>De la Hoz Escorcia</span></p>
           <a href="#bienvenida" class="scroll-cue" aria-label="Deslizar hacia abajo">
             <span>Desliza para descubrir</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -394,6 +408,23 @@
           </div>
         </article>
       </div>
+
+      <!-- Lluvia de sobres (debajo de la información del evento) -->
+      <div class="sobres-card has-ribbon">
+        <svg class="sobres-flower" viewBox="0 0 120 120" aria-hidden="true">
+          <use href="#svg-cayena-gold" />
+        </svg>
+        <svg class="sobres-flower-left" viewBox="0 0 120 120" aria-hidden="true">
+          <use href="#svg-cayena-violet" />
+        </svg>
+        <div class="sobres-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+        </div>
+        <h4>Lluvia de Sobres</h4>
+      </div>
     </section>
 
     <!-- 5. NOCHE DE CARNAVAL (foto destacada sin itinerario) -->
@@ -422,6 +453,12 @@
       <svg class="floral-divider" viewBox="0 0 360 44" aria-hidden="true">
         <use href="#svg-floral-divider" />
       </svg>
+
+      <!-- Cupos de la invitación (arriba de la galería) -->
+      <div id="rsvp-cupos-badge" class="cupos-banner has-ribbon" hidden>
+        <span class="cupos-banner-label">Esta invitación es válida para</span>
+        <span class="cupos-banner-value" id="cupos-banner-value"></span>
+      </div>
       <p class="section-eyebrow">Sesión fotográfica</p>
       <h3 class="section-title">Galería</h3>
       <p class="section-desc">Toca cualquier fotografía para verla en pantalla completa.</p>
@@ -448,27 +485,11 @@
         <use href="#svg-floral-divider" />
       </svg>
 
-      <div class="sobres-card has-ribbon">
-        <svg class="sobres-flower" viewBox="0 0 120 120" aria-hidden="true">
-          <use href="#svg-cayena-gold" />
-        </svg>
-        <svg class="sobres-flower-left" viewBox="0 0 120 120" aria-hidden="true">
-          <use href="#svg-cayena-violet" />
-        </svg>
-        <div class="sobres-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <rect x="2" y="4" width="20" height="16" rx="2" />
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-          </svg>
-        </div>
-        <h4>Lluvia de Sobres</h4>
-      </div>
-
       <div class="whatsapp-cta-wrap">
-        <div id="rsvp-cupos-badge" class="cupos-pass-badge rsvp-cupos" hidden></div>
+        <p class="confirm-note">Es importante que confirmes tu asistencia</p>
         <a
           id="whatsapp-confirm-btn"
-          href="https://wa.me/573008185333?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20a%20los%20XV%20A%C3%B1os%20de%20Sharik%20De%20La%20Hoz%20el%20s%C3%A1bado%2016%20de%20enero%20del%202027."
+          href="https://wa.me/573008185333"
           target="_blank"
           rel="noopener noreferrer"
           class="btn-gold btn-whatsapp btn-full"
@@ -487,10 +508,7 @@
         <img src="assets/icon-marimonda.jpg" alt="Marimonda del Carnaval de Barranquilla" />
       </div>
       <p class="footer-script">¡Te esperamos!</p>
-      <p class="footer-brand">
-        Invitación digital creada por <strong>fredegapro.com</strong>
-      </p>
-      <p class="footer-copy">XV Años · Sharik Andrea De la Hoz Escorcia · 16 de enero del 2027</p>
+      <p class="footer-copy">15 Años · Sharik Andrea De la Hoz Escorcia · 16 de enero del 2027</p>
     </footer>
   </main>
 
