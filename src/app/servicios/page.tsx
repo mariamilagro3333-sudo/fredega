@@ -9,6 +9,7 @@ import {
   Bot,
   CheckCircle2,
   Database,
+  Facebook,
   Film,
   GraduationCap,
   Instagram,
@@ -24,6 +25,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ScrollAnchor } from '@/components/scroll-anchor';
+import { SOCIAL_URLS, TikTokIcon } from '@/components/social-links';
 
 const antigravityServices = [
   {
@@ -234,13 +236,23 @@ export default function ServicesPage() {
             </p>
             <div className="flex flex-wrap items-center gap-2.5 pt-2">
               <Button asChild size="sm" variant="outline" className="rounded-xl border-white/15 bg-white/5 hover:bg-white/10">
-                <a href="https://youtube.com/fredega" target="_blank" rel="noopener noreferrer">
+                <a href={SOCIAL_URLS.youtube} target="_blank" rel="noopener noreferrer">
                   <Youtube className="mr-1.5 h-4 w-4 text-red-500" /> YouTube
                 </a>
               </Button>
               <Button asChild size="sm" variant="outline" className="rounded-xl border-white/15 bg-white/5 hover:bg-white/10">
-                <a href="https://instagram.com/fredegapro" target="_blank" rel="noopener noreferrer">
+                <a href={SOCIAL_URLS.instagram} target="_blank" rel="noopener noreferrer">
                   <Instagram className="mr-1.5 h-4 w-4 text-primary" /> @fredegapro
+                </a>
+              </Button>
+              <Button asChild size="sm" variant="outline" className="rounded-xl border-white/15 bg-white/5 hover:bg-white/10">
+                <a href={SOCIAL_URLS.facebook} target="_blank" rel="noopener noreferrer">
+                  <Facebook className="mr-1.5 h-4 w-4 text-blue-400" /> Facebook IA
+                </a>
+              </Button>
+              <Button asChild size="sm" variant="outline" className="rounded-xl border-white/15 bg-white/5 hover:bg-white/10">
+                <a href={SOCIAL_URLS.tiktok} target="_blank" rel="noopener noreferrer">
+                  <TikTokIcon className="mr-1.5 h-4 w-4 text-white" /> @fredega.ia
                 </a>
               </Button>
             </div>

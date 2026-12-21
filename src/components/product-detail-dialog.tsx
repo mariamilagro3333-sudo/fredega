@@ -8,6 +8,7 @@ import type { Product, Entry } from '@/types';
 import { VideoPlayer } from './video-player';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
+import { CompactSocialLinks } from './social-links';
 import {
   ArrowRight,
   CheckCircle2,
@@ -169,14 +170,7 @@ export function ProductDetailDialog({
                   >
                     <Sparkles className="mr-1.5 h-3.5 w-3.5" /> Copiar enlace
                   </Button>
-                  <a
-                    href="https://instagram.com/fredegapro"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[11px] font-bold text-gray-400 hover:text-primary transition-colors"
-                  >
-                    @fredegapro →
-                  </a>
+                  <CompactSocialLinks />
                 </div>
               </div>
             </div>

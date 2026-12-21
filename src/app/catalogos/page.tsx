@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { ShoppingCart, MessageCircle, Truck, PackageCheck, Wallet, ChevronRight, ChevronLeft, Zap, Youtube, Instagram, Facebook, Search, X, CreditCard } from 'lucide-react';
+import { SOCIAL_URLS, TikTokIcon } from '@/components/social-links';
 import { cn } from '@/lib/utils';
 
 export default function CatalogosPage() {
@@ -47,9 +48,10 @@ export default function CatalogosPage() {
   };
 
   const socialLinks = [
-    { icon: Youtube, href: 'https://youtube.com/fredega' },
-    { icon: Instagram, href: 'http://instagram.com/fredegapro' },
-    { icon: Facebook, href: 'https://facebook.com/fredega' },
+    { icon: Youtube, href: SOCIAL_URLS.youtube },
+    { icon: Instagram, href: SOCIAL_URLS.instagram },
+    { icon: TikTokIcon, href: SOCIAL_URLS.tiktok },
+    { icon: Facebook, href: SOCIAL_URLS.facebook },
     { icon: MessageCircle, href: 'https://api.whatsapp.com/send?phone=573195456391&text=Hola,%20vengo%20del%20catálogo%20y%20tengo%20una%20duda.' },
   ];
 

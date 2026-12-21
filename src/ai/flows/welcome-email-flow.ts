@@ -33,7 +33,9 @@ export async function sendWelcomeEmail(
             <hr style="border: none; border-top: 1px solid #eee; margin: 20px 0;" />
             <p style="font-size:12px; color:#666; text-align: center;">
               WhatsApp: <a href="https://api.whatsapp.com/send?phone=573195456391">+57 319 545 6391</a><br>
-              Instagram: <a href="https://instagram.com/fredegapro">@fredegapro</a><br>
+              Facebook: <a href="https://www.facebook.com/fredega3">Fredega IA</a><br>
+              Instagram: <a href="https://www.instagram.com/fredegapro">@fredegapro</a><br>
+              TikTok: <a href="https://www.tiktok.com/@fredega.ia">@fredega.ia</a><br>
               Correo: fredegaproducciones@gmail.com
             </p>
         </div>

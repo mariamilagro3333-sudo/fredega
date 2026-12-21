@@ -3,16 +3,18 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Youtube, Instagram, Facebook, MessageCircle } from 'lucide-react';
+import { SOCIAL_URLS, TikTokIcon } from './social-links';
 
 const socialLinks = [
-  { icon: Youtube, label: 'YouTube', href: 'https://youtube.com/fredega' },
-  { icon: Instagram, label: 'Instagram', href: 'https://instagram.com/fredegapro' },
+  { icon: Youtube, label: 'YouTube', href: SOCIAL_URLS.youtube },
+  { icon: Instagram, label: 'Instagram', href: SOCIAL_URLS.instagram },
+  { icon: TikTokIcon, label: 'TikTok', href: SOCIAL_URLS.tiktok },
+  { icon: Facebook, label: 'Facebook (Fredega IA)', href: SOCIAL_URLS.facebook },
   {
     icon: MessageCircle,
     label: 'WhatsApp',
-    href: 'https://api.whatsapp.com/send?phone=573195456391&text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20el%20Curso%20de%20IA',
+    href: SOCIAL_URLS.whatsapp,
   },
-  { icon: Facebook, label: 'Facebook', href: 'https://facebook.com/fredega' },
 ];
 
 const platformLinks = [
@@ -121,7 +123,7 @@ export function Footer() {
               <span>WhatsApp +57 319 545 6391</span>
             </a>
             <p className="text-[11px] text-gray-500">
-              Instagram: @fredegapro
+              FB: Fredega IA · IG: @fredegapro · TikTok: @fredega.ia
             </p>
           </div>
         </div>
