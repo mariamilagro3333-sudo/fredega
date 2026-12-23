@@ -12,6 +12,15 @@ export type YouTubeVideo = {
 
 export const youtubeVideos: YouTubeVideo[] = [
   {
+    id: 13,
+    title: 'Esta IA crea videos 4K en After Effects (GRATIS)',
+    url: 'https://youtu.be/LUg_Sv9ojOU',
+    thumbnail: '/01/miniaturas/after-effects-ia.jpg',
+    type: 'video',
+    category: 'After Effects',
+    publishedAt: '2026-12-23T10:00:00Z'
+  },
+  {
     id: 12,
     title: 'Efecto rebote con expresiones en After Effects 🫨',
     url: 'https://youtu.be/G9AB4O7E1z4',

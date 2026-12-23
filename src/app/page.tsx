@@ -144,6 +144,67 @@ function HomePageContent() {
         </div>
       </section>
 
+      {/* 2B. VIDEO DESTACADO: LA IA TE HACE TODO EN AFTER EFFECTS */}
+      <section
+        id="video-after-effects-ia"
+        className="container max-w-5xl mx-auto px-4 md:px-6 py-6 md:py-10 scroll-mt-20"
+      >
+        <Card className="rounded-3xl border border-primary/35 bg-gradient-to-br from-primary/10 via-[#070d1d] to-[#040915] p-5 sm:p-8 shadow-2xl space-y-6">
+          <div className="flex flex-col items-center text-center space-y-3 max-w-3xl mx-auto">
+            <Badge className="bg-primary/20 text-sky-300 border border-primary/40 font-black uppercase tracking-widest text-[10px] px-3.5 py-1">
+              <PlayCircle className="mr-1.5 h-3.5 w-3.5" />
+              Tutorial Gratis en YouTube · 4K
+            </Badge>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-tighter text-white">
+              La IA te hace todo en After Effects
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+              Mira paso a paso cómo Google Antigravity crea Motion Graphics en 4K con capas 100% editables y cero keyframes a mano dentro de After Effects.
+            </p>
+          </div>
+
+          <div className="aspect-video w-full overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl">
+            <iframe
+              className="h-full w-full"
+              src="https://www.youtube.com/embed/LUg_Sv9ojOU?rel=0&modestbranding=1"
+              title="La IA te hace todo en After Effects"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+            <Button
+              asChild
+              size="lg"
+              className="h-11 px-7 rounded-xl bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-wider text-xs w-full sm:w-auto"
+            >
+              <a
+                href="https://youtu.be/LUg_Sv9ojOU"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <PlayCircle className="mr-2 h-4 w-4" />
+                Ver en YouTube
+              </a>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="h-11 px-7 rounded-xl border-white/20 bg-white/5 hover:bg-white/10 text-white font-bold uppercase tracking-wider text-xs w-full sm:w-auto"
+            >
+              <Link href="/ia">
+                Ver Curso Completo de IA
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+        </Card>
+      </section>
+
       {/* 3. SELECCIÓN COMPACTA DE DEMOS REALES DEL CURSO */}
       <section
         id="demos"
