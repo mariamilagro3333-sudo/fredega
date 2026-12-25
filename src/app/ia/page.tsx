@@ -13,6 +13,8 @@ import {
   MessageCircle,
   Calendar,
   BookOpen,
+  Lock,
+  FolderOpen,
 } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
@@ -21,7 +23,9 @@ import { IaDemosCarousel } from '@/components/ia-demos-carousel';
 import { IaNanoBananaAndAppHighlight } from '@/components/prompt-generator-cta';
 import { IaToolsRequirementsSection } from '@/components/ia-tools-requirements';
 import { InstructionsInlineSection, InstructionsModalButton } from '@/components/instructions-dialog';
+import { IaInstallLessonCard } from '@/components/ia-install-lesson-card';
 import {
+  IA_ANTIGRAVITY_2027_DRIVE_URL,
   IA_CURRICULUM_MODULES,
   IA_MODULE_1_DOWNLOAD_URL,
   IA_MODULE_2_DOWNLOAD_URL,
@@ -80,6 +84,17 @@ export default function IACoursePromoPage() {
                   asChild
                   size="lg"
                   variant="outline"
+                  className="h-11 px-5 rounded-xl border-emerald-400/50 bg-emerald-500/15 hover:bg-emerald-500/25 text-white font-black uppercase tracking-wider text-[11px] w-full sm:w-auto"
+                >
+                  <a href={IA_ANTIGRAVITY_2027_DRIVE_URL} target="_blank" rel="noopener noreferrer">
+                    <FolderOpen className="mr-2 h-4 w-4 text-emerald-300" />
+                    Curso Antigravity 2027
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
                   className="h-11 px-5 rounded-xl border-primary/50 bg-primary/15 hover:bg-primary/25 text-white font-black uppercase tracking-wider text-[11px] w-full sm:w-auto"
                 >
                   <a href={IA_MODULE_1_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">
@@ -109,6 +124,7 @@ export default function IACoursePromoPage() {
                 key={module.id}
                 className={cn(
                   'rounded-2xl overflow-hidden flex flex-col transition-all',
+                  module.id === 'modulo-01' && 'lg:col-span-2',
                   module.isAvailableNow
                     ? 'bg-emerald-500/[0.06] border-2 border-emerald-500/45'
                     : 'bg-white/[0.03] border border-white/10'
@@ -133,7 +149,7 @@ export default function IACoursePromoPage() {
                   </div>
 
                   <CardTitle className="text-base sm:text-lg font-black uppercase tracking-tight text-white leading-snug">
-                    {module.title}
+                    {module.memberTitle || module.title}
                   </CardTitle>
 
                   {module.isAvailableNow && module.downloadUrl && (
@@ -145,44 +161,56 @@ export default function IACoursePromoPage() {
                       >
                         <a href={module.downloadUrl} target="_blank" rel="noopener noreferrer">
                           <Download className="mr-1.5 h-3.5 w-3.5" />
-                          Descargar {module.numberLabel}
+                          Abrir carpeta {module.numberLabel}
                         </a>
                       </Button>
                     </div>
                   )}
 
-                  {!module.isAvailableNow && module.memberReleaseNote && (
-                    <p className="text-xs text-gray-400 leading-relaxed">
+                  {module.memberReleaseNote && (
+                    <p className="text-xs text-gray-300 leading-relaxed">
                       {module.memberReleaseNote}
                     </p>
                   )}
                 </CardHeader>
 
                 <CardContent className="p-5 sm:p-6 pt-0 flex-grow">
-                  <ul className="space-y-2">
-                    {module.lessons.map((lesson) => (
-                      <li
-                        key={lesson.id}
-                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-white/5 bg-white/[0.03] px-3.5 py-2.5"
-                      >
-                        <div className="flex items-start gap-2.5 text-xs md:text-sm text-gray-200 leading-snug">
-                          <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
-                          <span className="font-medium">{lesson.title}</span>
-                        </div>
-                        {lesson.downloadUrl && (
-                          <Button
-                            asChild
-                            size="sm"
-                            className="h-8 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black uppercase tracking-wider text-[10px] shrink-0 self-start sm:self-center"
-                          >
-                            <a href={lesson.downloadUrl} target="_blank" rel="noopener noreferrer">
-                              <Download className="mr-1.5 h-3 w-3" />
-                              Descargar
-                            </a>
-                          </Button>
-                        )}
-                      </li>
-                    ))}
+                  <ul className="space-y-2.5">
+                    {module.lessons.map((lesson) =>
+                      lesson.installPrompt ? (
+                        <li key={lesson.id}>
+                          <IaInstallLessonCard
+                            title={lesson.memberTitle || lesson.title}
+                            prompt={lesson.installPrompt}
+                            lessonUrl={lesson.lessonUrl}
+                            materialUrl={lesson.materialUrl}
+                            isLessonPending={lesson.isLessonPending}
+                          />
+                        </li>
+                      ) : (
+                        <li
+                          key={lesson.id}
+                          className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-white/5 bg-white/[0.03] px-3.5 py-2.5"
+                        >
+                          <div className="flex items-start gap-2.5 text-xs md:text-sm text-gray-200 leading-snug">
+                            <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                            <span className="font-medium">{lesson.memberTitle || lesson.title}</span>
+                          </div>
+                          {lesson.downloadUrl && (
+                            <Button
+                              asChild
+                              size="sm"
+                              className="h-8 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black uppercase tracking-wider text-[10px] shrink-0 self-start sm:self-center"
+                            >
+                              <a href={lesson.downloadUrl} target="_blank" rel="noopener noreferrer">
+                                <Download className="mr-1.5 h-3 w-3" />
+                                Descargar
+                              </a>
+                            </Button>
+                          )}
+                        </li>
+                      )
+                    )}
                   </ul>
                 </CardContent>
               </Card>
@@ -320,8 +348,9 @@ export default function IACoursePromoPage() {
                       {module.numberLabel}
                     </Badge>
                     {module.isAvailableNow ? (
-                      <Badge className="bg-emerald-500 text-black border-none font-black text-[10px] uppercase">
-                        Disponible para descargar hoy
+                      <Badge className="bg-amber-500/20 text-amber-300 border border-amber-400/40 font-black text-[10px] uppercase">
+                        <Lock className="mr-1 h-3 w-3" />
+                        Solo miembros · Desglose gratuito
                       </Badge>
                     ) : (
                       <Badge variant="outline" className="border-white/15 text-gray-300 text-[10px]">
@@ -334,18 +363,40 @@ export default function IACoursePromoPage() {
                   </CardTitle>
                 </CardHeader>
 
-                <CardContent className="p-5 pt-0 flex-grow">
+                <CardContent className="p-5 pt-0 flex-grow flex flex-col justify-between gap-4">
                   <ul className="space-y-2">
                     {module.lessons.map((lesson) => (
                       <li
                         key={lesson.id}
-                        className="flex items-start gap-2.5 rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2 text-xs md:text-sm text-gray-300 leading-snug"
+                        className="flex items-start justify-between gap-2.5 rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2 text-xs md:text-sm text-gray-300 leading-snug"
                       >
-                        <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
-                        <span>{lesson.title}</span>
+                        <div className="flex items-start gap-2.5">
+                          <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                          <span>{lesson.title}</span>
+                        </div>
+                        {module.isMembersOnly && (
+                          <Lock className="h-3.5 w-3.5 text-amber-300/80 shrink-0 mt-0.5" />
+                        )}
                       </li>
                     ))}
                   </ul>
+
+                  {module.isAvailableNow && (
+                    <div className="rounded-xl border border-amber-400/30 bg-amber-500/[0.06] p-3.5 space-y-2.5">
+                      <p className="text-[11px] sm:text-xs text-amber-100 leading-relaxed">
+                        Este módulo está habilitado únicamente para miembros. Para acceder a las lecciones, el prompt completo y descargar el material, debes <strong>registrarte e ingresar</strong> a la plataforma.
+                      </p>
+                      <Button
+                        type="button"
+                        onClick={handleInscribe}
+                        size="sm"
+                        className="w-full h-9 rounded-xl bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-wider text-[10px]"
+                      >
+                        <Lock className="mr-1.5 h-3.5 w-3.5" />
+                        Registrarse para descargar material
+                      </Button>
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             ))}

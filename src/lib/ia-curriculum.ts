@@ -1,11 +1,154 @@
+export const IA_ANTIGRAVITY_2027_DRIVE_URL =
+  'https://drive.google.com/drive/folders/1pRP9LkZPtsOSHc82Jlz6ncWW98eBV9OQ';
+
 export const IA_MODULE_1_DOWNLOAD_URL =
+  'https://drive.google.com/drive/folders/16EjrqL_mgW8lqpCb0aIaPUEZYf0GZIjF';
+
+export const IA_MODULE_1_LESSON_1_MATERIAL_URL =
+  'https://drive.google.com/drive/folders/1x_brVyKUryq2_1ANUxIOJOduuD8gyXj_';
+
+export const IA_LEGACY_MODULE_1_DOWNLOAD_URL =
   'https://drive.google.com/drive/folders/1zl_-itLGGWEpkMLmzjZJLA3tnGkv8EFM';
 
 export const IA_MODULE_2_DOWNLOAD_URL =
   'https://drive.google.com/drive/folders/18MljbRUY_n8nRRPqY56r3_OaQeXbsvJj';
 
+export const IA_ANTIGRAVITY_DOWNLOAD_URL = 'https://antigravity.google';
+
 export const IA_WHATSAPP_CHANNEL_URL =
   'https://whatsapp.com/channel/0029Vb9ptJvEAKWLbEBGNN10';
+
+export const IA_LESSON_1_INSTALL_PROMPT = `Actúa como un ingeniero de entorno experto y deja completamente instalado, configurado y verificado en mi computador (detecta automáticamente si estoy en Windows o macOS) todo el ecosistema de herramientas, CLIs, librerías, servidores MCP y skills necesarios para el **Curso Antigravity 2027** (producción audiovisual con inteligencia artificial, análisis de videos de YouTube frame por frame, dirección cinematográfica, motion graphics, animación 3D y diseño/despliegue web).
+
+REGLAS IMPORTANTES ANTES DE EMPEZAR:
+- Primero revisa qué herramientas, paquetes y carpetas ya están instalados para NO reinstalar ni romper nada que ya funcione.
+- Instala cada componente faltante usando el gestor oficial de mi sistema (winget en Windows / brew en macOS, npm, pip y git).
+- Si un comando falla o requiere permisos/reinicio de PATH, diagnostica el error, corrígelo y continúa con el resto sin detenerte.
+- Al finalizar, ejecuta una verificación completa y entrégame un reporte claro en español con el estado (INSTALADO / ACTUALIZADO / YA ESTABA / PENDIENTE) de cada elemento y qué pasos manuales mínimos me quedan (como iniciar sesión en Google Flow).
+
+---
+
+## FASE 1 — Herramientas Base del Sistema (Runtimes y CLI)
+
+Verifica e instala si faltan:
+1. Node.js LTS (v22 o superior) y npm (ejecutar MCPs, HyperFrames, Remotion, Firebase y proyectos web).
+2. Python 3.12+ y pip (procesamiento de imágenes, audio, voz neuronal y visión por computadora).
+3. Git (clonar repositorios de skills y control de versiones).
+4. GitHub CLI (gh) (gestión opcional de repositorios desde terminal).
+5. FFmpeg y ffprobe (full build) (edición, recorte, unión, conversión, extracción de frames, mezcla de audio, subtítulos y codificación H.264/H.265/WebM).
+   - Windows: winget install --id Gyan.FFmpeg -e
+   - macOS: brew install ffmpeg
+6. yt-dlp (descarga de videos de YouTube y redes sociales para análisis frame por frame).
+   - Windows: winget install --id yt-dlp.yt-dlp -e
+   - macOS: brew install yt-dlp
+7. Deno (runtime JavaScript necesario para que yt-dlp resuelva firmas de YouTube sin errores).
+   - Windows: winget install --id DenoLand.Deno -e
+   - macOS: brew install deno
+8. Java JDK 17 (recomendado para herramientas de desarrollo y emuladores de Firebase).
+   - Windows: winget install --id Microsoft.OpenJDK.17 -e
+   - macOS: brew install openjdk@17
+
+---
+
+## FASE 2 — Paquetes Globales de Node.js (npm)
+
+Verifica e instala globalmente con \`npm install -g\`:
+1. hyperframes — Motor de renderizado HTML/CSS/JS/WebGL a video profesional (títulos cinéticos, motion graphics, transiciones, subtítulos, 2.5D y presentaciones).
+2. firebase-tools — CLI oficial de Firebase para publicar sitios web, Hosting, App Hosting, Firestore, Functions y Auth.
+
+---
+
+## FASE 3 — Librerías de Python para IA Audiovisual Local
+
+Verifica e instala con \`python -m pip install --upgrade\`:
+1. edge-tts — Generación gratuita de narraciones y voces neuronales en español e inglés.
+2. rembg — Eliminación automática de fondos en fotografías e imágenes de producto/personajes.
+3. onnxruntime — Motor de inferencia local ONNX (necesario para rembg y herramientas locales de separación de voz/música como UVR-MDX-NET).
+4. opencv-python-headless — Visión por computadora para análisis y extracción inteligente de frames.
+5. pillow — Manipulación, recorte, redimensionado y composición de imágenes.
+6. numpy y scipy — Procesamiento numérico y de señales de audio.
+
+(Opcional: si quiero transcripción local con whisper.cpp, indícame cómo instalar whisper-cli desde https://github.com/ggml-org/whisper.cpp/releases en Windows o brew install whisper-cpp en macOS, para subtítulos locales en español).
+
+---
+
+## FASE 4 — Servidor MCP de Google Flow (flow-mcp)
+
+Configura el servidor MCP local para automatizar Google Flow con los créditos propios de mi cuenta de Google:
+1. Clona https://github.com/GTAI-1/flow-mcp.git en una carpeta FUERA de OneDrive / iCloud / Desktop / Documents:
+   - Windows: %USERPROFILE%\\flow-mcp (o C:\\Users\\<usuario>\\flow-mcp)
+   - macOS: ~/flow-mcp
+2. Entra en la carpeta y ejecuta: npm install && npm run build
+3. Registra flow-mcp en la configuración MCP de Antigravity (~/.gemini/config/mcp_config.json o ~/.gemini/antigravity/mcp_config.json, revisa cuál usa mi instalación y preserva cualquier servidor MCP ya existente):
+   {
+     "mcpServers": {
+       "flow-mcp": {
+         "command": "<ruta absoluta a node>",
+         "args": ["<ruta absoluta a flow-mcp/dist/index.js>"]
+       }
+     }
+   }
+   (En Windows usa barras dobles \\\\ en el JSON).
+4. NO intentes iniciar sesión ni pedir contraseñas. Solo avísame al final el comando exacto (cd <ruta>/flow-mcp && npm run login) para iniciar sesión manualmente en Google Flow la primera vez.
+
+---
+
+## FASE 5 — Suite Completa de Skills (60 Skills) en ~/.gemini/config/skills/
+
+Crea una carpeta de trabajo para los repositorios (por ejemplo ~/.gemini/antigravity/scratch/video-tools o ~/video-tools) y clona estos 8 repositorios oficiales. Si alguno ya existe, actualízalo con git pull. Luego copia o instala TODAS sus carpetas de skills (cada carpeta con SKILL.md) en ~/.gemini/config/skills/:
+
+1. Análisis de videos de YouTube y locales frame por frame (watch)
+   - Repo: https://github.com/bradautomates/claude-video.git
+   - Skill: watch
+
+2. Ingeniería inversa de videos plano a plano (rea-video)
+   - Repo: https://github.com/JuneYaooo/rea-video.git
+   - Skill: rea-video
+
+3. Motor HyperFrames + recomendaciones de cómo hacer un video cinematográfico, transiciones, ritmo y subtítulos
+   - Repo: https://github.com/heygen-com/hyperframes.git
+   - Skills (desde skills/ y .agents/skills/):
+     hyperframes, hyperframes-cli, hyperframes-registry, media-use, reverse-any-video, style-sampling, slideshow, figma, remotion-to-hyperframes, motion-doctrine, cut-the-curve, seam-craft, captions-overlay, oversized-cursor, changelog-video
+
+4. Dirección de cine, movimientos de cámara e imagen fija a película 2.5D
+   - Repo: https://github.com/AustinZ21/cinematic-skills.git
+   - Skills: shot-director, still-to-film
+
+5. Producción de video programático con React (Remotion)
+   - Repo: https://github.com/remotion-dev/skills.git
+   - Skills (14): remotion-best-practices, remotion-captions, remotion-create, remotion-docs, remotion-elements, remotion-interactivity, remotion-license, remotion-maps, remotion-markup, remotion-multimedia, remotion-render, remotion-saas, remotion-studio, remotion-upgrade
+
+6. Animación web profesional y motion graphics (GSAP)
+   - Repo: https://github.com/greensock/gsap-skills.git
+   - Skills (8): gsap-core, gsap-frameworks, gsap-performance, gsap-plugins, gsap-react, gsap-scrolltrigger, gsap-timeline, gsap-utils
+
+7. Gráficos 3D web, shaders y escenas interactivas (Three.js / WebGL / WebGPU)
+   - Repo: https://github.com/cloudai-x/threejs-skills.git
+   - Skills (18): threejs-animation, threejs-asset-pipeline, threejs-audio, threejs-exporters, threejs-fundamentals, threejs-geometry, threejs-interaction, threejs-labels, threejs-lighting, threejs-loaders, threejs-materials, threejs-performance, threejs-physics, threejs-postprocessing, threejs-react-three-fiber, threejs-shaders, threejs-textures, threejs-webxr
+
+8. Pruebas y verificación automatizada de sitios web (Playwright)
+   - Repo: https://github.com/anthropics/skills.git
+   - Skill: webapp-testing
+
+---
+
+## FASE 6 — Plugins Recomendados de Antigravity
+
+Verifica si están instalados los plugins firebase y gdrive en Antigravity. Si faltan, indícame cómo activarlos desde el Plugins Manager de Antigravity (sin saltar logins ni pedir credenciales).
+
+---
+
+## FASE 7 — Verificación Final Obligatoria
+
+Entrega una tabla resumen con:
+- Versiones instaladas de: node, npm, python, git, gh, ffmpeg, ffprobe, yt-dlp, deno, java, hyperframes, firebase.
+- Confirmación de librerías Python: edge-tts, rembg, onnxruntime, cv2, PIL, numpy, scipy.
+- Estado de flow-mcp (ruta clonada, dist/index.js compilado y registro en mcp_config.json).
+- Conteo total de skills instalados en ~/.gemini/config/skills/ (deben ser 60 skills; si falta alguno, indícame cuál y corrígelo).
+- Recordatorio de los pasos manuales finales:
+  1. Reiniciar Antigravity si cambió el PATH o mcp_config.json.
+  2. Ejecutar npm run login dentro de flow-mcp para iniciar sesión en Google Flow.
+  3. (Opcional) Conectar firebase y gdrive desde el Plugins Manager.`;
 
 export const IA_ACCESS_INSTRUCTIONS = [
   {
@@ -296,14 +439,21 @@ export const IA_COURSE_REQUIREMENTS: IaCourseRequirement[] = [
 export interface IaLesson {
   id: string;
   title: string;
+  memberTitle?: string;
   downloadUrl?: string;
+  lessonUrl?: string;
+  materialUrl?: string;
+  installPrompt?: string;
+  isLessonPending?: boolean;
 }
 
 export interface IaModule {
   id: string;
   numberLabel: string;
   title: string;
+  memberTitle?: string;
   isAvailableNow?: boolean;
+  isMembersOnly?: boolean;
   downloadUrl?: string;
   memberReleaseDate?: string;
   memberReleaseNote?: string;
@@ -314,23 +464,31 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
   {
     id: 'modulo-01',
     numberLabel: 'MÓDULO 01',
-    title: 'Módulo 01: Instalación de Antigravity y herramientas IA',
+    title: 'Introducción al video to video',
+    memberTitle: 'Introducción al video to video',
     isAvailableNow: true,
+    isMembersOnly: true,
     downloadUrl: IA_MODULE_1_DOWNLOAD_URL,
+    memberReleaseNote:
+      'Carpeta oficial en Drive: Curso Antigravity 2027 · Incluye la Lección 1 (Instalación) con prompt completo, enlace de descarga de Antigravity y botones de lección y material.',
     lessons: [
       {
         id: 'm1-l1',
-        title: '1. Instalación paso a paso de Google Antigravity y configuración inicial.',
-        downloadUrl: IA_MODULE_1_DOWNLOAD_URL,
+        title: '1. Instalación',
+        memberTitle: '1. Instalación',
+        installPrompt: IA_LESSON_1_INSTALL_PROMPT,
+        materialUrl: IA_MODULE_1_LESSON_1_MATERIAL_URL,
+        isLessonPending: true,
       },
       {
         id: 'm1-l2',
-        title: '2. Conexión y preparación de todas las herramientas IA (Google Flow, Kling y cuenta Google).',
+        title: '2. Configuración inicial del entorno de trabajo y herramientas de IA.',
+        memberTitle: '2. Conexión y preparación de todas las herramientas IA (Google Flow, Kling, cuenta Google y skills).',
         downloadUrl: IA_MODULE_1_DOWNLOAD_URL,
       },
       {
         id: 'm1-l3',
-        title: '3. Primer flujo de trabajo práctico y optimización de audio/voz con IA.',
+        title: '3. Primer flujo de trabajo práctico y optimización de audio y voz con IA.',
         downloadUrl: IA_MODULE_1_DOWNLOAD_URL,
       },
       {
@@ -572,7 +730,8 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
   {
     id: 'modulo-11',
     numberLabel: 'MÓDULO 11',
-    title: 'Módulo 11: Motion Graphics avanzado (gráficos, infografías y estilo After Effects)',
+    title: 'Módulo 11: Motion Graphics avanzado (gráficos, infografías y animación profesional)',
+    memberTitle: 'Módulo 11: Motion Graphics avanzado (gráficos, infografías y estilo After Effects)',
     isAvailableNow: false,
     memberReleaseNote: 'Las fechas de publicación se estarán anunciando por el canal de WhatsApp.',
     lessons: [
