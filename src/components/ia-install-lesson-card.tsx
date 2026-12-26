@@ -7,19 +7,25 @@ import {
   Download,
   ExternalLink,
   FolderDown,
+  PlayCircle,
   Terminal,
   ChevronDown,
   ChevronUp,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { IA_ANTIGRAVITY_DOWNLOAD_URL } from '@/lib/ia-curriculum';
+import {
+  IA_ANTIGRAVITY_DOWNLOAD_URL,
+  IA_MODULE_1_LESSON_1_VIDEO_URL,
+} from '@/lib/ia-curriculum';
 
 interface IaInstallLessonCardProps {
   title: string;
   prompt: string;
   lessonUrl?: string;
+  lessonPreviewUrl?: string;
   materialUrl?: string;
+  installFolderUrl?: string;
   isLessonPending?: boolean;
 }
 
@@ -27,8 +33,10 @@ export function IaInstallLessonCard({
   title,
   prompt,
   lessonUrl,
+  lessonPreviewUrl,
   materialUrl,
-  isLessonPending = true,
+  installFolderUrl,
+  isLessonPending = false,
 }: IaInstallLessonCardProps) {
   const [copied, setCopied] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -64,15 +72,54 @@ export function IaInstallLessonCard({
             {title}
           </h4>
         </div>
-        {isLessonPending && !lessonUrl && (
+        {isLessonPending && !lessonUrl ? (
           <Badge
             variant="outline"
             className="border-amber-400/40 text-amber-300 bg-amber-500/10 text-[10px] font-bold uppercase"
           >
             Video en edición final
           </Badge>
+        ) : (
+          <Badge
+            variant="outline"
+            className="border-emerald-400/40 text-emerald-300 bg-emerald-500/10 text-[10px] font-bold uppercase"
+          >
+            <PlayCircle className="mr-1 h-3 w-3" />
+            Video y material listos
+          </Badge>
         )}
       </div>
+
+      {/* Reproductor integrado de la Lección 1 */}
+      {lessonPreviewUrl && (
+        <div className="rounded-xl border border-emerald-500/30 bg-black/70 overflow-hidden shadow-lg">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-white/[0.04] border-b border-white/10">
+            <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+              <PlayCircle className="h-3.5 w-3.5 shrink-0" />
+              Video de la Lección 01 · 1080p
+            </span>
+            <a
+              href={IA_MODULE_1_LESSON_1_VIDEO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-gray-300 hover:text-white transition-colors"
+            >
+              Abrir en Drive
+              <ExternalLink className="h-3 w-3" />
+            </a>
+          </div>
+          <div className="relative w-full aspect-video bg-black">
+            <iframe
+              src={lessonPreviewUrl}
+              title={`Video ${title}`}
+              className="w-full h-full border-0"
+              allow="autoplay; fullscreen"
+              allowFullScreen
+              loading="lazy"
+            />
+          </div>
+        </div>
+      )}
 
       {/* Botones principales de la Lección 1 */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -124,7 +171,7 @@ export function IaInstallLessonCard({
           >
             <a href={materialUrl} target="_blank" rel="noopener noreferrer">
               <FolderDown className="mr-1.5 h-3.5 w-3.5 shrink-0" />
-              <span>Descargar material</span>
+              <span>Descargar material (MP4)</span>
             </a>
           </Button>
         ) : (
@@ -154,7 +201,20 @@ export function IaInstallLessonCard({
             <Terminal className="h-4 w-4 shrink-0" />
             <span>Prompt completo de instalación (Antigravity 2027)</span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {installFolderUrl && (
+              <Button
+                asChild
+                size="sm"
+                variant="outline"
+                className="h-8 px-2.5 rounded-lg border-white/15 bg-white/5 hover:bg-white/10 text-gray-200 text-[10px] font-bold"
+              >
+                <a href={installFolderUrl} target="_blank" rel="noopener noreferrer">
+                  <ExternalLink className="mr-1 h-3 w-3" />
+                  Ver archivo (.md)
+                </a>
+              </Button>
+            )}
             <Button
               type="button"
               size="sm"

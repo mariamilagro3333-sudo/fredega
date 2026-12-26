@@ -183,7 +183,9 @@ export default function IACoursePromoPage() {
                             title={lesson.memberTitle || lesson.title}
                             prompt={lesson.installPrompt}
                             lessonUrl={lesson.lessonUrl}
+                            lessonPreviewUrl={lesson.lessonPreviewUrl}
                             materialUrl={lesson.materialUrl}
+                            installFolderUrl={lesson.installFolderUrl}
                             isLessonPending={lesson.isLessonPending}
                           />
                         </li>

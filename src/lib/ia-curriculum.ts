@@ -4,7 +4,23 @@ export const IA_ANTIGRAVITY_2027_DRIVE_URL =
 export const IA_MODULE_1_DOWNLOAD_URL =
   'https://drive.google.com/drive/folders/16EjrqL_mgW8lqpCb0aIaPUEZYf0GZIjF';
 
+export const IA_MODULE_1_LESSON_1_VIDEO_ID = '1VZCb8_tESdPC9YIhKAJfjas1oEKEyZUt';
+
+export const IA_MODULE_1_LESSON_1_PREVIEW_URL =
+  `https://drive.google.com/file/d/${IA_MODULE_1_LESSON_1_VIDEO_ID}/preview`;
+
+export const IA_MODULE_1_LESSON_1_VIDEO_URL =
+  `https://drive.google.com/file/d/${IA_MODULE_1_LESSON_1_VIDEO_ID}/view?usp=drivesdk`;
+
+export const IA_MODULE_1_LESSON_1_DOWNLOAD_URL =
+  `https://drive.google.com/uc?id=${IA_MODULE_1_LESSON_1_VIDEO_ID}&export=download`;
+
+export const IA_MODULE_1_LESSON_1_MATERIAL_FILE_ID = '1oeGV1j85DRPhYniQkGXOznZ8GjVxQNq5';
+
 export const IA_MODULE_1_LESSON_1_MATERIAL_URL =
+  `https://drive.google.com/uc?id=${IA_MODULE_1_LESSON_1_MATERIAL_FILE_ID}&export=download`;
+
+export const IA_MODULE_1_LESSON_1_INSTALL_FOLDER_URL =
   'https://drive.google.com/drive/folders/1x_brVyKUryq2_1ANUxIOJOduuD8gyXj_';
 
 export const IA_LEGACY_MODULE_1_DOWNLOAD_URL =
@@ -442,7 +458,9 @@ export interface IaLesson {
   memberTitle?: string;
   downloadUrl?: string;
   lessonUrl?: string;
+  lessonPreviewUrl?: string;
   materialUrl?: string;
+  installFolderUrl?: string;
   installPrompt?: string;
   isLessonPending?: boolean;
 }
@@ -470,15 +488,18 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
     isMembersOnly: true,
     downloadUrl: IA_MODULE_1_DOWNLOAD_URL,
     memberReleaseNote:
-      'Carpeta oficial en Drive: Curso Antigravity 2027 · Incluye la Lección 1 (Instalación) con prompt completo, enlace de descarga de Antigravity y botones de lección y material.',
+      'Carpeta oficial en Drive: Curso Antigravity 2027 · Ya incluye el video de la Lección 1 (1080p), MATERIAL 01.mp4 para descargar, el prompt completo y el enlace oficial de Antigravity.',
     lessons: [
       {
         id: 'm1-l1',
         title: '1. Instalación',
         memberTitle: '1. Instalación',
         installPrompt: IA_LESSON_1_INSTALL_PROMPT,
+        lessonUrl: IA_MODULE_1_LESSON_1_DOWNLOAD_URL,
+        lessonPreviewUrl: IA_MODULE_1_LESSON_1_PREVIEW_URL,
         materialUrl: IA_MODULE_1_LESSON_1_MATERIAL_URL,
-        isLessonPending: true,
+        installFolderUrl: IA_MODULE_1_LESSON_1_INSTALL_FOLDER_URL,
+        isLessonPending: false,
       },
       {
         id: 'm1-l2',
