@@ -12,6 +12,8 @@ import {
   FolderDown,
   Play,
   PlayCircle,
+  Sparkles,
+  Subtitles,
   Terminal,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -29,7 +31,15 @@ interface IaLessonCardProps {
   lesson: IaLesson;
 }
 
-function CopyButton({ text, label = 'Copiar' }: { text: string; label?: string }) {
+export function CopyPromptButton({
+  text,
+  label = 'Copiar',
+  className = '',
+}: {
+  text: string;
+  label?: string;
+  className?: string;
+}) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -55,16 +65,19 @@ function CopyButton({ text, label = 'Copiar' }: { text: string; label?: string }
       type="button"
       size="sm"
       onClick={handleCopy}
-      className="h-7 px-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-wider text-[10px] shrink-0"
+      className={
+        className ||
+        'h-7 px-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-wider text-[10px] shrink-0'
+      }
     >
       {copied ? (
         <>
-          <Check className="mr-1 h-3 w-3" />
+          <Check className="mr-1 h-3 w-3 shrink-0" />
           Copiado
         </>
       ) : (
         <>
-          <Copy className="mr-1 h-3 w-3" />
+          <Copy className="mr-1 h-3 w-3 shrink-0" />
           {label}
         </>
       )}
@@ -78,6 +91,7 @@ export function IaLessonCard({ lesson }: IaLessonCardProps) {
   const [expandInstall, setExpandInstall] = useState(false);
 
   const isComingSoon = Boolean(lesson.isComingSoon && !lesson.lessonPreviewUrl);
+  const isInstallLesson = Boolean(lesson.installPrompt);
   const hasPrompts = Boolean(
     lesson.installPrompt || (lesson.prompts && lesson.prompts.length > 0)
   );
@@ -87,88 +101,111 @@ export function IaLessonCard({ lesson }: IaLessonCardProps) {
   return (
     <>
       <div
-        className={`flex flex-col h-full rounded-2xl border p-4 sm:p-5 gap-4 transition-all ${
+        className={`flex flex-col h-full rounded-2xl border overflow-hidden transition-all ${
           isComingSoon
             ? 'border-amber-400/30 bg-amber-500/[0.04]'
-            : 'border-emerald-500/35 bg-[#040d1d] hover:border-emerald-400/60'
+            : isInstallLesson
+              ? 'border-emerald-400/60 bg-[#040f24] shadow-lg shadow-emerald-500/10'
+              : 'border-emerald-500/35 bg-[#040d1d] hover:border-emerald-400/60'
         }`}
       >
-        {/* Encabezado del bloque */}
-        <div className="space-y-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2">
-              {lesson.numberBadge && (
-                <Badge
-                  className={`font-black text-[10px] uppercase tracking-wider border-none ${
-                    isComingSoon
-                      ? 'bg-amber-500/20 text-amber-300'
-                      : 'bg-emerald-500 text-black'
-                  }`}
-                >
-                  {lesson.numberBadge}
-                </Badge>
-              )}
-              {isComingSoon ? (
-                <Badge
-                  variant="outline"
-                  className="border-amber-400/40 text-amber-300 bg-amber-500/10 text-[10px] font-bold uppercase"
-                >
-                  <Clock className="mr-1 h-3 w-3" />
-                  Próximamente
-                </Badge>
-              ) : (
-                <Badge
-                  variant="outline"
-                  className="border-emerald-400/40 text-emerald-300 bg-emerald-500/10 text-[10px] font-bold uppercase"
-                >
-                  <PlayCircle className="mr-1 h-3 w-3" />
-                  1080p lista
-                </Badge>
-              )}
+        {/* Miniatura 16:9 interactiva con botón de Play (abre el modal pop-up) */}
+        {lesson.lessonPreviewUrl ? (
+          <button
+            type="button"
+            onClick={() => setIsModalOpen(true)}
+            aria-label={`Reproducir ${title}`}
+            className="group relative w-full aspect-video bg-[#020817] overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+          >
+            {lesson.thumbnailUrl && (
+              <img
+                src={lesson.thumbnailUrl}
+                alt={`Miniatura de ${title}`}
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/20 transition-opacity duration-300 group-hover:via-black/35" />
+
+            {/* Badges superiores */}
+            <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {lesson.numberBadge && (
+                  <Badge className="bg-emerald-500 text-black font-black text-[10px] uppercase tracking-wider border-none shadow-md">
+                    {lesson.numberBadge}
+                  </Badge>
+                )}
+                {isInstallLesson && (
+                  <Badge className="bg-amber-400 text-black font-black text-[10px] uppercase tracking-wider border-none shadow-md">
+                    <Sparkles className="mr-1 h-3 w-3" />
+                    Empieza aquí
+                  </Badge>
+                )}
+              </div>
+              <Badge
+                variant="outline"
+                className="border-white/30 bg-black/60 backdrop-blur-sm text-white text-[10px] font-bold uppercase"
+              >
+                <PlayCircle className="mr-1 h-3 w-3 text-emerald-400" />
+                1080p
+              </Badge>
             </div>
-            {lesson.durationLabel && !isComingSoon && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[10px] font-mono font-bold text-gray-300">
+
+            {/* Botón Play central */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="flex h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem] items-center justify-center rounded-full bg-emerald-500/95 text-black shadow-2xl shadow-emerald-500/40 ring-4 ring-white/25 transition-all duration-300 group-hover:scale-110 group-hover:bg-emerald-400">
+                <Play className="h-7 w-7 sm:h-8 sm:w-8 fill-current ml-1" />
+              </span>
+            </div>
+
+            {/* Duración */}
+            {lesson.durationLabel && (
+              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-md bg-black/80 backdrop-blur-sm px-2 py-0.5 text-[11px] font-mono font-bold text-white border border-white/15">
                 <Clock className="h-3 w-3 text-emerald-400" />
                 {lesson.durationLabel}
               </span>
             )}
+          </button>
+        ) : (
+          <div className="relative w-full aspect-video bg-gradient-to-br from-[#0b235a] via-[#07163b] to-[#040d24] flex flex-col items-center justify-center gap-2.5 border-b border-amber-400/20 overflow-hidden">
+            <div className="absolute top-3 left-3 flex items-center gap-2">
+              {lesson.numberBadge && (
+                <Badge className="bg-amber-500/20 text-amber-300 font-black text-[10px] uppercase tracking-wider border border-amber-400/35">
+                  {lesson.numberBadge}
+                </Badge>
+              )}
+              <Badge
+                variant="outline"
+                className="border-amber-400/40 text-amber-300 bg-black/40 text-[10px] font-bold uppercase"
+              >
+                <Clock className="mr-1 h-3 w-3" />
+                Próximamente
+              </Badge>
+            </div>
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-400/40 bg-amber-500/10 text-amber-300">
+              <Subtitles className="h-7 w-7" />
+            </div>
+            <span className="text-[11px] font-black uppercase tracking-widest text-amber-200/90">
+              Última lección · Por grabar
+            </span>
+          </div>
+        )}
+
+        {/* Cuerpo del bloque */}
+        <div className="flex flex-col flex-grow p-4 sm:p-5 gap-3.5">
+          <div className="space-y-1.5">
+            <h4 className="text-sm sm:text-base font-black text-white leading-snug">
+              {title}
+            </h4>
+            {lesson.summary && (
+              <p className="text-xs text-gray-300 leading-relaxed">
+                {lesson.summary}
+              </p>
+            )}
           </div>
 
-          <h4 className="text-sm sm:text-base font-black text-white leading-snug">
-            {title}
-          </h4>
-
-          {lesson.summary && (
-            <p className="text-xs text-gray-300 leading-relaxed">
-              {lesson.summary}
-            </p>
-          )}
-        </div>
-
-        {/* Botón principal: Ver lección (abre pop-up) */}
-        <div className="space-y-2 mt-auto">
-          {lesson.lessonPreviewUrl ? (
-            <Button
-              type="button"
-              onClick={() => setIsModalOpen(true)}
-              className="w-full h-11 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-wider text-xs shadow-lg shadow-emerald-500/20"
-            >
-              <Play className="mr-2 h-4 w-4 fill-current" />
-              Ver lección
-            </Button>
-          ) : (
-            <Button
-              type="button"
-              disabled
-              className="w-full h-11 rounded-xl bg-amber-500/15 border border-amber-400/35 text-amber-200 font-black uppercase tracking-wider text-xs cursor-not-allowed disabled:opacity-90"
-            >
-              <Clock className="mr-2 h-4 w-4" />
-              Próximamente · Por grabar
-            </Button>
-          )}
-
-          {/* Botones de acción (mismo botón de material en todas las lecciones) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          {/* Botones de acción (el mismo Descargar material en todas las lecciones) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-auto">
             {lesson.externalTool && (
               <Button
                 asChild
@@ -186,7 +223,7 @@ export function IaLessonCard({ lesson }: IaLessonCardProps) {
               </Button>
             )}
 
-            {lesson.lessonUrl ? (
+            {lesson.lessonUrl && (
               <Button
                 asChild
                 size="sm"
@@ -202,7 +239,7 @@ export function IaLessonCard({ lesson }: IaLessonCardProps) {
                   <span>Descargar lección</span>
                 </a>
               </Button>
-            ) : null}
+            )}
 
             {lesson.materialUrl && (
               <Button
@@ -230,15 +267,21 @@ export function IaLessonCard({ lesson }: IaLessonCardProps) {
                 size="sm"
                 variant="outline"
                 onClick={() => setShowPrompts((prev) => !prev)}
-                className="h-auto min-h-9 py-2 px-2.5 rounded-xl border-cyan-400/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 font-black uppercase tracking-wider text-[10px] whitespace-normal text-center leading-tight"
+                className={`h-auto min-h-9 py-2 px-2.5 rounded-xl font-black uppercase tracking-wider text-[10px] whitespace-normal text-center leading-tight ${
+                  isInstallLesson
+                    ? 'border-amber-400/55 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200'
+                    : 'border-cyan-400/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200'
+                }`}
               >
                 <Terminal className="mr-1.5 h-3.5 w-3.5 shrink-0" />
                 <span>
                   {showPrompts
                     ? 'Ocultar prompts'
-                    : promptCount > 1
-                      ? `Prompts (${promptCount})`
-                      : 'Ver prompt'}
+                    : isInstallLesson
+                      ? 'Prompt destacado'
+                      : promptCount > 1
+                        ? `Ver prompts (${promptCount})`
+                        : 'Ver prompt'}
                 </span>
                 {showPrompts ? (
                   <ChevronUp className="ml-1 h-3.5 w-3.5 shrink-0" />
@@ -248,76 +291,83 @@ export function IaLessonCard({ lesson }: IaLessonCardProps) {
               </Button>
             )}
           </div>
-        </div>
 
-        {/* Drawer desplegable con los prompts de referencia */}
-        {hasPrompts && showPrompts && (
-          <div className="rounded-xl border border-white/10 bg-black/60 p-3 space-y-2.5">
-            {lesson.installPrompt && (
-              <div className="space-y-2">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-emerald-300">
-                    Prompt completo de instalación
-                  </span>
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {lesson.installFolderUrl && (
+          {/* Drawer desplegable con los prompts de referencia */}
+          {hasPrompts && showPrompts && (
+            <div
+              className={`rounded-xl border p-3 space-y-2.5 ${
+                isInstallLesson
+                  ? 'border-amber-400/40 bg-amber-500/[0.06]'
+                  : 'border-white/10 bg-black/60'
+              }`}
+            >
+              {lesson.installPrompt && (
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-amber-300">
+                      <Sparkles className="h-3 w-3" />
+                      Prompt destacado de instalación
+                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {lesson.installFolderUrl && (
+                        <Button
+                          asChild
+                          size="sm"
+                          variant="outline"
+                          className="h-7 px-2 rounded-lg border-white/15 bg-white/5 hover:bg-white/10 text-gray-200 text-[10px] font-bold"
+                        >
+                          <a
+                            href={lesson.installFolderUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <ExternalLink className="mr-1 h-3 w-3" />
+                            .md
+                          </a>
+                        </Button>
+                      )}
+                      <CopyPromptButton text={lesson.installPrompt} label="Copiar" />
                       <Button
-                        asChild
+                        type="button"
                         size="sm"
                         variant="outline"
+                        onClick={() => setExpandInstall((p) => !p)}
                         className="h-7 px-2 rounded-lg border-white/15 bg-white/5 hover:bg-white/10 text-gray-200 text-[10px] font-bold"
                       >
-                        <a
-                          href={lesson.installFolderUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <ExternalLink className="mr-1 h-3 w-3" />
-                          .md
-                        </a>
+                        {expandInstall ? 'Contraer' : 'Expandir'}
                       </Button>
-                    )}
-                    <CopyButton text={lesson.installPrompt} label="Copiar" />
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      onClick={() => setExpandInstall((p) => !p)}
-                      className="h-7 px-2 rounded-lg border-white/15 bg-white/5 hover:bg-white/10 text-gray-200 text-[10px] font-bold"
-                    >
-                      {expandInstall ? 'Contraer' : 'Expandir'}
-                    </Button>
+                    </div>
                   </div>
+                  <pre
+                    className={`p-2.5 rounded-lg bg-black/50 border border-white/10 text-[11px] text-gray-200 whitespace-pre-wrap break-words font-mono leading-relaxed overflow-y-auto ${
+                      expandInstall ? 'max-h-[28rem]' : 'max-h-44'
+                    }`}
+                  >
+                    {lesson.installPrompt}
+                  </pre>
                 </div>
-                <pre
-                  className={`p-2.5 rounded-lg bg-white/[0.03] border border-white/10 text-[11px] text-gray-200 whitespace-pre-wrap break-words font-mono leading-relaxed overflow-y-auto ${
-                    expandInstall ? 'max-h-[28rem]' : 'max-h-44'
-                  }`}
-                >
-                  {lesson.installPrompt}
-                </pre>
-              </div>
-            )}
+              )}
 
-            {lesson.prompts &&
-              lesson.prompts.map((item, i) => (
-                <div
-                  key={i}
-                  className="rounded-lg border border-white/10 bg-white/[0.03] p-2.5 space-y-1.5"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-cyan-300 leading-snug">
-                      {item.label}
-                    </span>
-                    <CopyButton text={item.text} />
+              {lesson.prompts &&
+                lesson.prompts.map((item, i) => (
+                  <div
+                    key={i}
+                    className="rounded-lg border border-white/10 bg-white/[0.03] p-2.5 space-y-1.5"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="text-[10px] font-black uppercase tracking-wider text-cyan-300 leading-snug">
+                        {item.label}
+                      </span>
+                      <CopyPromptButton text={item.text} />
+                    </div>
+                    <p className="text-[11px] sm:text-xs font-mono text-gray-200 leading-relaxed whitespace-pre-wrap break-words">
+                      {item.text}
+                    </p>
                   </div>
-                  <p className="text-[11px] sm:text-xs font-mono text-gray-200 leading-relaxed whitespace-pre-wrap break-words">
-                    {item.text}
-                  </p>
-                </div>
-              ))}
-          </div>
-        )}
+                ))}
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Modal / Pop-up reproductor de video */}

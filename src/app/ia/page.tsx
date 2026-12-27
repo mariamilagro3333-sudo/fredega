@@ -15,6 +15,9 @@ import {
   BookOpen,
   Lock,
   FolderOpen,
+  Sparkles,
+  Terminal,
+  ExternalLink,
 } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
@@ -23,11 +26,13 @@ import { IaDemosCarousel } from '@/components/ia-demos-carousel';
 import { IaNanoBananaAndAppHighlight } from '@/components/prompt-generator-cta';
 import { IaToolsRequirementsSection } from '@/components/ia-tools-requirements';
 import { InstructionsInlineSection, InstructionsModalButton } from '@/components/instructions-dialog';
-import { IaLessonCard } from '@/components/ia-lesson-card';
+import { CopyPromptButton, IaLessonCard } from '@/components/ia-lesson-card';
 import {
   IA_ANTIGRAVITY_2027_DRIVE_URL,
   IA_CURRICULUM_MODULES,
+  IA_LESSON_1_INSTALL_PROMPT,
   IA_MODULE_1_DOWNLOAD_URL,
+  IA_MODULE_1_LESSON_1_INSTALL_FOLDER_URL,
   IA_MODULE_2_DOWNLOAD_URL,
   IA_NO_PRO_EDITOR_NOTICE,
   IA_WHATSAPP_CHANNEL_URL,
@@ -176,10 +181,53 @@ export default function IACoursePromoPage() {
 
                 <CardContent className="p-5 sm:p-6 pt-0 flex-grow">
                   {module.id === 'modulo-01' ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {module.lessons.map((lesson) => (
-                        <IaLessonCard key={lesson.id} lesson={lesson} />
-                      ))}
+                    <div className="space-y-4">
+                      {/* Aviso de prompts + Prompt de instalación destacado */}
+                      <div className="rounded-2xl border border-amber-400/45 bg-gradient-to-r from-amber-500/[0.12] via-emerald-500/[0.08] to-cyan-500/[0.08] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+                        <div className="space-y-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <Badge className="bg-amber-400 text-black border-none font-black text-[10px] uppercase tracking-wider">
+                              <Sparkles className="mr-1 h-3 w-3" />
+                              Prompt destacado · Lección 01
+                            </Badge>
+                            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-cyan-200">
+                              <Terminal className="h-3.5 w-3.5 shrink-0" />
+                              Todos los prompts de cada lección están listos para copiar
+                            </span>
+                          </div>
+                          <p className="text-xs text-gray-200 leading-relaxed">
+                            Antes de avanzar, <strong>copia y pega el prompt de instalación</strong> de la <strong>Lección 01</strong> dentro de Antigravity para dejar listas todas las herramientas, MCPs y skills del curso.
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2 shrink-0">
+                          <CopyPromptButton
+                            text={IA_LESSON_1_INSTALL_PROMPT}
+                            label="Copiar prompt de instalación"
+                            className="h-9 px-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-black uppercase tracking-wider text-[10px] shadow-md"
+                          />
+                          <Button
+                            asChild
+                            size="sm"
+                            variant="outline"
+                            className="h-9 px-3 rounded-xl border-white/20 bg-black/30 hover:bg-black/50 text-white font-bold uppercase tracking-wider text-[10px]"
+                          >
+                            <a
+                              href={IA_MODULE_1_LESSON_1_INSTALL_FOLDER_URL}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <ExternalLink className="mr-1.5 h-3.5 w-3.5" />
+                              Ver (.md)
+                            </a>
+                          </Button>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {module.lessons.map((lesson) => (
+                          <IaLessonCard key={lesson.id} lesson={lesson} />
+                        ))}
+                      </div>
                     </div>
                   ) : (
                     <ul className="space-y-2.5">

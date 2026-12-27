@@ -530,6 +530,7 @@ export interface IaLesson {
   memberTitle?: string;
   summary?: string;
   durationLabel?: string;
+  thumbnailUrl?: string;
   downloadUrl?: string;
   lessonUrl?: string;
   lessonPreviewUrl?: string;
@@ -569,7 +570,7 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
     isMembersOnly: true,
     downloadUrl: IA_MODULE_1_DOWNLOAD_URL,
     memberReleaseNote:
-      'Haz clic en «Ver lección» para abrir cada clase en ventana emergente. Todas las lecciones usan el mismo material de práctica (MATERIAL 01.mp4) e incluyen los prompts exactos para copiar en un clic.',
+      'Haz clic en la miniatura de cada clase para verla en ventana emergente. Todas las lecciones usan el mismo material de práctica (MATERIAL 01.mp4) y todos los prompts usados están listos para copiar en un clic.',
     lessons: [
       {
         id: 'm1-l1',
@@ -578,6 +579,7 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
         memberTitle: '1. Instalación y configuración inicial',
         summary: 'Instala Google Antigravity, revisa modelos y cuotas, y deja listas todas las herramientas, MCPs y skills del curso.',
         durationLabel: '6:14',
+        thumbnailUrl: '/ia-lessons/leccion-01-thumb.jpg',
         installPrompt: IA_LESSON_1_INSTALL_PROMPT,
         lessonUrl: IA_MODULE_1_LESSON_1_DOWNLOAD_URL,
         lessonPreviewUrl: IA_MODULE_1_LESSON_1_PREVIEW_URL,
@@ -597,6 +599,7 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
         memberTitle: '2. Eliminar silencios y cambiar el fondo con IA',
         summary: 'Conecta Antigravity con Google Flow, recorta pausas para ahorrar créditos (-29 %) y reemplaza cualquier pared por un estudio gamer RGB.',
         durationLabel: '8:19',
+        thumbnailUrl: '/ia-lessons/leccion-02-thumb.jpg',
         lessonUrl: IA_MODULE_1_LESSON_2_DOWNLOAD_URL,
         lessonPreviewUrl: IA_MODULE_1_LESSON_2_PREVIEW_URL,
         lessonViewUrl: IA_MODULE_1_LESSON_2_VIDEO_URL,
@@ -615,6 +618,7 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
         memberTitle: '3. Audio de estudio gratis con Adobe Podcast',
         summary: 'Extrae el audio en MP3 con Antigravity, límpialo gratis en Enhance Speech (-28.3 dB ruido) y vuelve a unirlo al video sin perder calidad.',
         durationLabel: '5:03',
+        thumbnailUrl: '/ia-lessons/leccion-03-thumb.jpg',
         lessonUrl: IA_MODULE_1_LESSON_3_DOWNLOAD_URL,
         lessonPreviewUrl: IA_MODULE_1_LESSON_3_PREVIEW_URL,
         lessonViewUrl: IA_MODULE_1_LESSON_3_VIDEO_URL,
