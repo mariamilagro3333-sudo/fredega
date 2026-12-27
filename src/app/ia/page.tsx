@@ -14,10 +14,10 @@ import {
   Calendar,
   BookOpen,
   Lock,
-  FolderOpen,
   Sparkles,
   Terminal,
   ExternalLink,
+  PlayCircle,
 } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
@@ -28,12 +28,9 @@ import { IaToolsRequirementsSection } from '@/components/ia-tools-requirements';
 import { InstructionsInlineSection, InstructionsModalButton } from '@/components/instructions-dialog';
 import { CopyPromptButton, IaLessonCard } from '@/components/ia-lesson-card';
 import {
-  IA_ANTIGRAVITY_2027_DRIVE_URL,
   IA_CURRICULUM_MODULES,
   IA_LESSON_1_INSTALL_PROMPT,
-  IA_MODULE_1_DOWNLOAD_URL,
   IA_MODULE_1_LESSON_1_INSTALL_FOLDER_URL,
-  IA_MODULE_2_DOWNLOAD_URL,
   IA_NO_PRO_EDITOR_NOTICE,
   IA_WHATSAPP_CHANNEL_URL,
 } from '@/lib/ia-curriculum';
@@ -56,7 +53,15 @@ export default function IACoursePromoPage() {
               DESCARGA LOS <span className="text-primary">MÓDULOS Y LECCIONES</span>
             </h1>
             <p className="text-xs sm:text-sm text-gray-300">
-              Tu acceso al curso ya está activo. Tienes habilitados automáticamente los botones de descarga.
+              Tu acceso al curso ya está activo. Descarga el material y mira cada clase directamente desde cada lección.
+            </p>
+          </div>
+
+          {/* AVISO GRANDE DE PROMPTS COPIABLES */}
+          <div className="rounded-2xl border-2 border-cyan-400/50 bg-cyan-500/10 px-5 py-4 text-center shadow-lg shadow-cyan-500/10">
+            <p className="inline-flex flex-wrap items-center justify-center gap-2 text-sm sm:text-base md:text-lg font-black uppercase tracking-tight text-white">
+              <Terminal className="h-5 w-5 text-cyan-300 shrink-0" />
+              <span>Cada lección tiene los <span className="text-cyan-300">prompts usados</span> listos para que los copies en un clic</span>
             </p>
           </div>
 
@@ -78,11 +83,11 @@ export default function IACoursePromoPage() {
                 <Button
                   asChild
                   size="lg"
-                  className="h-11 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-wider text-[11px] w-full sm:w-auto"
+                  className="h-11 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-wider text-[11px] w-full sm:w-auto shadow-lg shadow-emerald-500/20"
                 >
-                  <a href={IA_WHATSAPP_CHANNEL_URL} target="_blank" rel="noopener noreferrer">
-                    <MessageCircle className="mr-2 h-4 w-4" />
-                    Canal de WhatsApp
+                  <a href="#modulo-01">
+                    <PlayCircle className="mr-2 h-4 w-4" />
+                    Ver lecciones
                   </a>
                 </Button>
                 <Button
@@ -91,31 +96,9 @@ export default function IACoursePromoPage() {
                   variant="outline"
                   className="h-11 px-5 rounded-xl border-emerald-400/50 bg-emerald-500/15 hover:bg-emerald-500/25 text-white font-black uppercase tracking-wider text-[11px] w-full sm:w-auto"
                 >
-                  <a href={IA_ANTIGRAVITY_2027_DRIVE_URL} target="_blank" rel="noopener noreferrer">
-                    <FolderOpen className="mr-2 h-4 w-4 text-emerald-300" />
-                    Curso Antigravity 2027
-                  </a>
-                </Button>
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="h-11 px-5 rounded-xl border-primary/50 bg-primary/15 hover:bg-primary/25 text-white font-black uppercase tracking-wider text-[11px] w-full sm:w-auto"
-                >
-                  <a href={IA_MODULE_1_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">
-                    <Download className="mr-2 h-4 w-4 text-primary" />
-                    Módulo 01
-                  </a>
-                </Button>
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="h-11 px-5 rounded-xl border-primary/50 bg-primary/15 hover:bg-primary/25 text-white font-black uppercase tracking-wider text-[11px] w-full sm:w-auto"
-                >
-                  <a href={IA_MODULE_2_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">
-                    <Download className="mr-2 h-4 w-4 text-primary" />
-                    Módulo 02
+                  <a href={IA_WHATSAPP_CHANNEL_URL} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle className="mr-2 h-4 w-4 text-emerald-300" />
+                    Canal de WhatsApp
                   </a>
                 </Button>
               </div>
@@ -127,8 +110,9 @@ export default function IACoursePromoPage() {
             {IA_CURRICULUM_MODULES.map((module) => (
               <Card
                 key={module.id}
+                id={module.id}
                 className={cn(
-                  'rounded-2xl overflow-hidden flex flex-col transition-all',
+                  'rounded-2xl overflow-hidden flex flex-col transition-all scroll-mt-24',
                   module.id === 'modulo-01' && 'lg:col-span-2',
                   module.isAvailableNow
                     ? 'bg-emerald-500/[0.06] border-2 border-emerald-500/45'
@@ -142,7 +126,7 @@ export default function IACoursePromoPage() {
                     </Badge>
                     {module.isAvailableNow && (
                       <Badge className="bg-emerald-500 text-black border-none font-black text-[10px] uppercase">
-                        Disponible para descargar
+                        Disponible ahora
                       </Badge>
                     )}
                     {module.memberReleaseDate && (
