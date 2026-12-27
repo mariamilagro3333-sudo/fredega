@@ -15,10 +15,38 @@ export const IA_MODULE_1_LESSON_1_VIDEO_URL =
 export const IA_MODULE_1_LESSON_1_DOWNLOAD_URL =
   `https://drive.google.com/uc?id=${IA_MODULE_1_LESSON_1_VIDEO_ID}&export=download`;
 
+export const IA_MODULE_1_LESSON_2_VIDEO_ID = '1t415-urreCzbTAF9oreP44QaNwaBZvSM';
+
+export const IA_MODULE_1_LESSON_2_PREVIEW_URL =
+  `https://drive.google.com/file/d/${IA_MODULE_1_LESSON_2_VIDEO_ID}/preview`;
+
+export const IA_MODULE_1_LESSON_2_VIDEO_URL =
+  `https://drive.google.com/file/d/${IA_MODULE_1_LESSON_2_VIDEO_ID}/view?usp=drivesdk`;
+
+export const IA_MODULE_1_LESSON_2_DOWNLOAD_URL =
+  `https://drive.google.com/uc?id=${IA_MODULE_1_LESSON_2_VIDEO_ID}&export=download`;
+
+export const IA_MODULE_1_LESSON_3_VIDEO_ID = '1XzYNwYE-CQ3DdTT0Tj5dWcxCONc0JTFm';
+
+export const IA_MODULE_1_LESSON_3_PREVIEW_URL =
+  `https://drive.google.com/file/d/${IA_MODULE_1_LESSON_3_VIDEO_ID}/preview`;
+
+export const IA_MODULE_1_LESSON_3_VIDEO_URL =
+  `https://drive.google.com/file/d/${IA_MODULE_1_LESSON_3_VIDEO_ID}/view?usp=drivesdk`;
+
+export const IA_MODULE_1_LESSON_3_DOWNLOAD_URL =
+  `https://drive.google.com/uc?id=${IA_MODULE_1_LESSON_3_VIDEO_ID}&export=download`;
+
 export const IA_MODULE_1_LESSON_1_MATERIAL_FILE_ID = '1oeGV1j85DRPhYniQkGXOznZ8GjVxQNq5';
 
 export const IA_MODULE_1_LESSON_1_MATERIAL_URL =
   `https://drive.google.com/uc?id=${IA_MODULE_1_LESSON_1_MATERIAL_FILE_ID}&export=download`;
+
+export const IA_MODULE_1_MATERIAL_URL = IA_MODULE_1_LESSON_1_MATERIAL_URL;
+
+export const IA_GOOGLE_FLOW_URL = 'https://flow.google.com';
+
+export const IA_ADOBE_PODCAST_URL = 'https://podcast.adobe.com/en/enhance';
 
 export const IA_MODULE_1_LESSON_1_INSTALL_FOLDER_URL =
   'https://drive.google.com/drive/folders/1x_brVyKUryq2_1ANUxIOJOduuD8gyXj_';
@@ -452,17 +480,70 @@ export const IA_COURSE_REQUIREMENTS: IaCourseRequirement[] = [
   },
 ];
 
+export interface IaLessonPrompt {
+  label: string;
+  text: string;
+}
+
+export const IA_LESSON_2_PROMPTS: IaLessonPrompt[] = [
+  {
+    label: '1. Conectar Antigravity con Google Flow',
+    text: 'Voy a conectar mi cuenta de Google Flow y entrar al proyecto llamado "cambiar fondo".',
+  },
+  {
+    label: '2. Indicar carpeta y analizar el video',
+    text: 'C:\\Users\\<TU_USUARIO>\\Documents\\Proyectos cursos — acá está el video con el que vamos a trabajar. Analízalo y muéstrame las opciones para cambiar el fondo.',
+  },
+  {
+    label: '3. Elegir opción y pedir vista previa primero',
+    text: 'Opción A en 720p (usa 360p si quieres practicar gastando menos créditos): estudio gaming con luces RGB que cambian de colores. Antes de procesar el video, muéstrame primero una imagen de vista previa de cómo se vería.',
+  },
+  {
+    label: '4. Ajustar la vista previa en lenguaje natural',
+    text: 'Dale un poco más de desenfoque bokeh al fondo, proyecta las luces RGB de manera realista sobre el rostro y no generes otra imagen de referencia; pasa directamente a procesar el video.',
+  },
+  {
+    label: '5. Detectar y eliminar silencios (ahorro de créditos)',
+    text: 'Detecta y elimina automáticamente los silencios del inicio y del final del video para ahorrar créditos antes de subirlo a Google Flow.',
+  },
+  {
+    label: '6. Confirmar subida del video recortado en Flow',
+    text: 'Listo, ya está subido.',
+  },
+];
+
+export const IA_LESSON_3_PROMPTS: IaLessonPrompt[] = [
+  {
+    label: '1. Extraer el audio del video en MP3 (plan gratis)',
+    text: 'Extrae el audio del video en MP3. Necesito el archivo en MP3.',
+  },
+  {
+    label: '2. Reemplazar el audio por el MP3 mejorado en Adobe Podcast',
+    text: 'Vamos a reemplazar el audio de este video por un archivo MP3 que es el mismo video pero procesado en Adobe Podcast. Este nuevo archivo está en la carpeta del proyecto.',
+  },
+];
+
 export interface IaLesson {
   id: string;
+  numberBadge?: string;
   title: string;
   memberTitle?: string;
+  summary?: string;
+  durationLabel?: string;
   downloadUrl?: string;
   lessonUrl?: string;
   lessonPreviewUrl?: string;
+  lessonViewUrl?: string;
   materialUrl?: string;
   installFolderUrl?: string;
   installPrompt?: string;
+  prompts?: IaLessonPrompt[];
+  externalTool?: {
+    label: string;
+    url: string;
+  };
   isLessonPending?: boolean;
+  isComingSoon?: boolean;
 }
 
 export interface IaModule {
@@ -488,34 +569,73 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
     isMembersOnly: true,
     downloadUrl: IA_MODULE_1_DOWNLOAD_URL,
     memberReleaseNote:
-      'Carpeta oficial en Drive: Curso Antigravity 2027 · Ya incluye el video de la Lección 1 (1080p), MATERIAL 01.mp4 para descargar, el prompt completo y el enlace oficial de Antigravity.',
+      'Haz clic en «Ver lección» para abrir cada clase en ventana emergente. Todas las lecciones usan el mismo material de práctica (MATERIAL 01.mp4) e incluyen los prompts exactos para copiar en un clic.',
     lessons: [
       {
         id: 'm1-l1',
+        numberBadge: 'Lección 01',
         title: '1. Instalación',
-        memberTitle: '1. Instalación',
+        memberTitle: '1. Instalación y configuración inicial',
+        summary: 'Instala Google Antigravity, revisa modelos y cuotas, y deja listas todas las herramientas, MCPs y skills del curso.',
+        durationLabel: '6:14',
         installPrompt: IA_LESSON_1_INSTALL_PROMPT,
         lessonUrl: IA_MODULE_1_LESSON_1_DOWNLOAD_URL,
         lessonPreviewUrl: IA_MODULE_1_LESSON_1_PREVIEW_URL,
-        materialUrl: IA_MODULE_1_LESSON_1_MATERIAL_URL,
+        lessonViewUrl: IA_MODULE_1_LESSON_1_VIDEO_URL,
+        materialUrl: IA_MODULE_1_MATERIAL_URL,
         installFolderUrl: IA_MODULE_1_LESSON_1_INSTALL_FOLDER_URL,
+        externalTool: {
+          label: 'Instalar Antigravity',
+          url: IA_ANTIGRAVITY_DOWNLOAD_URL,
+        },
         isLessonPending: false,
       },
       {
         id: 'm1-l2',
-        title: '2. Configuración inicial del entorno de trabajo y herramientas de IA.',
-        memberTitle: '2. Conexión y preparación de todas las herramientas IA (Google Flow, Kling, cuenta Google y skills).',
-        downloadUrl: IA_MODULE_1_DOWNLOAD_URL,
+        numberBadge: 'Lección 02',
+        title: '2. Eliminar silencios y cambiar el fondo con IA.',
+        memberTitle: '2. Eliminar silencios y cambiar el fondo con IA',
+        summary: 'Conecta Antigravity con Google Flow, recorta pausas para ahorrar créditos (-29 %) y reemplaza cualquier pared por un estudio gamer RGB.',
+        durationLabel: '8:19',
+        lessonUrl: IA_MODULE_1_LESSON_2_DOWNLOAD_URL,
+        lessonPreviewUrl: IA_MODULE_1_LESSON_2_PREVIEW_URL,
+        lessonViewUrl: IA_MODULE_1_LESSON_2_VIDEO_URL,
+        materialUrl: IA_MODULE_1_MATERIAL_URL,
+        prompts: IA_LESSON_2_PROMPTS,
+        externalTool: {
+          label: 'Abrir Google Flow',
+          url: IA_GOOGLE_FLOW_URL,
+        },
+        isLessonPending: false,
       },
       {
         id: 'm1-l3',
-        title: '3. Primer flujo de trabajo práctico y optimización de audio y voz con IA.',
-        downloadUrl: IA_MODULE_1_DOWNLOAD_URL,
+        numberBadge: 'Lección 03',
+        title: '3. Mejorar audio a calidad de estudio con Adobe Podcast.',
+        memberTitle: '3. Audio de estudio gratis con Adobe Podcast',
+        summary: 'Extrae el audio en MP3 con Antigravity, límpialo gratis en Enhance Speech (-28.3 dB ruido) y vuelve a unirlo al video sin perder calidad.',
+        durationLabel: '5:03',
+        lessonUrl: IA_MODULE_1_LESSON_3_DOWNLOAD_URL,
+        lessonPreviewUrl: IA_MODULE_1_LESSON_3_PREVIEW_URL,
+        lessonViewUrl: IA_MODULE_1_LESSON_3_VIDEO_URL,
+        materialUrl: IA_MODULE_1_MATERIAL_URL,
+        prompts: IA_LESSON_3_PROMPTS,
+        externalTool: {
+          label: 'Abrir Adobe Podcast',
+          url: IA_ADOBE_PODCAST_URL,
+        },
+        isLessonPending: false,
       },
       {
         id: 'm1-l4',
-        title: '4. Subtítulos dinámicos en tendencia y primeros clips generados.',
-        downloadUrl: IA_MODULE_1_DOWNLOAD_URL,
+        numberBadge: 'Lección 04',
+        title: '4. Agregar subtítulos dinámicos.',
+        memberTitle: '4. Agregar subtítulos dinámicos (última lección del módulo)',
+        summary: 'Cierra el flujo completo agregando subtítulos dinámicos llamativos estilo Reels y Shorts directamente con Antigravity.',
+        durationLabel: 'Próximamente',
+        materialUrl: IA_MODULE_1_MATERIAL_URL,
+        isComingSoon: true,
+        isLessonPending: true,
       },
     ],
   },

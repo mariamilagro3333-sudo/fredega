@@ -23,7 +23,7 @@ import { IaDemosCarousel } from '@/components/ia-demos-carousel';
 import { IaNanoBananaAndAppHighlight } from '@/components/prompt-generator-cta';
 import { IaToolsRequirementsSection } from '@/components/ia-tools-requirements';
 import { InstructionsInlineSection, InstructionsModalButton } from '@/components/instructions-dialog';
-import { IaInstallLessonCard } from '@/components/ia-install-lesson-card';
+import { IaLessonCard } from '@/components/ia-lesson-card';
 import {
   IA_ANTIGRAVITY_2027_DRIVE_URL,
   IA_CURRICULUM_MODULES,
@@ -175,21 +175,15 @@ export default function IACoursePromoPage() {
                 </CardHeader>
 
                 <CardContent className="p-5 sm:p-6 pt-0 flex-grow">
-                  <ul className="space-y-2.5">
-                    {module.lessons.map((lesson) =>
-                      lesson.installPrompt ? (
-                        <li key={lesson.id}>
-                          <IaInstallLessonCard
-                            title={lesson.memberTitle || lesson.title}
-                            prompt={lesson.installPrompt}
-                            lessonUrl={lesson.lessonUrl}
-                            lessonPreviewUrl={lesson.lessonPreviewUrl}
-                            materialUrl={lesson.materialUrl}
-                            installFolderUrl={lesson.installFolderUrl}
-                            isLessonPending={lesson.isLessonPending}
-                          />
-                        </li>
-                      ) : (
+                  {module.id === 'modulo-01' ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {module.lessons.map((lesson) => (
+                        <IaLessonCard key={lesson.id} lesson={lesson} />
+                      ))}
+                    </div>
+                  ) : (
+                    <ul className="space-y-2.5">
+                      {module.lessons.map((lesson) => (
                         <li
                           key={lesson.id}
                           className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-white/5 bg-white/[0.03] px-3.5 py-2.5"
@@ -211,9 +205,9 @@ export default function IACoursePromoPage() {
                             </Button>
                           )}
                         </li>
-                      )
-                    )}
-                  </ul>
+                      ))}
+                    </ul>
+                  )}
                 </CardContent>
               </Card>
             ))}
