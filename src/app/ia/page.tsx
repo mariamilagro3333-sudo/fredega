@@ -31,6 +31,7 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { useInscribe } from '@/components/inscribe-context';
 import { IaDemosCarousel } from '@/components/ia-demos-carousel';
+import { IaModuleDemoPreview } from '@/components/ia-module-demo-preview';
 import { IaNanoBananaAndAppHighlight } from '@/components/prompt-generator-cta';
 import { IaToolsRequirementsSection } from '@/components/ia-tools-requirements';
 import { InstructionsInlineSection, InstructionsModalButton } from '@/components/instructions-dialog';
@@ -175,6 +176,9 @@ export default function IACoursePromoPage() {
                 <CardContent className="p-5 sm:p-6 pt-0 flex-grow">
                   {module.id === 'modulo-01' ? (
                     <div className="space-y-4">
+                      {/* Video demo compacto (miniatura cuadrada + pop-up completo) */}
+                      <IaModuleDemoPreview />
+
                       {/* Aviso de prompts + Prompt de instalación destacado */}
                       <div className="rounded-2xl border border-amber-400/45 bg-gradient-to-r from-amber-500/[0.12] via-emerald-500/[0.08] to-cyan-500/[0.08] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
                         <div className="space-y-1">
@@ -410,6 +414,9 @@ export default function IACoursePromoPage() {
                 <CardContent className="p-5 pt-0 flex-grow flex flex-col justify-between gap-4">
                   {module.id === 'modulo-01' ? (
                     <div className="space-y-4">
+                      {/* Video demo compacto público (miniatura cuadrada + pop-up completo) */}
+                      <IaModuleDemoPreview />
+
                       {/* Banner público de prompts copiables (sin revelar herramientas) */}
                       <div className="rounded-2xl border border-amber-400/45 bg-gradient-to-r from-amber-500/[0.12] via-emerald-500/[0.08] to-cyan-500/[0.08] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
                         <div className="space-y-1">

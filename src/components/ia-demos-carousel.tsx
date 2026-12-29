@@ -20,6 +20,7 @@ export interface IaDemoVideo {
   description: string;
   thumbnailUrl: string;
   videoUrl: string;
+  isSquare?: boolean;
 }
 
 export const IA_DEMO_VIDEOS: IaDemoVideo[] = [
@@ -50,6 +51,14 @@ export const IA_DEMO_VIDEOS: IaDemoVideo[] = [
     description: 'Produce escenas con estética de cine y movimientos avanzados con IA.',
     thumbnailUrl: '/01/ia/super.jpg',
     videoUrl: '/super.mp4',
+  },
+  {
+    id: 'resultado-modulo-01',
+    title: 'Resultado del Módulo 1',
+    description: 'Antes y después real: nuevo escenario, iluminación realista, voz limpia y subtítulos dinámicos.',
+    thumbnailUrl: '/ia-lessons/modulo-01-resultado-thumb.jpg',
+    videoUrl: '/ia-lessons/modulo-01-resultado.mp4',
+    isSquare: true,
   },
   {
     id: 'montajes-con-videos',
@@ -236,7 +245,10 @@ export function IaDemosCarousel({
                 loading="eager"
                 referrerPolicy="no-referrer"
                 sizes="(max-width: 640px) 48vw, 450px"
-                className="object-cover opacity-95 group-hover/card:opacity-100 group-hover/card:scale-[1.04] transition-all duration-500"
+                className={cn(
+                  'opacity-95 group-hover/card:opacity-100 group-hover/card:scale-[1.04] transition-all duration-500',
+                  demo.isSquare ? 'object-contain bg-[#060912]' : 'object-cover'
+                )}
               />
 
               <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-black/65 via-black/20 to-transparent group-hover/card:via-black/10 transition-colors">
@@ -311,7 +323,7 @@ export function IaDemosCarousel({
               </div>
 
               {/* Barra inferior para cambiar rápidamente entre los demos */}
-              {IA_DEMO_VIDEOS.length > 1 && (
+              {visibleDemos.length > 1 && (
                 <div className="px-4 py-3 sm:px-6 bg-[#050a18] border-t border-white/10 flex items-center justify-between gap-3">
                   <Button
                     type="button"
@@ -325,7 +337,7 @@ export function IaDemosCarousel({
                   </Button>
 
                   <span className="text-xs font-semibold text-gray-400">
-                    {selectedIndex + 1} / {IA_DEMO_VIDEOS.length}
+                    {selectedIndex + 1} / {visibleDemos.length}
                   </span>
 
                   <Button
