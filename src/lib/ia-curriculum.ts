@@ -569,7 +569,15 @@ Cuando el usuario diga "ayúdeme a crear una historia" (o similar), NO escribas 
 8. Si quiere un final inesperado (plot twist) (Sí / No).
 9. Si necesita que sea viral (Sí / No — si Sí, incluye gancho en 0–3 s, ritmo rápido y cierre memorable).
 
-Con sus respuestas, entrega una Biblia de historia lista para las siguientes fases del Módulo 2: ficha técnica, logline, lista de escenarios, lista de personajes 100 % ficticios, guion completo por escenas con tiempos/diálogos/sonido y verificación de duración.`;
+Con sus respuestas, entrega una Biblia de historia lista para las siguientes fases del Módulo 2: ficha técnica, logline, lista de escenarios, lista de personajes 100 % ficticios, guion completo por escenas con tiempos/diálogos/sonido y verificación de duración.
+
+Incluye además estas reglas de producción obligatorias para Google Flow y Nano Banana:
+- Escenarios en 360° con Nano Banana en Google Flow: genera enseguida múltiples perspectivas consistentes de cada locación (vista de dron/aérea, frontal, lateral izquierda, lateral derecha y trasera/contraplano).
+- Hojas de personajes 100 % ficticios en 4 ángulos obligatorios: de frente (cuerpo completo), de lado/perfil, de atrás/espalda y primerísimo primer plano de la cara muy de cerca.
+- Video en Google Flow:
+  * Plano continuo (mismo ángulo y encuadre): mantenlo en UN solo fragmento (ej. 14 s continuos = un solo clip/extensión de 14 s).
+  * Cambio de plano o ángulo en la MISMA escena continua: crea un nuevo fragmento extrayendo el ÚLTIMO frame exacto del clip anterior (del 2.º fragmento en adelante), respetando la posición exacta de objetos, entorno y pose/movimiento de los personajes.
+  * Cambio de escena o salto de tiempo: usa las hojas de referencia de personajes (4 ángulos) y las vistas 360° del escenario para recrear la nueva escena desde cero.`;
 
 export interface IaLesson {
   id: string;
