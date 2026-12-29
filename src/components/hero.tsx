@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Download, Play } from 'lucide-react';
+import { ArrowRight, BookOpen, Download, Play } from 'lucide-react';
 import { Button } from './ui/button';
 import { useInscribe } from './inscribe-context';
 import { cn } from '@/lib/utils';
@@ -43,7 +43,7 @@ export function Hero() {
               todo automatizado, sin pensar mucho y aunque no tengas experiencia.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
               <Button
                 onClick={handleInscribe}
                 size="lg"
@@ -66,6 +66,20 @@ export function Hero() {
                   </>
                 )}
               </Button>
+
+              {!isMember && (
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="h-auto min-h-12 py-3.5 px-6 w-full sm:w-auto rounded-2xl border-emerald-400/50 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200 font-black uppercase tracking-widest text-xs backdrop-blur-md whitespace-normal text-center"
+                >
+                  <Link href="/ia">
+                    <BookOpen className="mr-2 h-4 w-4 shrink-0" />
+                    <span>Más información</span>
+                  </Link>
+                </Button>
+              )}
 
               <Button
                 asChild

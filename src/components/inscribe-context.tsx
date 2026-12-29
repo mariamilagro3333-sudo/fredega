@@ -4,6 +4,7 @@ import React, { createContext, useContext, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import {
+  BookOpen,
   Crown,
   Download,
   LogIn,
@@ -94,7 +95,7 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
               Acceso al Curso de IA con Antigravity
             </DialogTitle>
             <DialogDescription className="text-xs text-gray-300 leading-relaxed max-w-sm">
-              Te registras, activas tu acceso único de por vida (con actualizaciones ilimitadas) y descargas todos los módulos. Solo necesitas cuenta de Google (Nano Banana ilimitado y muchos créditos en Google Flow), ordenador, móvil opcional y Antigravity (gratuito): todas las instrucciones se hacen por Antigravity sin saber de IA, edición ni prompts.
+              Un solo pago con actualizaciones ilimitadas de por vida.
             </DialogDescription>
           </DialogHeader>
 
@@ -139,6 +140,19 @@ export function InscribeProvider({ children }: { children: React.ReactNode }) {
                 </Link>
               </Button>
             )}
+
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="w-full h-auto min-h-11 py-2.5 px-4 rounded-xl border-emerald-400/50 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200 font-black uppercase tracking-wider text-xs whitespace-normal text-center leading-snug"
+              onClick={() => setIsDialogOpen(false)}
+            >
+              <Link href="/ia" className="flex items-center justify-center gap-2">
+                <BookOpen className="h-4 w-4 shrink-0" />
+                <span>Más información</span>
+              </Link>
+            </Button>
 
             <Button
               asChild
