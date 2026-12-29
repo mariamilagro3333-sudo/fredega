@@ -37,6 +37,17 @@ export const IA_MODULE_1_LESSON_3_VIDEO_URL =
 export const IA_MODULE_1_LESSON_3_DOWNLOAD_URL =
   `https://drive.google.com/uc?id=${IA_MODULE_1_LESSON_3_VIDEO_ID}&export=download`;
 
+export const IA_MODULE_1_LESSON_4_VIDEO_ID = '1X0sxf8ksP6IJDVqg1DAWjG4NPLQ33804';
+
+export const IA_MODULE_1_LESSON_4_PREVIEW_URL =
+  `https://drive.google.com/file/d/${IA_MODULE_1_LESSON_4_VIDEO_ID}/preview`;
+
+export const IA_MODULE_1_LESSON_4_VIDEO_URL =
+  `https://drive.google.com/file/d/${IA_MODULE_1_LESSON_4_VIDEO_ID}/view?usp=drivesdk`;
+
+export const IA_MODULE_1_LESSON_4_DOWNLOAD_URL =
+  `https://drive.google.com/uc?id=${IA_MODULE_1_LESSON_4_VIDEO_ID}&export=download`;
+
 export const IA_MODULE_1_LESSON_1_MATERIAL_FILE_ID = '1oeGV1j85DRPhYniQkGXOznZ8GjVxQNq5';
 
 export const IA_MODULE_1_LESSON_1_MATERIAL_URL =
@@ -523,6 +534,21 @@ export const IA_LESSON_3_PROMPTS: IaLessonPrompt[] = [
   },
 ];
 
+export const IA_LESSON_4_PROMPTS: IaLessonPrompt[] = [
+  {
+    label: '1. Pedir subtítulos dinámicos guiados',
+    text: 'Quiero unos subtítulos dinámicos, pregúntame cómo lo quiero.',
+  },
+  {
+    label: '2. Elegir estilo, color, emojis y pedir vista previa',
+    text: 'Estilo A (bold), 1 palabra a la vez iluminada. Recomiéndame el mejor color según las luces del estudio. Todo en MAYÚSCULAS, posición centro-abajo, tamaño mediano, con emojis y muéstrame una imagen de vista previa antes de generar el video final.',
+  },
+  {
+    label: '3. Ajustes finos antes de renderizar',
+    text: 'Usa el amarillo recomendado. Haz el texto un poco más pequeño, bájalo ligeramente, pon el emoji un poco más pequeño y menos inclinado, y guarda también el archivo SRT.',
+  },
+];
+
 export interface IaLesson {
   id: string;
   numberBadge?: string;
@@ -634,11 +660,16 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
         numberBadge: 'Lección 04',
         title: '4. Agregar subtítulos dinámicos',
         memberTitle: '4. Agregar subtítulos dinámicos',
-        summary: 'Cierra el flujo completo agregando subtítulos dinámicos llamativos estilo Reels y Shorts.',
-        durationLabel: 'Próximamente',
+        summary: 'Cierra el flujo completo agregando subtítulos dinámicos palabra a palabra con emojis animados y archivo SRT listo para redes.',
+        durationLabel: '4:22',
+        thumbnailUrl: '/ia-lessons/leccion-04-thumb.jpg',
+        lessonUrl: IA_MODULE_1_LESSON_4_DOWNLOAD_URL,
+        lessonPreviewUrl: IA_MODULE_1_LESSON_4_PREVIEW_URL,
+        lessonViewUrl: IA_MODULE_1_LESSON_4_VIDEO_URL,
         materialUrl: IA_MODULE_1_MATERIAL_URL,
-        isComingSoon: true,
-        isLessonPending: true,
+        prompts: IA_LESSON_4_PROMPTS,
+        isComingSoon: false,
+        isLessonPending: false,
       },
     ],
   },
