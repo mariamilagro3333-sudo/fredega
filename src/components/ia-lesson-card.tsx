@@ -10,6 +10,7 @@ import {
   Download,
   ExternalLink,
   FolderDown,
+  Lock,
   Play,
   PlayCircle,
   Sparkles,
@@ -29,6 +30,8 @@ import type { IaLesson } from '@/lib/ia-curriculum';
 
 interface IaLessonCardProps {
   lesson: IaLesson;
+  locked?: boolean;
+  onLockedClick?: () => void;
 }
 
 export function CopyPromptButton({
@@ -85,7 +88,11 @@ export function CopyPromptButton({
   );
 }
 
-export function IaLessonCard({ lesson }: IaLessonCardProps) {
+export function IaLessonCard({
+  lesson,
+  locked = false,
+  onLockedClick,
+}: IaLessonCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [showPrompts, setShowPrompts] = useState(false);
   const [expandInstall, setExpandInstall] = useState(false);
@@ -95,8 +102,21 @@ export function IaLessonCard({ lesson }: IaLessonCardProps) {
   const hasPrompts = Boolean(
     lesson.installPrompt || (lesson.prompts && lesson.prompts.length > 0)
   );
-  const title = lesson.memberTitle || lesson.title;
+  const title = locked ? lesson.title : lesson.memberTitle || lesson.title;
+  const thumbSrc = locked
+    ? lesson.publicThumbnailUrl || lesson.thumbnailUrl
+    : lesson.thumbnailUrl;
   const promptCount = lesson.prompts?.length || (lesson.installPrompt ? 1 : 0);
+
+  const handleThumbClick = () => {
+    if (locked) {
+      onLockedClick?.();
+      return;
+    }
+    if (lesson.lessonPreviewUrl) {
+      setIsModalOpen(true);
+    }
+  };
 
   return (
     <>
@@ -109,29 +129,38 @@ export function IaLessonCard({ lesson }: IaLessonCardProps) {
               : 'border-emerald-500/35 bg-[#040d1d] hover:border-emerald-400/60'
         }`}
       >
-        {/* Miniatura 16:9 interactiva con botón de Play (abre el modal pop-up) */}
-        {lesson.lessonPreviewUrl ? (
+        {/* Miniatura 16:9 interactiva con botón Play (abre modal o paywall para no miembros) */}
+        {thumbSrc ? (
           <button
             type="button"
-            onClick={() => setIsModalOpen(true)}
-            aria-label={`Reproducir ${title}`}
-            className="group relative w-full aspect-video bg-[#020817] overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+            onClick={handleThumbClick}
+            disabled={!locked && !lesson.lessonPreviewUrl}
+            aria-label={locked ? `Acceder a ${title}` : `Reproducir ${title}`}
+            className={`group relative w-full aspect-video bg-[#020817] overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+              !locked && !lesson.lessonPreviewUrl ? 'cursor-default' : 'cursor-pointer'
+            }`}
           >
-            {lesson.thumbnailUrl && (
-              <img
-                src={lesson.thumbnailUrl}
-                alt={`Miniatura de ${title}`}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                loading="lazy"
-              />
-            )}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/20 transition-opacity duration-300 group-hover:via-black/35" />
+            <img
+              src={thumbSrc}
+              alt={`Miniatura de ${title}`}
+              className={`w-full h-full object-cover transition-transform duration-500 ${
+                locked || lesson.lessonPreviewUrl ? 'group-hover:scale-105' : ''
+              }`}
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/15 transition-opacity duration-300 group-hover:via-black/30" />
 
             {/* Badges superiores */}
             <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-1.5">
                 {lesson.numberBadge && (
-                  <Badge className="bg-emerald-500 text-black font-black text-[10px] uppercase tracking-wider border-none shadow-md">
+                  <Badge
+                    className={`font-black text-[10px] uppercase tracking-wider border-none shadow-md ${
+                      isComingSoon
+                        ? 'bg-amber-400/95 text-black'
+                        : 'bg-emerald-500 text-black'
+                    }`}
+                  >
                     {lesson.numberBadge}
                   </Badge>
                 )}
@@ -142,19 +171,50 @@ export function IaLessonCard({ lesson }: IaLessonCardProps) {
                   </Badge>
                 )}
               </div>
-              <Badge
-                variant="outline"
-                className="border-white/30 bg-black/60 backdrop-blur-sm text-white text-[10px] font-bold uppercase"
-              >
-                <PlayCircle className="mr-1 h-3 w-3 text-emerald-400" />
-                1080p
-              </Badge>
+
+              {locked ? (
+                <Badge
+                  variant="outline"
+                  className="border-amber-400/50 bg-black/70 backdrop-blur-sm text-amber-300 text-[10px] font-bold uppercase"
+                >
+                  <Lock className="mr-1 h-3 w-3" />
+                  Miembros
+                </Badge>
+              ) : isComingSoon ? (
+                <Badge
+                  variant="outline"
+                  className="border-amber-400/40 bg-black/65 backdrop-blur-sm text-amber-300 text-[10px] font-bold uppercase"
+                >
+                  <Clock className="mr-1 h-3 w-3" />
+                  Próximamente
+                </Badge>
+              ) : (
+                <Badge
+                  variant="outline"
+                  className="border-white/30 bg-black/60 backdrop-blur-sm text-white text-[10px] font-bold uppercase"
+                >
+                  <PlayCircle className="mr-1 h-3 w-3 text-emerald-400" />
+                  1080p
+                </Badge>
+              )}
             </div>
 
             {/* Botón Play central */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="flex h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem] items-center justify-center rounded-full bg-emerald-500/95 text-black shadow-2xl shadow-emerald-500/40 ring-4 ring-white/25 transition-all duration-300 group-hover:scale-110 group-hover:bg-emerald-400">
-                <Play className="h-7 w-7 sm:h-8 sm:w-8 fill-current ml-1" />
+              <span
+                className={`flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full shadow-2xl ring-4 ring-white/25 transition-all duration-300 ${
+                  isComingSoon && !locked
+                    ? 'bg-amber-400/90 text-black'
+                    : 'bg-emerald-500/95 text-black shadow-emerald-500/40 group-hover:scale-110 group-hover:bg-emerald-400'
+                }`}
+              >
+                {locked ? (
+                  <Lock className="h-6 w-6 sm:h-7 sm:w-7" />
+                ) : isComingSoon ? (
+                  <Clock className="h-6 w-6 sm:h-7 sm:w-7" />
+                ) : (
+                  <Play className="h-7 w-7 fill-current ml-1" />
+                )}
               </span>
             </div>
 
@@ -168,20 +228,6 @@ export function IaLessonCard({ lesson }: IaLessonCardProps) {
           </button>
         ) : (
           <div className="relative w-full aspect-video bg-gradient-to-br from-[#0b235a] via-[#07163b] to-[#040d24] flex flex-col items-center justify-center gap-2.5 border-b border-amber-400/20 overflow-hidden">
-            <div className="absolute top-3 left-3 flex items-center gap-2">
-              {lesson.numberBadge && (
-                <Badge className="bg-amber-500/20 text-amber-300 font-black text-[10px] uppercase tracking-wider border border-amber-400/35">
-                  {lesson.numberBadge}
-                </Badge>
-              )}
-              <Badge
-                variant="outline"
-                className="border-amber-400/40 text-amber-300 bg-black/40 text-[10px] font-bold uppercase"
-              >
-                <Clock className="mr-1 h-3 w-3" />
-                Próximamente
-              </Badge>
-            </div>
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-400/40 bg-amber-500/10 text-amber-300">
               <Subtitles className="h-7 w-7" />
             </div>
@@ -204,96 +250,159 @@ export function IaLessonCard({ lesson }: IaLessonCardProps) {
             )}
           </div>
 
-          {/* Botones de acción (el mismo Descargar material en todas las lecciones) */}
+          {/* Botones de acción: visibles para todos; para no miembros abren pop-up SIN revelar herramientas ni enlaces */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-auto">
-            {lesson.externalTool && (
-              <Button
-                asChild
-                size="sm"
-                className="h-auto min-h-9 py-2 px-2.5 rounded-xl bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-wider text-[10px] whitespace-normal text-center leading-tight"
-              >
-                <a
-                  href={lesson.externalTool.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+            {locked ? (
+              <>
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={onLockedClick}
+                  className="h-auto min-h-9 py-2 px-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-wider text-[10px] whitespace-normal text-center leading-tight"
                 >
-                  <ExternalLink className="mr-1.5 h-3.5 w-3.5 shrink-0" />
-                  <span>{lesson.externalTool.label}</span>
-                </a>
-              </Button>
-            )}
-
-            {lesson.lessonUrl && (
-              <Button
-                asChild
-                size="sm"
-                variant="outline"
-                className="h-auto min-h-9 py-2 px-2.5 rounded-xl border-emerald-500/45 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200 font-black uppercase tracking-wider text-[10px] whitespace-normal text-center leading-tight"
-              >
-                <a
-                  href={lesson.lessonUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Download className="mr-1.5 h-3.5 w-3.5 shrink-0" />
+                  <Lock className="mr-1.5 h-3.5 w-3.5 shrink-0" />
                   <span>Descargar lección</span>
-                </a>
-              </Button>
-            )}
+                </Button>
 
-            {lesson.materialUrl && (
-              <Button
-                asChild
-                size="sm"
-                variant="outline"
-                className={`h-auto min-h-9 py-2 px-2.5 rounded-xl border-white/20 bg-white/[0.05] hover:bg-white/[0.1] text-gray-100 font-black uppercase tracking-wider text-[10px] whitespace-normal text-center leading-tight ${
-                  !lesson.externalTool && !lesson.lessonUrl ? 'sm:col-span-2' : ''
-                }`}
-              >
-                <a
-                  href={lesson.materialUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={onLockedClick}
+                  className="h-auto min-h-9 py-2 px-2.5 rounded-xl border-white/20 bg-white/[0.05] hover:bg-white/[0.1] text-gray-100 font-black uppercase tracking-wider text-[10px] whitespace-normal text-center leading-tight"
                 >
                   <FolderDown className="mr-1.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
                   <span>Descargar material</span>
-                </a>
-              </Button>
-            )}
+                </Button>
 
-            {hasPrompts && (
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                onClick={() => setShowPrompts((prev) => !prev)}
-                className={`h-auto min-h-9 py-2 px-2.5 rounded-xl font-black uppercase tracking-wider text-[10px] whitespace-normal text-center leading-tight ${
-                  isInstallLesson
-                    ? 'border-amber-400/55 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200'
-                    : 'border-cyan-400/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200'
-                }`}
-              >
-                <Terminal className="mr-1.5 h-3.5 w-3.5 shrink-0" />
-                <span>
-                  {showPrompts
-                    ? 'Ocultar prompts'
-                    : isInstallLesson
-                      ? 'Prompt destacado'
-                      : promptCount > 1
-                        ? `Ver prompts (${promptCount})`
-                        : 'Ver prompt'}
-                </span>
-                {showPrompts ? (
-                  <ChevronUp className="ml-1 h-3.5 w-3.5 shrink-0" />
-                ) : (
-                  <ChevronDown className="ml-1 h-3.5 w-3.5 shrink-0" />
+                {hasPrompts && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={onLockedClick}
+                    className={`h-auto min-h-9 py-2 px-2.5 rounded-xl font-black uppercase tracking-wider text-[10px] whitespace-normal text-center leading-tight ${
+                      isInstallLesson
+                        ? 'border-amber-400/55 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200'
+                        : 'border-cyan-400/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200'
+                    }`}
+                  >
+                    <Copy className="mr-1.5 h-3.5 w-3.5 shrink-0" />
+                    <span>
+                      {isInstallLesson
+                        ? 'Copiar prompt destacado'
+                        : promptCount > 1
+                          ? `Copiar prompts (${promptCount})`
+                          : 'Copiar prompt'}
+                    </span>
+                  </Button>
                 )}
-              </Button>
+
+                {lesson.externalTool && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={onLockedClick}
+                    className="h-auto min-h-9 py-2 px-2.5 rounded-xl border-primary/45 bg-primary/15 hover:bg-primary/25 text-blue-200 font-black uppercase tracking-wider text-[10px] whitespace-normal text-center leading-tight"
+                  >
+                    <ExternalLink className="mr-1.5 h-3.5 w-3.5 shrink-0" />
+                    <span>Enlace del recurso</span>
+                  </Button>
+                )}
+              </>
+            ) : (
+              <>
+                {lesson.externalTool && (
+                  <Button
+                    asChild
+                    size="sm"
+                    className="h-auto min-h-9 py-2 px-2.5 rounded-xl bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-wider text-[10px] whitespace-normal text-center leading-tight"
+                  >
+                    <a
+                      href={lesson.externalTool.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <ExternalLink className="mr-1.5 h-3.5 w-3.5 shrink-0" />
+                      <span>{lesson.externalTool.label}</span>
+                    </a>
+                  </Button>
+                )}
+
+                {lesson.lessonUrl && (
+                  <Button
+                    asChild
+                    size="sm"
+                    variant="outline"
+                    className="h-auto min-h-9 py-2 px-2.5 rounded-xl border-emerald-500/45 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200 font-black uppercase tracking-wider text-[10px] whitespace-normal text-center leading-tight"
+                  >
+                    <a
+                      href={lesson.lessonUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Download className="mr-1.5 h-3.5 w-3.5 shrink-0" />
+                      <span>Descargar lección</span>
+                    </a>
+                  </Button>
+                )}
+
+                {lesson.materialUrl && (
+                  <Button
+                    asChild
+                    size="sm"
+                    variant="outline"
+                    className={`h-auto min-h-9 py-2 px-2.5 rounded-xl border-white/20 bg-white/[0.05] hover:bg-white/[0.1] text-gray-100 font-black uppercase tracking-wider text-[10px] whitespace-normal text-center leading-tight ${
+                      !lesson.externalTool && !lesson.lessonUrl ? 'sm:col-span-2' : ''
+                    }`}
+                  >
+                    <a
+                      href={lesson.materialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <FolderDown className="mr-1.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                      <span>Descargar material</span>
+                    </a>
+                  </Button>
+                )}
+
+                {hasPrompts && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setShowPrompts((prev) => !prev)}
+                    className={`h-auto min-h-9 py-2 px-2.5 rounded-xl font-black uppercase tracking-wider text-[10px] whitespace-normal text-center leading-tight ${
+                      isInstallLesson
+                        ? 'border-amber-400/55 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200'
+                        : 'border-cyan-400/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200'
+                    }`}
+                  >
+                    <Terminal className="mr-1.5 h-3.5 w-3.5 shrink-0" />
+                    <span>
+                      {showPrompts
+                        ? 'Ocultar prompts'
+                        : isInstallLesson
+                          ? 'Prompt destacado'
+                          : promptCount > 1
+                            ? `Ver prompts (${promptCount})`
+                            : 'Ver prompt'}
+                    </span>
+                    {showPrompts ? (
+                      <ChevronUp className="ml-1 h-3.5 w-3.5 shrink-0" />
+                    ) : (
+                      <ChevronDown className="ml-1 h-3.5 w-3.5 shrink-0" />
+                    )}
+                  </Button>
+                )}
+              </>
             )}
           </div>
 
-          {/* Drawer desplegable con los prompts de referencia */}
-          {hasPrompts && showPrompts && (
+          {/* Drawer desplegable con los prompts reales (SOLO miembros) */}
+          {!locked && hasPrompts && showPrompts && (
             <div
               className={`rounded-xl border p-3 space-y-2.5 ${
                 isInstallLesson
@@ -370,8 +479,8 @@ export function IaLessonCard({ lesson }: IaLessonCardProps) {
         </div>
       </div>
 
-      {/* Modal / Pop-up reproductor de video */}
-      {lesson.lessonPreviewUrl && (
+      {/* Modal / Pop-up reproductor de video (SOLO miembros) */}
+      {!locked && lesson.lessonPreviewUrl && (
         <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
           <DialogContent className="max-w-5xl w-[95vw] p-0 bg-[#020617] border border-emerald-500/40 text-white overflow-hidden rounded-2xl">
             <DialogHeader className="px-4 sm:px-6 pt-4 pb-3 border-b border-white/10 bg-white/[0.03] text-left">

@@ -1,8 +1,16 @@
 'use client';
 
+import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import {
   CheckCircle2,
   Crown,
@@ -37,6 +45,7 @@ import {
 
 export default function IACoursePromoPage() {
   const { handleInscribe, isMember } = useInscribe();
+  const [showLockedDialog, setShowLockedDialog] = useState(false);
 
   if (isMember) {
     return (
@@ -371,6 +380,7 @@ export default function IACoursePromoPage() {
                 key={module.id}
                 className={cn(
                   'rounded-2xl overflow-hidden flex flex-col',
+                  (module.id === 'modulo-01' || module.id === 'modulo-02') && 'lg:col-span-2',
                   module.isAvailableNow
                     ? 'bg-emerald-500/[0.05] border border-emerald-500/40'
                     : 'bg-white/[0.03] border border-white/10'
@@ -384,7 +394,7 @@ export default function IACoursePromoPage() {
                     {module.isAvailableNow ? (
                       <Badge className="bg-amber-500/20 text-amber-300 border border-amber-400/40 font-black text-[10px] uppercase">
                         <Lock className="mr-1 h-3 w-3" />
-                        Solo miembros · Desglose gratuito
+                        Solo miembros · Vista previa
                       </Badge>
                     ) : (
                       <Badge variant="outline" className="border-white/15 text-gray-300 text-[10px]">
@@ -398,22 +408,76 @@ export default function IACoursePromoPage() {
                 </CardHeader>
 
                 <CardContent className="p-5 pt-0 flex-grow flex flex-col justify-between gap-4">
-                  <ul className="space-y-2">
-                    {module.lessons.map((lesson) => (
-                      <li
-                        key={lesson.id}
-                        className="flex items-start justify-between gap-2.5 rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2 text-xs md:text-sm text-gray-300 leading-snug"
-                      >
-                        <div className="flex items-start gap-2.5">
-                          <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
-                          <span>{lesson.title}</span>
+                  {module.id === 'modulo-01' ? (
+                    <div className="space-y-4">
+                      {/* Banner público de prompts copiables (sin revelar herramientas) */}
+                      <div className="rounded-2xl border border-amber-400/45 bg-gradient-to-r from-amber-500/[0.12] via-emerald-500/[0.08] to-cyan-500/[0.08] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+                        <div className="space-y-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <Badge className="bg-amber-400 text-black border-none font-black text-[10px] uppercase tracking-wider">
+                              <Sparkles className="mr-1 h-3 w-3" />
+                              Prompt destacado · Lección 01
+                            </Badge>
+                            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-cyan-200">
+                              <Terminal className="h-3.5 w-3.5 shrink-0" />
+                              Cada lección incluye los prompts listos para copiar
+                            </span>
+                          </div>
+                          <p className="text-xs text-gray-200 leading-relaxed">
+                            Adquiere tu acceso para desbloquear todos los videos 1080p, materiales descargables y el <strong>prompt completo de instalación</strong> de la Lección 01.
+                          </p>
                         </div>
-                        {module.isMembersOnly && (
-                          <Lock className="h-3.5 w-3.5 text-amber-300/80 shrink-0 mt-0.5" />
-                        )}
-                      </li>
-                    ))}
-                  </ul>
+                        <Button
+                          type="button"
+                          size="sm"
+                          onClick={() => setShowLockedDialog(true)}
+                          className="h-9 px-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-black uppercase tracking-wider text-[10px] shadow-md shrink-0"
+                        >
+                          <Lock className="mr-1.5 h-3.5 w-3.5" />
+                          Copiar prompt de instalación
+                        </Button>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {module.lessons.map((lesson) => (
+                          <IaLessonCard
+                            key={lesson.id}
+                            lesson={lesson}
+                            locked
+                            onLockedClick={() => setShowLockedDialog(true)}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  ) : module.id === 'modulo-02' ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                      {module.lessons.map((lesson) => (
+                        <IaLessonCard
+                          key={lesson.id}
+                          lesson={lesson}
+                          locked
+                          onLockedClick={() => setShowLockedDialog(true)}
+                        />
+                      ))}
+                    </div>
+                  ) : (
+                    <ul className="space-y-2">
+                      {module.lessons.map((lesson) => (
+                        <li
+                          key={lesson.id}
+                          className="flex items-start justify-between gap-2.5 rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2 text-xs md:text-sm text-gray-300 leading-snug"
+                        >
+                          <div className="flex items-start gap-2.5">
+                            <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                            <span>{lesson.title}</span>
+                          </div>
+                          {module.isMembersOnly && (
+                            <Lock className="h-3.5 w-3.5 text-amber-300/80 shrink-0 mt-0.5" />
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
 
                   {module.isAvailableNow && (
                     <div className="rounded-xl border border-amber-400/30 bg-amber-500/[0.06] p-3.5 space-y-2.5">
@@ -464,6 +528,50 @@ export default function IACoursePromoPage() {
           </div>
         </Card>
       </section>
+
+      {/* POP-UP DE ACCESO EXCLUSIVO PARA NO MIEMBROS */}
+      <Dialog open={showLockedDialog} onOpenChange={setShowLockedDialog}>
+        <DialogContent className="max-w-md w-[92vw] bg-[#040d1d] border border-amber-400/45 text-white rounded-2xl p-6 space-y-4">
+          <DialogHeader className="text-left space-y-2.5">
+            <div className="flex items-center gap-2">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-400/15 border border-amber-400/40 text-amber-300">
+                <Lock className="h-5 w-5" />
+              </span>
+              <Badge className="bg-amber-400 text-black border-none font-black text-[10px] uppercase tracking-wider">
+                Contenido exclusivo
+              </Badge>
+            </div>
+            <DialogTitle className="text-xl font-black text-white leading-snug">
+              Accede o compra el curso para desbloquear esta lección
+            </DialogTitle>
+            <DialogDescription className="text-sm text-gray-300 leading-relaxed">
+              Inicia sesión si ya eres miembro o adquiere tu <strong>acceso único de por vida</strong> para reproducir todos los videos en 1080p, descargar los materiales, acceder a los recursos y copiar todos los prompts exactos de cada clase.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+            <Button
+              type="button"
+              onClick={() => {
+                setShowLockedDialog(false);
+                handleInscribe();
+              }}
+              className="flex-1 h-11 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-black font-black uppercase tracking-wider text-xs"
+            >
+              <Crown className="mr-2 h-4 w-4 shrink-0" />
+              Acceder / Comprar
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setShowLockedDialog(false)}
+              className="h-11 px-5 rounded-xl border-white/20 bg-white/5 hover:bg-white/10 text-gray-200 font-bold uppercase tracking-wider text-xs"
+            >
+              Cerrar
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

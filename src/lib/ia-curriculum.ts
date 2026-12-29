@@ -579,6 +579,7 @@ export interface IaLesson {
   summary?: string;
   durationLabel?: string;
   thumbnailUrl?: string;
+  publicThumbnailUrl?: string;
   downloadUrl?: string;
   lessonUrl?: string;
   lessonPreviewUrl?: string;
@@ -666,6 +667,7 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
         summary: 'Elimina el eco y el ruido ambiente para transformar la voz de cualquier grabación en audio claro y profesional (-28.3 dB ruido).',
         durationLabel: '5:03',
         thumbnailUrl: '/ia-lessons/leccion-03-thumb.jpg',
+        publicThumbnailUrl: '/ia-lessons/leccion-03-public-thumb.jpg',
         lessonUrl: IA_MODULE_1_LESSON_3_DOWNLOAD_URL,
         lessonPreviewUrl: IA_MODULE_1_LESSON_3_PREVIEW_URL,
         lessonViewUrl: IA_MODULE_1_LESSON_3_VIDEO_URL,
@@ -711,6 +713,7 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
         memberTitle: '1. Crear la historia',
         summary: 'Define formato, duración, plataforma, estilo visual, lugar, diálogos, voz en off, final inesperado y viralidad con un asistente guiado.',
         durationLabel: 'Próximamente',
+        thumbnailUrl: '/ia-lessons/m2-leccion-01-thumb.jpg',
         prompts: [
           ...IA_MODULE_2_LESSON_1_PROMPTS,
           {
@@ -728,6 +731,7 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
         memberTitle: '2. Crear el escenario',
         summary: 'Diseña y fija visualmente las locaciones principales para mantener continuidad en toda la historia.',
         durationLabel: 'Próximamente',
+        thumbnailUrl: '/ia-lessons/m2-leccion-02-thumb.jpg',
         isComingSoon: true,
         isLessonPending: true,
       },
@@ -738,6 +742,7 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
         memberTitle: '3. Crear la zona de personajes',
         summary: 'Genera y organiza personajes 100 % ficticios con identidad y vestuario consistentes desde distintos ángulos.',
         durationLabel: 'Próximamente',
+        thumbnailUrl: '/ia-lessons/m2-leccion-03-thumb.jpg',
         isComingSoon: true,
         isLessonPending: true,
       },
@@ -748,6 +753,7 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
         memberTitle: '4. Definir los planos',
         summary: 'Planifica el storyboard, los encuadres, la escala y los movimientos de cámara de cada escena.',
         durationLabel: 'Próximamente',
+        thumbnailUrl: '/ia-lessons/m2-leccion-04-thumb.jpg',
         isComingSoon: true,
         isLessonPending: true,
       },
@@ -758,6 +764,7 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
         memberTitle: '5. Desarrollo de los planos',
         summary: 'Genera y anima cada plano respetando los escenarios, personajes, ritmo y continuidad narrativa.',
         durationLabel: 'Próximamente',
+        thumbnailUrl: '/ia-lessons/m2-leccion-05-thumb.jpg',
         isComingSoon: true,
         isLessonPending: true,
       },
@@ -768,6 +775,7 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
         memberTitle: '6. Edición final',
         summary: 'Une todas las escenas con montaje, color, música, voces/diálogos, subtítulos y exportación lista para publicar.',
         durationLabel: 'Próximamente',
+        thumbnailUrl: '/ia-lessons/m2-leccion-06-thumb.jpg',
         isComingSoon: true,
         isLessonPending: true,
       },
