@@ -66,7 +66,18 @@ export const IA_LEGACY_MODULE_1_DOWNLOAD_URL =
   'https://drive.google.com/drive/folders/1zl_-itLGGWEpkMLmzjZJLA3tnGkv8EFM';
 
 export const IA_MODULE_2_DOWNLOAD_URL =
-  'https://drive.google.com/drive/folders/18MljbRUY_n8nRRPqY56r3_OaQeXbsvJj';
+  'https://drive.google.com/drive/folders/13VBXAlePqerroQU2k3GfbuthdKCqsTPx';
+
+export const IA_MODULE_2_LESSON_1_VIDEO_ID = '1XZ_dl6--BZpWy33CQBYTywz_onnFrgZM';
+
+export const IA_MODULE_2_LESSON_1_PREVIEW_URL =
+  `https://drive.google.com/file/d/${IA_MODULE_2_LESSON_1_VIDEO_ID}/preview`;
+
+export const IA_MODULE_2_LESSON_1_VIDEO_URL =
+  `https://drive.google.com/file/d/${IA_MODULE_2_LESSON_1_VIDEO_ID}/view?usp=drivesdk`;
+
+export const IA_MODULE_2_LESSON_1_DOWNLOAD_URL =
+  `https://drive.google.com/uc?id=${IA_MODULE_2_LESSON_1_VIDEO_ID}&export=download`;
 
 export const IA_ANTIGRAVITY_DOWNLOAD_URL = 'https://antigravity.google';
 
@@ -710,18 +721,22 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
     numberLabel: 'MÓDULO 02',
     title: 'Edición video to video: historia con personajes ficticios',
     memberTitle: 'Edición video to video: historia con personajes ficticios',
-    isAvailableNow: false,
+    isAvailableNow: true,
+    isMembersOnly: true,
     memberReleaseNote:
-      'En preparación. Crea una historia original con personajes 100 % inexistentes en la vida real, desde el guion y el escenario hasta la edición final. Ya puedes copiar el prompt del skill inicial en la Lección 01.',
+      'La Lección 01 ya está disponible en 1080p junto con sus dos prompts listos para copiar (no requiere descargar material). Las demás lecciones del módulo se irán publicando progresivamente.',
     lessons: [
       {
         id: 'm2-l1',
         numberBadge: 'Lección 01',
         title: '1. Crear la historia',
         memberTitle: '1. Crear la historia',
-        summary: 'Define formato, duración, plataforma, estilo visual, lugar, diálogos, voz en off, final inesperado y viralidad con un asistente guiado.',
-        durationLabel: 'Próximamente',
+        summary: 'Define formato, duración, plataforma, estilo visual, lugar, diálogos, voz en off, final inesperado y viralidad con un asistente guiado. Todo se crea desde cero (sin material descargable).',
+        durationLabel: '6:20',
         thumbnailUrl: '/ia-lessons/m2-leccion-01-thumb.jpg',
+        lessonUrl: IA_MODULE_2_LESSON_1_DOWNLOAD_URL,
+        lessonPreviewUrl: IA_MODULE_2_LESSON_1_PREVIEW_URL,
+        lessonViewUrl: IA_MODULE_2_LESSON_1_VIDEO_URL,
         prompts: [
           ...IA_MODULE_2_LESSON_1_PROMPTS,
           {
@@ -729,8 +744,8 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
             text: IA_MODULE_2_STORY_SKILL_PROMPT,
           },
         ],
-        isComingSoon: true,
-        isLessonPending: true,
+        isComingSoon: false,
+        isLessonPending: false,
       },
       {
         id: 'm2-l2',
