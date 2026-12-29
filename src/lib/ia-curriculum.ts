@@ -549,6 +549,28 @@ export const IA_LESSON_4_PROMPTS: IaLessonPrompt[] = [
   },
 ];
 
+export const IA_MODULE_2_LESSON_1_PROMPTS: IaLessonPrompt[] = [
+  {
+    label: '1. Iniciar la historia paso a paso',
+    text: 'Ayúdeme a crear una historia para el Módulo 2 con personajes 100 % ficticios. Hazme primero las preguntas necesarias antes de escribirla.',
+  },
+];
+
+export const IA_MODULE_2_STORY_SKILL_PROMPT = `Crea y guarda un skill llamado \`historia-v2v-studio\` en \`~/.gemini/config/skills/historia-v2v-studio/SKILL.md\` que actúe como guionista y director creativo para crear historias con personajes 100 % ficticios (inexistentes en la vida real) destinadas a edición video to video.
+
+Cuando el usuario diga "ayúdeme a crear una historia" (o similar), NO escribas la historia de inmediato: haz primero estas preguntas en orden y en español:
+1. Resolución del video (720p, 1080p o 4K).
+2. Duración aproximada (15 s, 30 s, 60 s, 90 s, etc.).
+3. Dónde va a ser publicado (para definir automáticamente la relación de aspecto: 9:16 vertical, 16:9 horizontal, 4:5 o 1:1).
+4. Tipo de animación o estilo visual (realista, cinematográfico, hiperrealista, 2D, 3D, anime, etc.).
+5. Lugar donde se desarrolla (mundo de fantasía, país, ciudad o época) para adaptar diálogos, acento y modismos.
+6. Si va a tener voz en off (Sí / No, y si Sí, qué tono de voz).
+7. Si ya tiene una idea. Si responde No, pídele elegir categoría (documental, informativo, comedia, terror, drama, ciencia ficción, fantasía, suspenso, acción o motivacional) y proponle 3 ideas originales para elegir.
+8. Si quiere un final inesperado (plot twist) (Sí / No).
+9. Si necesita que sea viral (Sí / No — si Sí, incluye gancho en 0–3 s, ritmo rápido y cierre memorable).
+
+Con sus respuestas, entrega una Biblia de historia lista para las siguientes fases del Módulo 2: ficha técnica, logline, lista de escenarios, lista de personajes 100 % ficticios, guion completo por escenas con tiempos/diálogos/sonido y verificación de duración.`;
+
 export interface IaLesson {
   id: string;
   numberBadge?: string;
@@ -676,19 +698,78 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
   {
     id: 'modulo-02',
     numberLabel: 'MÓDULO 02',
-    title: 'Módulo 02: Edición básica y flujo con el Agente IA',
-    isAvailableNow: true,
-    downloadUrl: IA_MODULE_2_DOWNLOAD_URL,
+    title: 'Edición video to video: historia con personajes ficticios',
+    memberTitle: 'Edición video to video: historia con personajes ficticios',
+    isAvailableNow: false,
+    memberReleaseNote:
+      'En preparación. Crea una historia original con personajes 100 % inexistentes en la vida real, desde el guion y el escenario hasta la edición final. Ya puedes copiar el prompt del skill inicial en la Lección 01.',
     lessons: [
       {
+        id: 'm2-l1',
+        numberBadge: 'Lección 01',
+        title: '1. Crear la historia',
+        memberTitle: '1. Crear la historia',
+        summary: 'Define formato, duración, plataforma, estilo visual, lugar, diálogos, voz en off, final inesperado y viralidad con un asistente guiado.',
+        durationLabel: 'Próximamente',
+        prompts: [
+          ...IA_MODULE_2_LESSON_1_PROMPTS,
+          {
+            label: '2. Crear el skill de historias (paso único)',
+            text: IA_MODULE_2_STORY_SKILL_PROMPT,
+          },
+        ],
+        isComingSoon: true,
+        isLessonPending: true,
+      },
+      {
+        id: 'm2-l2',
+        numberBadge: 'Lección 02',
+        title: '2. Crear el escenario',
+        memberTitle: '2. Crear el escenario',
+        summary: 'Diseña y fija visualmente las locaciones principales para mantener continuidad en toda la historia.',
+        durationLabel: 'Próximamente',
+        isComingSoon: true,
+        isLessonPending: true,
+      },
+      {
+        id: 'm2-l3',
+        numberBadge: 'Lección 03',
+        title: '3. Crear la zona de personajes',
+        memberTitle: '3. Crear la zona de personajes',
+        summary: 'Genera y organiza personajes 100 % ficticios con identidad y vestuario consistentes desde distintos ángulos.',
+        durationLabel: 'Próximamente',
+        isComingSoon: true,
+        isLessonPending: true,
+      },
+      {
+        id: 'm2-l4',
+        numberBadge: 'Lección 04',
+        title: '4. Definir los planos',
+        memberTitle: '4. Definir los planos',
+        summary: 'Planifica el storyboard, los encuadres, la escala y los movimientos de cámara de cada escena.',
+        durationLabel: 'Próximamente',
+        isComingSoon: true,
+        isLessonPending: true,
+      },
+      {
         id: 'm2-l5',
-        title: '5. Edición básica ágil: cortes, ritmo, música y exportación sin complicaciones.',
-        downloadUrl: IA_MODULE_2_DOWNLOAD_URL,
+        numberBadge: 'Lección 05',
+        title: '5. Desarrollo de los planos',
+        memberTitle: '5. Desarrollo de los planos',
+        summary: 'Genera y anima cada plano respetando los escenarios, personajes, ritmo y continuidad narrativa.',
+        durationLabel: 'Próximamente',
+        isComingSoon: true,
+        isLessonPending: true,
       },
       {
         id: 'm2-l6',
-        title: '6. Estructura para usar el Agente IA y de texto a video con imágenes de referencia.',
-        downloadUrl: IA_MODULE_2_DOWNLOAD_URL,
+        numberBadge: 'Lección 06',
+        title: '6. Edición final',
+        memberTitle: '6. Edición final',
+        summary: 'Une todas las escenas con montaje, color, música, voces/diálogos, subtítulos y exportación lista para publicar.',
+        durationLabel: 'Próximamente',
+        isComingSoon: true,
+        isLessonPending: true,
       },
     ],
   },

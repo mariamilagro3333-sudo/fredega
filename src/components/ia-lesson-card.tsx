@@ -186,7 +186,7 @@ export function IaLessonCard({ lesson }: IaLessonCardProps) {
               <Subtitles className="h-7 w-7" />
             </div>
             <span className="text-[11px] font-black uppercase tracking-widest text-amber-200/90">
-              Última lección · Por grabar
+              Próximamente · Por grabar
             </span>
           </div>
         )}

@@ -113,7 +113,7 @@ export default function IACoursePromoPage() {
                 id={module.id}
                 className={cn(
                   'rounded-2xl overflow-hidden flex flex-col transition-all scroll-mt-24',
-                  module.id === 'modulo-01' && 'lg:col-span-2',
+                  (module.id === 'modulo-01' || module.id === 'modulo-02') && 'lg:col-span-2',
                   module.isAvailableNow
                     ? 'bg-emerald-500/[0.06] border-2 border-emerald-500/45'
                     : 'bg-white/[0.03] border border-white/10'
@@ -212,6 +212,12 @@ export default function IACoursePromoPage() {
                           <IaLessonCard key={lesson.id} lesson={lesson} />
                         ))}
                       </div>
+                    </div>
+                  ) : module.id === 'modulo-02' ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                      {module.lessons.map((lesson) => (
+                        <IaLessonCard key={lesson.id} lesson={lesson} />
+                      ))}
                     </div>
                   ) : (
                     <ul className="space-y-2.5">
