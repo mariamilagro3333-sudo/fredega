@@ -79,6 +79,28 @@ export const IA_MODULE_2_LESSON_1_VIDEO_URL =
 export const IA_MODULE_2_LESSON_1_DOWNLOAD_URL =
   `https://drive.google.com/uc?id=${IA_MODULE_2_LESSON_1_VIDEO_ID}&export=download`;
 
+export const IA_MODULE_2_LESSON_2_VIDEO_ID = '1x3Cxy7u5pREFnm4IsGM4kYFHRni8kh_H';
+
+export const IA_MODULE_2_LESSON_2_PREVIEW_URL =
+  `https://drive.google.com/file/d/${IA_MODULE_2_LESSON_2_VIDEO_ID}/preview`;
+
+export const IA_MODULE_2_LESSON_2_VIDEO_URL =
+  `https://drive.google.com/file/d/${IA_MODULE_2_LESSON_2_VIDEO_ID}/view?usp=drivesdk`;
+
+export const IA_MODULE_2_LESSON_2_DOWNLOAD_URL =
+  `https://drive.google.com/uc?id=${IA_MODULE_2_LESSON_2_VIDEO_ID}&export=download`;
+
+export const IA_MODULE_2_LESSON_2_PROMPTS = [
+  {
+    label: '1. Generar el escenario 360° (en la misma conversación)',
+    text: 'Genérame ahora el escenario.',
+  },
+  {
+    label: '2. Pasar a los personajes (hojas de 4 ángulos)',
+    text: 'Sí, pasemos a los personajes.',
+  },
+];
+
 export const IA_ANTIGRAVITY_DOWNLOAD_URL = 'https://antigravity.google';
 
 export const IA_WHATSAPP_CHANNEL_URL =
@@ -724,7 +746,7 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
     isAvailableNow: true,
     isMembersOnly: true,
     memberReleaseNote:
-      'La Lección 01 ya está disponible en 1080p junto con sus dos prompts listos para copiar (no requiere descargar material). Las demás lecciones del módulo se irán publicando progresivamente.',
+      'Las Lecciones 01 y 02 ya están disponibles en 1080p con sus prompts listos para copiar (no requiere descargar material). Escenarios 360° y personajes se unificaron en una sola lección.',
     lessons: [
       {
         id: 'm2-l1',
@@ -750,20 +772,24 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
       {
         id: 'm2-l2',
         numberBadge: 'Lección 02',
-        title: '2. Crear el escenario',
-        memberTitle: '2. Crear el escenario',
-        summary: 'Diseña y fija visualmente las locaciones principales para mantener continuidad en toda la historia.',
-        durationLabel: 'Próximamente',
+        title: '2. Crear el escenario 360° y los personajes',
+        memberTitle: '2. Crear el escenario 360° y los personajes',
+        summary: 'Genera las 10 vistas consistentes del escenario en 360° (exterior e interior) y las hojas de 4 ángulos de tus personajes 100 % ficticios dentro de una misma sesión (sin material descargable).',
+        durationLabel: '4:24',
         thumbnailUrl: '/ia-lessons/m2-leccion-02-thumb.jpg',
-        isComingSoon: true,
-        isLessonPending: true,
+        lessonUrl: IA_MODULE_2_LESSON_2_DOWNLOAD_URL,
+        lessonPreviewUrl: IA_MODULE_2_LESSON_2_PREVIEW_URL,
+        lessonViewUrl: IA_MODULE_2_LESSON_2_VIDEO_URL,
+        prompts: IA_MODULE_2_LESSON_2_PROMPTS,
+        isComingSoon: false,
+        isLessonPending: false,
       },
       {
         id: 'm2-l3',
         numberBadge: 'Lección 03',
-        title: '3. Crear la zona de personajes',
-        memberTitle: '3. Crear la zona de personajes',
-        summary: 'Genera y organiza personajes 100 % ficticios con identidad y vestuario consistentes desde distintos ángulos.',
+        title: '3. Definir los planos',
+        memberTitle: '3. Definir los planos',
+        summary: 'Planifica el storyboard, los encuadres, la escala y los movimientos de cámara de cada escena.',
         durationLabel: 'Próximamente',
         thumbnailUrl: '/ia-lessons/m2-leccion-03-thumb.jpg',
         isComingSoon: true,
@@ -772,9 +798,9 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
       {
         id: 'm2-l4',
         numberBadge: 'Lección 04',
-        title: '4. Definir los planos',
-        memberTitle: '4. Definir los planos',
-        summary: 'Planifica el storyboard, los encuadres, la escala y los movimientos de cámara de cada escena.',
+        title: '4. Desarrollo de los planos',
+        memberTitle: '4. Desarrollo de los planos',
+        summary: 'Genera y anima cada plano respetando los escenarios, personajes, ritmo y continuidad narrativa.',
         durationLabel: 'Próximamente',
         thumbnailUrl: '/ia-lessons/m2-leccion-04-thumb.jpg',
         isComingSoon: true,
@@ -783,22 +809,11 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
       {
         id: 'm2-l5',
         numberBadge: 'Lección 05',
-        title: '5. Desarrollo de los planos',
-        memberTitle: '5. Desarrollo de los planos',
-        summary: 'Genera y anima cada plano respetando los escenarios, personajes, ritmo y continuidad narrativa.',
-        durationLabel: 'Próximamente',
-        thumbnailUrl: '/ia-lessons/m2-leccion-05-thumb.jpg',
-        isComingSoon: true,
-        isLessonPending: true,
-      },
-      {
-        id: 'm2-l6',
-        numberBadge: 'Lección 06',
-        title: '6. Edición final',
-        memberTitle: '6. Edición final',
+        title: '5. Edición final',
+        memberTitle: '5. Edición final',
         summary: 'Une todas las escenas con montaje, color, música, voces/diálogos, subtítulos y exportación lista para publicar.',
         durationLabel: 'Próximamente',
-        thumbnailUrl: '/ia-lessons/m2-leccion-06-thumb.jpg',
+        thumbnailUrl: '/ia-lessons/m2-leccion-05-thumb.jpg',
         isComingSoon: true,
         isLessonPending: true,
       },
