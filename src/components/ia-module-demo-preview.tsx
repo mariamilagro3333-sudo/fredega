@@ -17,6 +17,10 @@ interface IaModuleDemoPreviewProps {
   description?: string;
   thumbnailUrl?: string;
   videoUrl?: string;
+  durationLabel?: string;
+  modalTitle?: string;
+  modalDescription?: string;
+  isVertical?: boolean;
 }
 
 export function IaModuleDemoPreview({
@@ -25,6 +29,10 @@ export function IaModuleDemoPreview({
   description = 'Haz clic en la miniatura para reproducir en ventana emergente el resultado que lograrás al completar este módulo.',
   thumbnailUrl = '/ia-lessons/modulo-01-resultado-thumb.jpg',
   videoUrl = '/ia-lessons/modulo-01-resultado.mp4',
+  durationLabel = '0:10',
+  modalTitle = 'Resultado del Módulo 1 · Antes y después',
+  modalDescription = 'Escenario con iluminación realista, voz limpia y subtítulos dinámicos.',
+  isVertical = false,
 }: IaModuleDemoPreviewProps) {
   const [open, setOpen] = useState(false);
 
@@ -40,7 +48,7 @@ export function IaModuleDemoPreview({
         >
           <img
             src={thumbnailUrl}
-            alt="Miniatura del resultado del Módulo 1"
+            alt={`Miniatura de ${modalTitle}`}
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
           />
@@ -50,7 +58,7 @@ export function IaModuleDemoPreview({
             </span>
           </div>
           <span className="sm:hidden absolute bottom-2.5 right-2.5 rounded-md bg-black/80 backdrop-blur-sm border border-white/15 px-2 py-0.5 text-[10px] font-mono font-bold text-white">
-            0:10
+            {durationLabel}
           </span>
         </button>
 
@@ -87,13 +95,13 @@ export function IaModuleDemoPreview({
 
       {/* Pop-up completo cuadrado */}
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-[94vw] sm:max-w-xl bg-[#020617] border border-cyan-400/40 text-white p-0 overflow-hidden rounded-2xl shadow-2xl">
+        <DialogContent className={`max-w-[94vw] ${isVertical ? 'sm:max-w-md' : 'sm:max-w-xl'} bg-[#020617] border border-cyan-400/40 text-white p-0 overflow-hidden rounded-2xl shadow-2xl`}>
           <DialogHeader className="px-4 py-3.5 sm:px-5 pr-12 border-b border-white/10 text-left space-y-0.5">
             <DialogTitle className="text-sm sm:text-base font-black text-white leading-snug">
-              Resultado del Módulo 1 · Antes y después
+              {modalTitle}
             </DialogTitle>
             <DialogDescription className="text-xs text-gray-400">
-              Escenario con iluminación realista, voz limpia y subtítulos dinámicos.
+              {modalDescription}
             </DialogDescription>
           </DialogHeader>
 
@@ -106,7 +114,7 @@ export function IaModuleDemoPreview({
                 autoPlay
                 playsInline
                 preload="metadata"
-                className="w-full max-h-[75vh] aspect-square object-contain bg-black"
+                className={`w-full max-h-[75vh] ${isVertical ? 'aspect-[9/16]' : 'aspect-square'} object-contain bg-black`}
               />
             )}
           </div>

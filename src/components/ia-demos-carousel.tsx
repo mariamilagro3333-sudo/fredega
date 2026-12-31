@@ -61,6 +61,13 @@ export const IA_DEMO_VIDEOS: IaDemoVideo[] = [
     isSquare: true,
   },
   {
+    id: 'resultado-modulo-02',
+    title: 'Resultado del Módulo 2',
+    description: 'Cortometraje vertical «El Guardián del Barrio Abajo» con personajes 100 % ficticios y remate en corte negro.',
+    thumbnailUrl: '/ia-lessons/modulo-02-resultado-thumb.jpg',
+    videoUrl: '/ia-lessons/modulo-02-resultado.mp4',
+  },
+  {
     id: 'montajes-con-videos',
     title: 'Hacer montajes con videos',
     description: 'Realiza montajes visuales y composiciones impactantes con IA.',

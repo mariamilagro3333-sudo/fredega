@@ -227,10 +227,23 @@ export default function IACoursePromoPage() {
                       </div>
                     </div>
                   ) : module.id === 'modulo-02' ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                      {module.lessons.map((lesson) => (
-                        <IaLessonCard key={lesson.id} lesson={lesson} />
-                      ))}
+                    <div className="space-y-4">
+                      <IaModuleDemoPreview
+                        badgeLabel="Video demo · Resultado del Módulo 2"
+                        title="Mira el cortometraje final real (32 s)"
+                        description="«El Guardián del Barrio Abajo»: personajes 100 % ficticios, escenario 360°, diálogo natural, remate en corte negro y risa final."
+                        thumbnailUrl="/ia-lessons/modulo-02-resultado-thumb.jpg"
+                        videoUrl="/ia-lessons/modulo-02-resultado.mp4"
+                        durationLabel="0:32"
+                        modalTitle="Resultado del Módulo 2 · «El Guardián del Barrio Abajo»"
+                        modalDescription="Cortometraje vertical creado desde cero con personajes ficticios, 2 tomas continuas de 15 s y remate en corte negro."
+                        isVertical
+                      />
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {module.lessons.map((lesson) => (
+                          <IaLessonCard key={lesson.id} lesson={lesson} />
+                        ))}
+                      </div>
                     </div>
                   ) : (
                     <ul className="space-y-2.5">
@@ -457,15 +470,28 @@ export default function IACoursePromoPage() {
                       </div>
                     </div>
                   ) : module.id === 'modulo-02' ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                      {module.lessons.map((lesson) => (
-                        <IaLessonCard
-                          key={lesson.id}
-                          lesson={lesson}
-                          locked
-                          onLockedClick={() => setShowLockedDialog(true)}
-                        />
-                      ))}
+                    <div className="space-y-4">
+                      <IaModuleDemoPreview
+                        badgeLabel="Video demo · Resultado del Módulo 2"
+                        title="Mira el cortometraje final real (32 s)"
+                        description="«El Guardián del Barrio Abajo»: personajes 100 % ficticios, escenario 360°, diálogo natural, remate en corte negro y risa final."
+                        thumbnailUrl="/ia-lessons/modulo-02-resultado-thumb.jpg"
+                        videoUrl="/ia-lessons/modulo-02-resultado.mp4"
+                        durationLabel="0:32"
+                        modalTitle="Resultado del Módulo 2 · «El Guardián del Barrio Abajo»"
+                        modalDescription="Cortometraje vertical creado desde cero con personajes ficticios, 2 tomas continuas de 15 s y remate en corte negro."
+                        isVertical
+                      />
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {module.lessons.map((lesson) => (
+                          <IaLessonCard
+                            key={lesson.id}
+                            lesson={lesson}
+                            locked
+                            onLockedClick={() => setShowLockedDialog(true)}
+                          />
+                        ))}
+                      </div>
                     </div>
                   ) : (
                     <ul className="space-y-2">

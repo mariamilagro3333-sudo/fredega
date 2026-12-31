@@ -101,6 +101,36 @@ export const IA_MODULE_2_LESSON_2_PROMPTS = [
   },
 ];
 
+export const IA_MODULE_2_LESSON_3_VIDEO_ID = '1hrGIel8JK82jKlz6rHQhDDyZ3691NaDu';
+
+export const IA_MODULE_2_LESSON_3_PREVIEW_URL =
+  `https://drive.google.com/file/d/${IA_MODULE_2_LESSON_3_VIDEO_ID}/preview`;
+
+export const IA_MODULE_2_LESSON_3_VIDEO_URL =
+  `https://drive.google.com/file/d/${IA_MODULE_2_LESSON_3_VIDEO_ID}/view?usp=drivesdk`;
+
+export const IA_MODULE_2_LESSON_3_DOWNLOAD_URL =
+  `https://drive.google.com/uc?id=${IA_MODULE_2_LESSON_3_VIDEO_ID}&export=download`;
+
+export const IA_MODULE_2_LESSON_3_PROMPTS = [
+  {
+    label: '1. Aprobar personajes y pasar al storyboard',
+    text: 'Apruebo y pasemos.',
+  },
+  {
+    label: '2. Ajustar fotogramas del storyboard (gratis)',
+    text: 'Sí, claro, la opción A.',
+  },
+  {
+    label: '3. Corregir continuidad a 2 tomas continuas de 15 s',
+    text: 'No me gustó la continuidad. La escena de exterior de un plano a otro no es para nada buena, no hay continuidad de un plano con otro. Entonces hagámoslo de la siguiente manera y téngalo en cuenta de ahora en adelante: toda la escena en un solo fragmento de 15 segundos, y la otra escena ya en el interior, todo en 15 segundos. Ojo con la historia: que no salga el perro grande. Hay también un problema de continuidad: él entra y se muestra el sofá vacío, después el perro aparece de la nada y se teletransporta. Ojo con esas coherencias reales: tratar de ocultar al perro o que no esté en el sillón sino en otro lado, y ya al final cuando se revele el perro esté en otro lado de la casa para que no aparezca así de la nada.',
+  },
+  {
+    label: '4. Pedir opciones para corregir un corte final sin regenerar todo',
+    text: 'Hay un corte de cámara en la escena número 2 al final que no me gusta para nada. ¿Cómo lo podríamos solucionar? La mujer está diciendo la frase final. Primero dígame cómo se podría mejorar, no haga nada todavía.',
+  },
+];
+
 export const IA_ANTIGRAVITY_DOWNLOAD_URL = 'https://antigravity.google';
 
 export const IA_WHATSAPP_CHANNEL_URL =
@@ -746,7 +776,7 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
     isAvailableNow: true,
     isMembersOnly: true,
     memberReleaseNote:
-      'Las Lecciones 01 y 02 ya están disponibles en 1080p con sus prompts listos para copiar (no requiere descargar material). Escenarios 360° y personajes se unificaron en una sola lección.',
+      'Módulo 02 completo (3 lecciones en 1080p) con todos sus prompts listos para copiar. No requiere descargar material: todo se crea desde cero.',
     lessons: [
       {
         id: 'm2-l1',
@@ -787,35 +817,17 @@ export const IA_CURRICULUM_MODULES: IaModule[] = [
       {
         id: 'm2-l3',
         numberBadge: 'Lección 03',
-        title: '3. Definir los planos',
-        memberTitle: '3. Definir los planos',
-        summary: 'Planifica el storyboard, los encuadres, la escala y los movimientos de cámara de cada escena.',
-        durationLabel: 'Próximamente',
+        title: '3. Planos, video y resultado final',
+        memberTitle: '3. Planos, video y resultado final',
+        summary: 'Arma el storyboard de 9 planos, anima en 720p, corrige errores reales de continuidad pasando a 2 tomas de 15 s y entrega el cortometraje final terminado (sin material descargable).',
+        durationLabel: '5:00',
         thumbnailUrl: '/ia-lessons/m2-leccion-03-thumb.jpg',
-        isComingSoon: true,
-        isLessonPending: true,
-      },
-      {
-        id: 'm2-l4',
-        numberBadge: 'Lección 04',
-        title: '4. Desarrollo de los planos',
-        memberTitle: '4. Desarrollo de los planos',
-        summary: 'Genera y anima cada plano respetando los escenarios, personajes, ritmo y continuidad narrativa.',
-        durationLabel: 'Próximamente',
-        thumbnailUrl: '/ia-lessons/m2-leccion-04-thumb.jpg',
-        isComingSoon: true,
-        isLessonPending: true,
-      },
-      {
-        id: 'm2-l5',
-        numberBadge: 'Lección 05',
-        title: '5. Edición final',
-        memberTitle: '5. Edición final',
-        summary: 'Une todas las escenas con montaje, color, música, voces/diálogos, subtítulos y exportación lista para publicar.',
-        durationLabel: 'Próximamente',
-        thumbnailUrl: '/ia-lessons/m2-leccion-05-thumb.jpg',
-        isComingSoon: true,
-        isLessonPending: true,
+        lessonUrl: IA_MODULE_2_LESSON_3_DOWNLOAD_URL,
+        lessonPreviewUrl: IA_MODULE_2_LESSON_3_PREVIEW_URL,
+        lessonViewUrl: IA_MODULE_2_LESSON_3_VIDEO_URL,
+        prompts: IA_MODULE_2_LESSON_3_PROMPTS,
+        isComingSoon: false,
+        isLessonPending: false,
       },
     ],
   },
